@@ -15,8 +15,8 @@ window.PB_CONFIG = {
   // Данни за събитията ViewContent / InitiateCheckout
   currency: "EUR",
   products: {
-    basic: { id: "po-blizo-osnovno",   name: "ПО-БЛИЗО — основно тесте",     value: 34.90 },
-    gift:  { id: "po-blizo-podarachno", name: "ПО-БЛИЗО — подаръчно издание", value: 44.90 }
+    basic: { id: "po-blizo-osnovno",   name: "ПО-БЛИЗО — основно тесте",     value: 29.90 },
+    gift:  { id: "po-blizo-podarachno", name: "ПО-БЛИЗО — подаръчно издание", value: 39.90 }
   },
 
   // Параметри от адреса на лендинга, които се пренасят към чекаута

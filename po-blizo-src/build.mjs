@@ -5,6 +5,23 @@ import { execFileSync } from 'child_process';
 const here = new URL('.', import.meta.url).pathname, out = here + '../po-blizo/';
 const sky = execFileSync('node', [here + 'sky.mjs'], { encoding: 'utf8' });
 const cards = execFileSync('node', [here + 'cards.mjs'], { encoding: 'utf8' });
-for (const [t, o] of [['index.tpl.html', 'index.html'], ['dizain.tpl.html', 'dizain.html']])
-  fs.writeFileSync(out + o, fs.readFileSync(here + t, 'utf8').split('{{SKY}}').join(sky).split('{{CARDS}}').join(cards));
+// Снимките на бонусите: ако ги има в po-blizo/img (направени от images.py) — снимка, иначе елегантен плейсхолдър.
+const BONUS = [
+  ['bonus-1-pokana', 'Картичката „Покана за първата вечер“ в кутията ПО-БЛИЗО', 'Покана за първата вечер'],
+  ['bonus-2-mek-start', 'Корицата на PDF наръчника „Мек старт“', 'Мек старт · PDF'],
+  ['bonus-3-kalendar', 'Календарът на 15-те вечери, закачен на хладилника', 'Календар на 15-те вечери · PDF'],
+];
+const bonusMedia = ([stem, alt, cap]) => {
+  const w = [480, 800, 1122].filter(x => fs.existsSync(out + `img/${stem}-${x}.webp`));
+  if (w.length) {
+    const set = w.map(x => `img/${stem}-${x}.webp ${x}w`).join(', ');
+    return `<figure class="bn-media"><img src="img/${stem}-${w[Math.min(1, w.length - 1)]}.webp" srcset="${set}" sizes="(min-width: 900px) 360px, 92vw" loading="lazy" decoding="async" alt="${alt}"></figure>`;
+  }
+  return `<figure class="bn-media bn-media--ph" aria-hidden="true"><svg class="bn-ph-ico"><use href="#i-gift"/></svg><span>${cap}</span><small>[СНИМКА: images/${stem}.png]</small></figure>`;
+};
+for (const [t, o] of [['index.tpl.html', 'index.html'], ['dizain.tpl.html', 'dizain.html']]) {
+  let html = fs.readFileSync(here + t, 'utf8').split('{{SKY}}').join(sky).split('{{CARDS}}').join(cards);
+  BONUS.forEach((b, i) => { html = html.split(`{{BONUS${i + 1}}}`).join(bonusMedia(b)); });
+  fs.writeFileSync(out + o, html);
+}
 console.log('ok');

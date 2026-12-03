@@ -331,17 +331,18 @@ p{margin:0}
 .pateka-sub{margin-top:10px;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(20px,5.4vw,26px);color:var(--navy)}
 .pateka-lead{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
 /* трите карти, свързани с нишката: карта отляво, текст отдясно */
-.path{--cw:72px;position:relative;max-width:520px;margin:32px auto 0}
+.path{--cw:64px;position:relative;max-width:560px;margin:32px auto 0}
 .path-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .path-future{fill:none;stroke:rgba(93,110,152,.35);stroke-width:1.5;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
 .path-thread{fill:none;stroke:var(--star);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
 .stops{list-style:none;margin:0;padding:0;display:grid;gap:34px;position:relative}
-.stop{display:grid;grid-template-columns:var(--cw) 1fr;gap:20px;align-items:center}
-.stop:nth-child(2){padding-left:28px}
+.stop{display:grid;grid-template-columns:var(--cw) 1fr;gap:18px;align-items:start}
+.stop:nth-child(2){padding-left:22px}
 .stop-card{--cardw:var(--cw);box-shadow:0 10px 18px -10px rgba(20,28,42,.5),0 1px 3px rgba(20,28,42,.18)}
 .stop-card .lbl{display:none}
 .sp-t{font-size:clamp(22px,6vw,28px)}
-.sp-d{font-size:14.5px;color:#46506a;margin-top:4px}
+.sp-d{font-size:14.5px;line-height:1.58;color:#2a3450;margin-top:6px}
+.pateka-sum{max-width:520px;margin:34px auto 0;text-align:center;font-family:var(--f-display);font-weight:600;font-size:clamp(21px,5.6vw,26px);line-height:1.3;color:var(--navy);text-wrap:balance}
 /* без JS: пунктир между картите */
 .path:not(.is-drawn) .path-svg{display:none}
 .pateka-end{text-align:center;margin-top:36px}
@@ -400,6 +401,86 @@ p{margin:0}
   .flip.is-flipped .fc-front{opacity:1}
   .flip.is-flipped .fc-back{opacity:0}
 }
+
+/* ============================================================
+   Ценови блок (hero и след „Пътеката“) + карта „30 дни гаранция“
+   ============================================================ */
+.i{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
+.btn .i{width:18px;height:18px}
+.btn--wide{width:100%;max-width:420px;padding:0 16px;font-size:15.5px;white-space:nowrap;gap:10px}
+.buy{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px auto 0;max-width:420px;text-align:center}
+.buy-price{font-family:var(--f-display);font-weight:600;font-size:clamp(40px,11vw,52px);line-height:1;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.buy .btn--primary{margin-top:12px}
+.buy-gifts{margin-top:12px;font-weight:700;font-size:14.5px;color:var(--cherry)}
+.buy-link{margin-top:2px;display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.buy-link .i{width:18px;height:18px}
+.buy-see{margin-top:6px;width:100%;max-width:420px}
+.guarantee-card{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:16px;width:100%;
+  background:#FBF6F0;color:var(--navy);border:1px solid #e2d3c5;border-radius:14px;padding:14px 16px;
+  font-size:13.5px;line-height:1.5;box-shadow:0 14px 30px -22px rgba(20,28,42,.5);
+}
+.guarantee-card b{font-weight:700}
+.gc-ico{width:28px;height:28px;color:var(--navy);margin-top:1px}
+.buy .trust{margin-top:14px}
+/* на тъмен фон: черешовото е изсветлено, за да има контраст ≥ 4.5:1 */
+[data-theme="dark"] .buy-price{color:var(--ivory)}
+[data-theme="dark"] .buy-gifts{color:#F2A9B4}
+[data-theme="dark"] .buy-link{color:var(--ivory);text-decoration-color:rgba(247,240,232,.5)}
+[data-theme="light"] .buy-price{color:var(--navy)}
+[data-theme="light"] .buy-link{color:var(--navy);text-decoration-color:rgba(20,32,57,.45)}
+.buy--mid{margin-top:28px}
+
+/* ============================================================
+   Бонуси
+   ============================================================ */
+.bonusi{background:linear-gradient(180deg,var(--ivory) 0,#EFE4D8 140px,#EFE4D8 calc(100% - 140px),var(--ivory) 100%)!important;padding-bottom:88px}
+.bonusi-head{text-align:center;max-width:620px;margin:0 auto}
+.bonusi-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cherry)}
+.bonusi-kicker .i{width:18px;height:18px}
+.bonusi .sec-title{margin-top:10px}
+.bonusi-sub{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
+.bonus-list{display:grid;gap:22px;max-width:1100px;margin:28px auto 0}
+.bonus{background:#fff;border-radius:22px;padding:16px 16px 18px;box-shadow:0 26px 50px -30px rgba(20,28,42,.45),0 2px 8px rgba(20,28,42,.06);display:flex;flex-direction:column}
+.bn-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bn-pill{display:inline-flex;align-items:center;gap:6px;background:#E9DCC6;color:var(--navy);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.bn-pill .i{width:15px;height:15px}
+.bn-kind{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5a6481;text-align:right}
+.bn-media{margin:14px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#EFE4D8}
+.bn-media img{width:100%;height:100%;object-fit:cover}
+.bn-media--ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:16px;
+  background:radial-gradient(90% 80% at 50% 30%,#27365a 0%,var(--night) 70%);color:var(--ivory)}
+.bn-ph-ico{width:40px;height:40px;color:var(--blush)}
+.bn-media--ph span{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.2}
+.bn-media--ph small{font-size:11px;letter-spacing:.06em;color:rgba(247,240,232,.6)}
+.bn-title{margin-top:16px;font-size:clamp(26px,7vw,30px)}
+.bn-text{margin-top:8px;font-size:14.5px;line-height:1.55;color:#2a3450}
+.bn-who{margin-top:10px;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:18px;line-height:1.35;color:var(--navy)}
+.bn-who b{font-weight:600}
+.bn-value{margin-top:auto;padding-top:14px;border-top:1px dashed #e2d3c5;font-size:14px;color:#5a6481}
+.bn-text+.bn-who+.bn-value{margin-top:14px}
+.bn-value s{color:#5a6481}
+.bn-value b{color:var(--cherry);font-weight:700}
+.bonusi-extra{text-align:center;margin-top:22px;font-size:13.5px;color:#46506a}
+
+/* ============================================================
+   9 · Офертата
+   ============================================================ */
+.offer{padding-bottom:88px}
+.offer-head{text-align:center;max-width:640px;margin:0 auto}
+.offer-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.85);text-wrap:balance}
+.offer-grid{display:grid;gap:18px;max-width:900px;margin:28px auto 0}
+.plan{position:relative;background:rgba(247,240,232,.045);border:1px solid rgba(247,240,232,.16);border-radius:22px;padding:22px 20px 20px;display:flex;flex-direction:column}
+.plan--gift{order:-1;border:1.5px solid var(--blush);background:rgba(232,196,184,.07)}
+.plan-tag{align-self:flex-start;background:var(--blush);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+.plan-name{font-size:26px}
+.plan-price{font-family:var(--f-display);font-weight:600;font-size:44px;line-height:1.05;margin-top:6px;font-variant-numeric:lining-nums}
+.plan-list{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:9px;font-size:14.5px;color:rgba(247,240,232,.9)}
+.plan-list li{display:flex;gap:10px;align-items:flex-start}
+.plan-list li::before{content:"";width:9px;height:9px;flex:none;margin-top:6px;background:var(--blush);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.plan .btn{margin-top:auto;max-width:none}
+.offer-trust{margin-top:24px}
+.guarantee-card--offer{max-width:560px;margin:18px auto 0}
 
 /* ============================================================
    12 · Финален призив
@@ -510,6 +591,11 @@ p{margin:0}
   .hero-sub{font-size:18px}
   .trust{justify-content:flex-start;font-size:13.5px;gap:8px 20px}
   .sticky-cta{display:none}
+  .buy--hero{align-items:flex-start;text-align:left;margin-left:0}
+  .buy--hero .trust{justify-content:flex-start}
+  .bonus-list{grid-template-columns:repeat(3,1fr);padding:0 40px}
+  .offer-grid{grid-template-columns:1fr 1fr;padding:0 40px}
+  .plan--gift{order:0}
   .cookie{left:24px;right:auto;max-width:440px;bottom:24px}
   .sf-inner{grid-template-columns:auto 1fr;align-items:center;text-align:left}
   .sf-links{justify-content:flex-end}
@@ -536,3 +622,4 @@ p{margin:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn--primary::after{display:none}
 }
+.offer .offer-trust{justify-content:center}

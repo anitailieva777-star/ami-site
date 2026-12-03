@@ -130,10 +130,11 @@
         скрива се над офертата
      ---------------------------------------------------------- */
   var bar = document.querySelector(".sticky-cta");
-  var heroCtas = document.querySelector(".hero-ctas");
+  // главният бутон в hero (в ценовия блок)
+  var heroCtas = document.querySelector(".buy--hero .btn--primary");
   if (bar && heroCtas && "IntersectionObserver" in window) {
     var pastHero = false, hiders = new Set();
-    var heroBtn = heroCtas.querySelector(".btn--primary"), ck = document.getElementById("cookie");
+    var heroBtn = heroCtas, ck = document.getElementById("cookie");
     // Ако банерът за бисквитки застъпи главния бутон, показваме лентата „Поръчай“ под банера.
     var coveredByBanner = function () {
       if (!ck || ck.hidden || pastHero) return false;
@@ -142,7 +143,9 @@
       return b.bottom > baseTop && b.top < window.innerHeight;
     };
     var sync = function () {
-      var on = (pastHero || coveredByBanner()) && hiders.size === 0;
+      // ако банерът за бисквитки закрива главния бутон — лентата се показва винаги;
+      // иначе — само когато бутонът не се вижда и на екрана няма друг ценови блок / оферта
+      var on = coveredByBanner() || (pastHero && hiders.size === 0);
       bar.classList.toggle("is-on", on);
       root.style.setProperty("--bar-h", on ? bar.offsetHeight + "px" : "0px");
       bar.setAttribute("aria-hidden", on ? "false" : "true");
@@ -389,11 +392,18 @@
       }
       buildPath();
       window.ScrollTrigger.addEventListener("refreshInit", buildPath);
-      gsap.fromTo(thr, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, ease: "none",
-        scrollTrigger: { trigger: path, start: "top 80%", end: "bottom 88%", scrub: .4 } });
+      var thrTw = gsap.fromTo(thr, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, ease: "none",
+        scrollTrigger: { trigger: path, start: "top 75%", end: "bottom 75%", scrub: .4 } });
+      // всяка спирка се появява, когато нишката стигне до картата ѝ
+      var thrST = thrTw.scrollTrigger;
       gsap.utils.toArray(path.querySelectorAll(".stop")).forEach(function (st) {
-        gsap.fromTo(st, { opacity: .25, y: 18 }, { opacity: 1, y: 0, ease: "none",
-          scrollTrigger: { trigger: st, start: "top 92%", end: "top 72%", scrub: .4 } });
+        var card = st.querySelector(".stop-card");
+        function reachAt() {
+          var y = card.offsetHeight / 2, el = card; while (el && el !== path) { y += el.offsetTop; el = el.offsetParent; }
+          return thrST.start + (thrST.end - thrST.start) * (y / path.offsetHeight);
+        }
+        gsap.fromTo(st, { opacity: 0, y: 22 }, { opacity: 1, y: 0, ease: "power1.out",
+          scrollTrigger: { trigger: path, start: function () { return reachAt() - 60; }, end: function () { return reachAt() + 40; }, scrub: .4 } });
       });
     }
 

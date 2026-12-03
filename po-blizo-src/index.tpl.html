@@ -40,8 +40,8 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
   "brand":{"@type":"Brand","name":"ПО-БЛИЗО"},
   "image":"[ДОМЕЙН]/img/og-po-blizo.jpg",
   "offers":[
-    {"@type":"Offer","name":"Основно тесте","price":"34.90","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"[ДОМЕЙН]/#oferta"},
-    {"@type":"Offer","name":"Подаръчно издание","price":"44.90","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"[ДОМЕЙН]/#oferta"}
+    {"@type":"Offer","name":"Основно тесте","price":"29.90","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"[ДОМЕЙН]/#oferta"},
+    {"@type":"Offer","name":"Подаръчно издание","price":"39.90","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"[ДОМЕЙН]/#oferta"}
   ]
 }
 </script>
@@ -74,6 +74,11 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
     <radialGradient id="threadHalo"><stop offset="0" stop-color="#FFF1D6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></radialGradient>
     <!-- Гърбове на картите (63×88 мм): I, II, III и специалните -->
     {{CARDS}}
+    <!-- Иконки -->
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-1.5-3.5-5.5-4.5-6-2s3 2 6 2c3 0 6.5.5 6-2s-4.5-1.5-6 2z"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.4 7.5 9.9 4.4-1.5 7.5-5.3 7.5-9.9V5.6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <!-- Разделител: линия със звезда -->
     <symbol id="rule" viewBox="0 0 100 10">
       <path d="M0 5H43M57 5H100" stroke="currentColor" stroke-width=".6"/>
@@ -113,16 +118,22 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <p class="eyebrow">Карти за двойки · 3 нива на близост</p>
         <h1 id="hero-title">Една вечер седмично, в която отново <em>наистина</em> си говорите.</h1>
         <p class="hero-sub">От леко начало до разговор, който ви сближава.</p>
-        <div class="hero-ctas">
-          <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 34,90&nbsp;€</a>
-          <a class="btn btn--ghost" href="#opitai">Виж картите</a>
+        <div class="buy buy--hero" data-hide-sticky>
+          <p class="buy-price">29,90&nbsp;€</p>
+          <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте за 29,90&nbsp;€ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="buy-gifts">+ 3 подаръка включени — в първото издание</p>
+          <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
+          <a class="btn btn--ghost buy-see" href="#opitai">Виж картите</a>
+          <div class="guarantee-card">
+            <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+            <p><b>30 дни гаранция — изпробвайте ги вкъщи.</b> Ако до 30 дни картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+          </div>
+          <ul class="trust" aria-label="Плащане и доставка">
+            <li>Наложен платеж</li>
+            <li>Преглед преди плащане</li>
+            <li>Доставка 1–3 работни дни</li>
+          </ul>
         </div>
-        <ul class="trust" aria-label="Плащане, доставка и гаранция">
-          <li>Наложен платеж</li>
-          <li>Преглед преди плащане</li>
-          <li>Доставка 1–3 работни дни</li>
-          <li>30 дни гаранция</li>
-        </ul>
       </div>
 
     </div>
@@ -230,27 +241,35 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
           <div class="stop-card pb-card pb-card--s1" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#cb-s1"/></svg></div>
           <div class="stop-text">
             <h3 class="sp-t">I · Първите моменти</h3>
-            <p class="sp-d">Леко, носталгично начало.</p>
+            <p class="sp-d">Започвате от онова, което ви е събрало. Не от проблем, не от „трябва да поговорим“, а от спомен, на който и двамата се усмихвате. Още в първите минути се връща усещането, че сте „ние“ и разговорът тръгва сам.</p>
           </div>
         </li>
         <li class="stop">
           <div class="stop-card pb-card pb-card--s2" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#cb-s2"/></svg></div>
           <div class="stop-text">
             <h3 class="sp-t">II · Какво се промени</h3>
-            <p class="sp-d">Растежът ви — не упреци.</p>
+            <p class="sp-d">После поглеждате как сте се променили с годините. Картите ви дават думи за рутината, умората и нуждите, без обвинения и без спор. Казвате неща, които отдавна носите, така че другият да може наистина да ги чуе.</p>
           </div>
         </li>
         <li class="stop">
           <div class="stop-card pb-card pb-card--s3" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#cb-s3"/></svg></div>
           <div class="stop-text">
             <h3 class="sp-t">III · Какво искаме да запазим</h3>
-            <p class="sp-d">Свързване и едно малко общо действие.</p>
+            <p class="sp-d">Накрая избирате какво искате да остане. Разговорът спира да бъде само споделяне и става общо решение. Вечерта завършва с едно малко действие и с усещането, че отново вървите в една посока.</p>
           </div>
         </li>
       </ol>
     </div>
-    <div class="pateka-end" data-hide-sticky>
-      <a class="btn btn--primary" href="#oferta" data-checkout="basic">Започнете първата вечер <span class="price-sep">—</span> 34,90&nbsp;€</a>
+    <p class="pateka-sum">Три стъпки. Около 40 минути. Повтаряте ги всяка седмица, докато близостта отново стане навик.</p>
+    <div class="buy buy--mid" data-hide-sticky>
+      <p class="buy-price">29,90&nbsp;€</p>
+      <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте за 29,90&nbsp;€ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="buy-gifts">+ 3 подаръка включени — в първото издание</p>
+      <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
+      <div class="guarantee-card">
+        <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p><b>30 дни гаранция — изпробвайте ги вкъщи.</b> Ако до 30 дни картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+      </div>
     </div>
   </section>
 
@@ -307,14 +326,88 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
     </div>
     <div class="try-end" data-hide-sticky hidden>
       <p class="te-big">Това беше една вечер.<br>В кутията ви чакат още 14.</p>
-      <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 34,90&nbsp;€</a>
+      <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
     </div>
   </section>
 
-  <section class="sec sec-stub" id="oferta" data-theme="dark" data-hide-sticky aria-labelledby="oferta-title">
-    <h2 class="sec-title" id="oferta-title">Офертата</h2>
-    <p>[Сцена 9 — следва]</p>
-    <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 34,90&nbsp;€</a>
+  <!-- ============ Бонуси ============ -->
+  <section class="sec bonusi" id="bonusi" data-theme="light" aria-labelledby="bonusi-title">
+    <div class="bonusi-head">
+      <p class="bonusi-kicker"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Бонусите са включени в първото издание</p>
+      <h2 class="sec-title" id="bonusi-title">Твоето тесте идва с 3 подаръка</h2>
+      <p class="bonusi-sub">Един физически подарък в кутията и два PDF-а, които правят първата крачка лесна — без допълнително заплащане.</p>
+    </div>
+    <div class="bonus-list">
+      <article class="bonus" aria-labelledby="bn1-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">Физически подарък</span></div>
+        {{BONUS1}}
+        <h3 class="bn-title" id="bn1-t">Покана за първата вечер</h3>
+        <p class="bn-text">Красива картичка в кутията, с която да поканиш партньора си на първата вечер по пътеката. Плюс 5 готови съобщения, ако предпочитате да започнете с едно SMS.</p>
+        <p class="bn-who"><b>За теб, ако</b> …се притесняваш, че той няма да иска.</p>
+        <p class="bn-value"><b>Подарък</b></p>
+      </article>
+      <article class="bonus" aria-labelledby="bn2-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF наръчник</span></div>
+        {{BONUS2}}
+        <h3 class="bn-title" id="bn2-t">Мек старт</h3>
+        <p class="bn-text">Как първата вечер да е уютна, а не като терапия: три леки начала, атмосфера без телефони и какво да направите, ако разговорът натежи.</p>
+        <p class="bn-who"><b>За теб, ако</b> …партньорът ти не обича „сериозни разговори“.</p>
+        <p class="bn-value">Стойност: <s>9&nbsp;€</s> · <b>Подарък</b></p>
+      </article>
+      <article class="bonus" aria-labelledby="bn3-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF за печат</span></div>
+        {{BONUS3}}
+        <h3 class="bn-title" id="bn3-t">Календар на 15-те вечери</h3>
+        <p class="bn-text">Разпечатвате го и го закачате на хладилника. След всяка вечер отмятате полето и записвате с една дума какво сте решили да запазите — така тестето не остава в шкафа, а става ваш седмичен навик.</p>
+        <p class="bn-who"><b>За теб, ако</b> …се страхуваш, че ще го ползвате веднъж и ще го забравите.</p>
+        <p class="bn-value"><b>Подарък</b></p>
+      </article>
+    </div>
+    <p class="bonusi-extra">И малък подарък: плейлист „Нашата вечер“ — QR код в кутията.</p>
+  </section>
+
+  <!-- ============ 9 · Офертата ============ -->
+  <section class="sec offer" id="oferta" data-theme="dark" data-hide-sticky aria-labelledby="oferta-title">
+    <div class="offer-head">
+      <h2 class="sec-title" id="oferta-title">Изберете как да започне вашата пътека</h2>
+      <p class="offer-sub">Едно тесте. 15 вечери. Една година спомени, които сами ще напишете.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="plan plan--basic" aria-labelledby="plan-basic-t">
+        <h3 class="plan-name" id="plan-basic-t">Основно издание</h3>
+        <p class="plan-price">29,90&nbsp;€</p>
+        <ul class="plan-list">
+          <li>Тестето „По-близо“ — 52 карти в твърда кутия</li>
+          <li>3-те бонуса</li>
+          <li>Плейлист „Нашата вечер“</li>
+          <li>Доставка по тарифа на куриера</li>
+        </ul>
+        <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+      </article>
+      <article class="plan plan--gift" aria-labelledby="plan-gift-t">
+        <p class="plan-tag">Подходящо за подарък</p>
+        <h3 class="plan-name" id="plan-gift-t">Подаръчно издание</h3>
+        <p class="plan-price">39,90&nbsp;€</p>
+        <ul class="plan-list">
+          <li>Всичко от основното издание</li>
+          <li>Магнитна подаръчна кутия със сатенена лента</li>
+          <li>Плик за картите-спомен</li>
+          <li>Картичка за лично послание</li>
+          <li>Безплатна доставка</li>
+        </ul>
+        <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="gift">Поръчай подаръчно <span class="price-sep">—</span> 39,90&nbsp;€</a>
+      </article>
+    </div>
+    <ul class="trust offer-trust" aria-label="Плащане, доставка и гаранция">
+      <li>Наложен платеж</li>
+      <li>Преглед преди плащане</li>
+      <li>Доставка 1–3 работни дни</li>
+      <li>30 дни гаранция</li>
+    </ul>
+    <div class="guarantee-card guarantee-card--offer">
+      <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+      <p><b>30 дни гаранция.</b> Ако до 30 дни от получаването картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+    </div>
   </section>
 
   <section class="sec sec-stub" id="vaprosi" data-theme="light" aria-labelledby="vaprosi-title">
@@ -339,13 +432,14 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <h2 class="final-title" id="final-title">Първата вечер по пътеката може да е тази седмица.</h2>
         <ul class="final-list">
           <li>52 карти в 3 етапа</li>
-          <li>15 вечери по Пътеката на спомена</li>
+          <li>15 вечери по пътеката</li>
+          <li>3 бонуса</li>
           <li>30 дни гаранция</li>
         </ul>
         <p class="final-warn">Още една вечер в телефоните или първата вечер по пътеката.</p>
         <div class="final-ctas">
-          <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 34,90&nbsp;€</a>
-          <a class="btn btn--ghost" href="#oferta" data-checkout="gift">Подаръчно издание <span class="price-sep">—</span> 44,90&nbsp;€</a>
+          <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+          <a class="btn btn--ghost" href="#oferta" data-checkout="gift">Подаръчно издание <span class="price-sep">—</span> 39,90&nbsp;€</a>
         </div>
         <ul class="trust" aria-label="Плащане, доставка и гаранция">
           <li>Наложен платеж</li>
@@ -395,7 +489,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
 <div class="sticky-cta" aria-hidden="true">
   <div>
     <div class="sc-name">ПО-БЛИЗО</div>
-    <div class="sc-meta"><b>34,90&nbsp;€</b> · наложен платеж</div>
+    <div class="sc-meta"><b>29,90&nbsp;€</b> · наложен платеж</div>
   </div>
   <a class="btn btn--primary btn--sm" href="#oferta" data-checkout="basic" tabindex="-1">Поръчай</a>
 </div>
