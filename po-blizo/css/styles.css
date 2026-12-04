@@ -342,7 +342,7 @@ p{margin:0}
 /* ============================================================
    4 · „Пътеката на спомена“
    ============================================================ */
-.pateka{padding-bottom:64px}
+.pateka{padding-bottom:32px}
 .pateka-head{text-align:center;max-width:620px;margin:0 auto}
 .pateka-sub{margin-top:10px;font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(20px,5.4vw,26px);color:var(--navy)}
 .pateka-lead{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
@@ -367,7 +367,7 @@ p{margin:0}
 /* ============================================================
    7 · „Опитай 3 карти“ — мини вечер
    ============================================================ */
-.try{text-align:center;padding-bottom:72px}
+.try{text-align:center;padding-top:48px;padding-bottom:72px}
 .try-rule{max-width:440px;margin:14px auto 0;padding:14px 16px;border:1px solid #eadcce;border-radius:14px;background:#FBF7F2;font-size:14.5px;line-height:1.5;color:#2a3450;text-wrap:pretty}
 .deck{--fw:min(300px,78vw);margin:24px auto 0;max-width:420px}
 .deck-step{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--star)}
@@ -401,7 +401,7 @@ p{margin:0}
 .deck-prev{min-height:44px;padding:0 10px;border:0;background:none;font:600 14px/1 var(--f-text);color:var(--navy);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .deck-prev:disabled{display:none}
 .deck-next[hidden]{display:none}
-.deck-next:disabled{opacity:.4;cursor:default}
+.deck-next{border-color:var(--navy);color:var(--navy)}
 .try-end{margin-top:28px}
 .try-end[hidden]{display:none}
 .te-big{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,6.6vw,32px);line-height:1.2;margin-bottom:18px}
@@ -445,6 +445,8 @@ p{margin:0}
 [data-theme="light"] .buy-price{color:var(--navy)}
 [data-theme="light"] .buy-link{color:var(--navy);text-decoration-color:rgba(20,32,57,.45)}
 .buy--mid{margin-top:28px}
+[data-theme="light"] .buy-gifts{color:var(--night)}
+.buy-gifts .gv{color:var(--cherry);font-weight:800}
 
 /* ============================================================
    Бонуси

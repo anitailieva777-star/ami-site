@@ -190,7 +190,7 @@
       var flipped = flips[cur].classList.contains("is-flipped");
       deck.classList.toggle("is-flipped", flipped);
       prevB.disabled = cur === 0;
-      nextB.disabled = !flipped || cur === flips.length - 1;
+      nextB.disabled = cur === flips.length - 1; // активен от самото начало, без да е нужно обръщане
       nextB.hidden = cur === flips.length - 1;
       if (cur === flips.length - 1 && flipped && end.hidden) {
         end.hidden = false;
