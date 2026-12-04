@@ -276,8 +276,11 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
     <h2 class="sec-title" id="opitai-title">Опитай 3 карти</h2>
     <p class="try-rule">Единият чете въпроса, другият отговаря. Който е чел, казва със свои думи какво е чул. После сменяте ролите. Накрая правите действието заедно.</p>
     <div class="deck" aria-roledescription="тесте">
-      <p class="deck-step" aria-live="polite"><span class="ds-n">1</span> от 3</p>
-      <div class="deck-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="deck-hint">Докосни картата, за да я обърнеш.</p>
+      <div class="deck-nav">
+        <button type="button" class="deck-prev" disabled>← Предишна</button>
+        <button type="button" class="btn btn--outline deck-next" disabled>Следваща карта →</button>
+      </div>
       <ol class="deck-cards">
         <li class="flip is-active" data-i="0">
           <button class="flip-btn" type="button" aria-pressed="false" aria-label="Карта 1 от 3, I · Първите моменти. Докосни, за да я обърнеш.">
@@ -316,11 +319,8 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
           </button>
         </li>
       </ol>
-      <p class="deck-hint">Докосни картата, за да я обърнеш.</p>
-      <div class="deck-nav">
-        <button type="button" class="deck-prev" disabled>← Предишна</button>
-        <button type="button" class="btn btn--outline deck-next" disabled>Следваща карта →</button>
-      </div>
+      <p class="deck-step" aria-live="polite"><span class="ds-n">1</span> от 3</p>
+      <div class="deck-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
     <div class="try-end" data-hide-sticky hidden>
       <p class="te-big">Това беше една вечер.<br>В кутията ви чакат още 14.</p>
@@ -339,23 +339,24 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
       <article class="bonus" aria-labelledby="bn1-t">
         <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">Физически подарък</span></div>
         {{BONUS1}}
-        <h3 class="bn-title" id="bn1-t">Покана за първата вечер</h3>
-        <p class="bn-text">Красива картичка в кутията, с която да поканиш партньора си на първата вечер по пътеката. Плюс 5 готови съобщения, ако предпочитате да започнете с едно SMS.</p>
+        <h3 class="bn-title" id="bn1-t">Покана за нашата вечер</h3>
+        <p class="bn-text">Красива картичка в кутията, с която да поканиш партньора си на първата вечер по пътеката. Ако ви е по-лесно с няколко думи на телефона, вътре има и 5 готови съобщения — избираш едно и го изпращаш.</p>
         <p class="bn-who"><b>За теб, ако</b> …се притесняваш, че той няма да иска.</p>
         <p class="bn-value">Стойност: <s>4&nbsp;€</s> · <b>Подарък</b></p>
       </article>
       <article class="bonus" aria-labelledby="bn2-t">
         <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF наръчник</span></div>
         {{BONUS2}}
-        <h3 class="bn-title" id="bn2-t">Мек старт</h3>
-        <p class="bn-text">Как първата вечер да е уютна, а не като терапия: три леки начала, атмосфера без телефони и какво да направите, ако разговорът натежи.</p>
+        <h3 class="bn-title" id="bn2-t">Уютна вечер, не терапия</h3>
+        <p class="bn-text">Всичко, за да започне първата вечер с усмивка: малко светлина, телефоните настрани, три лесни начала и спокоен изход, ако темата натежи.</p>
         <p class="bn-who"><b>За теб, ако</b> …партньорът ти не обича „сериозни разговори“.</p>
         <p class="bn-value">Стойност: <s>9&nbsp;€</s> · <b>Подарък</b></p>
       </article>
       <article class="bonus" aria-labelledby="bn3-t">
         <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF за печат</span></div>
         {{BONUS3}}
-        <h3 class="bn-title" id="bn3-t">Календар на 15-те вечери</h3>
+        <h3 class="bn-title" id="bn3-t">Нашите 15 вечери</h3>
+        <p class="bn-sub">лист за хладилника</p>
         <p class="bn-text">Разпечатвате го и го закачате на хладилника. След всяка вечер отмятате полето и записвате с една дума какво сте решили да запазите — така тестето не остава в шкафа, а става ваш седмичен навик.</p>
         <p class="bn-who"><b>За теб, ако</b> …се страхуваш, че ще го ползвате веднъж и ще го забравите.</p>
         <p class="bn-value">Стойност: <s>5&nbsp;€</s> · <b>Подарък</b></p>
@@ -376,7 +377,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <p class="plan-price">29,90&nbsp;€</p>
         <ul class="plan-list">
           <li>Тестето „По-близо“ — 52 карти в твърда кутия</li>
-          <li>3 подаръка на стойност 18&nbsp;€: Покана за първата вечер · Мек старт · Календар на 15-те вечери</li>
+          <li>3 подаръка на стойност 18&nbsp;€: „Покана за нашата вечер“ · „Уютна вечер, не терапия“ · „Нашите 15 вечери“</li>
           <li>Доставка по тарифа на куриера</li>
         </ul>
         <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>

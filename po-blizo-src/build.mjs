@@ -7,9 +7,9 @@ const sky = execFileSync('node', [here + 'sky.mjs'], { encoding: 'utf8' });
 const cards = execFileSync('node', [here + 'cards.mjs'], { encoding: 'utf8' });
 // Снимките на бонусите: ако ги има в po-blizo/img (направени от images.py) — снимка, иначе елегантен плейсхолдър.
 const BONUS = [
-  ['bonus-1-pokana', 'Картичката „Покана за първата вечер“ в кутията ПО-БЛИЗО', 'Покана за първата вечер'],
-  ['bonus-2-mek-start', 'Корицата на PDF наръчника „Мек старт“', 'Мек старт · PDF'],
-  ['bonus-3-kalendar', 'Календарът на 15-те вечери, закачен на хладилника', 'Календар на 15-те вечери · PDF'],
+  ['bonus-1-pokana', 'Картичката „Покана за нашата вечер“ в кутията ПО-БЛИЗО', 'Покана за нашата вечер'],
+  ['bonus-2-mek-start', 'Корицата на PDF наръчника „Уютна вечер, не терапия“', 'Уютна вечер, не терапия · PDF'],
+  ['bonus-3-kalendar', 'Листът „Нашите 15 вечери“, закачен на хладилника', 'Нашите 15 вечери · PDF'],
 ];
 const bonusMedia = ([stem, alt, cap]) => {
   const w = [480, 800, 1122].filter(x => fs.existsSync(out + `img/${stem}-${x}.webp`));
