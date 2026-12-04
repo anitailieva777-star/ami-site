@@ -238,6 +238,12 @@ p{margin:0}
 .hero-guar .i{width:18px;height:18px;color:var(--blush);margin-right:6px;vertical-align:-4px}
 .hero-buy .buy-gifts{text-wrap:balance}
 .hero-buy .buy-gifts{margin-top:8px;font-size:14px}
+/* един ред с три кратки етикета под бутоните */
+.hero-tags{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:0;row-gap:0;font-size:12px;letter-spacing:-.005em;color:rgba(247,240,232,.88)}
+.hero-tags li{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hero-tags li+li::before{content:"·";margin:0 6px;color:var(--blush)}
+.hero-tags .i{width:14px;height:14px;color:var(--blush)}
+.hero-tags a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ivory);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,240,232,.5)}
 .hero-buy .trust{margin-top:6px}
 .trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12.5px;color:rgba(247,240,232,.8);letter-spacing:.01em}
 .trust li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -420,7 +426,7 @@ p{margin:0}
 .buy{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px auto 0;max-width:420px;text-align:center}
 .buy-price{font-family:var(--f-display);font-weight:600;font-size:clamp(40px,11vw,52px);line-height:1;letter-spacing:.01em;font-variant-numeric:lining-nums}
 .buy .btn--primary{margin-top:12px}
-.buy-gifts{margin-top:12px;font-weight:700;font-size:14.5px;color:var(--cherry)}
+.buy-gifts{margin-top:12px;font-weight:700;font-size:14.5px;color:var(--cherry);text-wrap:balance}
 .buy-link{margin-top:2px;display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .buy-link .i{width:18px;height:18px}
 .buy-see{margin-top:6px;width:100%;max-width:420px}
@@ -602,7 +608,7 @@ p{margin:0}
   .trust{justify-content:flex-start;font-size:13.5px;gap:8px 20px}
   .sticky-cta{display:none}
   .hero-buy{align-items:flex-start;text-align:left}
-  .hero-guar{text-align:left}
+  .hero-tags{justify-content:flex-start;font-size:13.5px}
   .hero-ctas .btn{flex:none;padding:0 26px}
   .bonus-list{grid-template-columns:repeat(3,1fr);padding:0 40px}
   .offer-grid{grid-template-columns:1fr 1fr;padding:0 40px}
