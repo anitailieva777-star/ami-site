@@ -144,16 +144,14 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <p class="eyebrow">Карти за двойки · 3 нива на близост</p>
         <h1 id="hero-title">Една вечер седмично, в която отново <em>наистина</em> си говорите.</h1>
         <p class="hero-sub">От леко начало до разговор, който ви сближава.</p>
-        <div class="buy buy--hero" data-hide-sticky>
-          <p class="buy-price">29,90&nbsp;€</p>
-          <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте за 29,90&nbsp;€ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="buy-gifts">+ 3 подаръка включени — в първото издание</p>
-          <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
-          <a class="btn btn--ghost buy-see" href="#opitai">Виж картите</a>
-          <div class="guarantee-card">
-            <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
-            <p><b>30 дни гаранция — изпробвайте ги вкъщи.</b> Ако до 30 дни картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+        <div class="hero-buy" data-hide-sticky>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+            <a class="btn btn--ghost" href="#opitai">Виж картите</a>
           </div>
+          <p class="hero-guar"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>30 дни гаранция — ако картите не ви сближат, връщаме парите.</p>
+          <p class="buy-gifts">+ 3 подаръка на стойност 18&nbsp;€ — включени в първото издание</p>
+          <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
           <ul class="trust" aria-label="Плащане и доставка">
             <li>Наложен платеж</li>
             <li>Преглед преди плащане</li>
@@ -290,7 +288,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
     <div class="buy buy--mid" data-hide-sticky>
       <p class="buy-price">29,90&nbsp;€</p>
       <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте за 29,90&nbsp;€ <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <p class="buy-gifts">+ 3 подаръка включени — в първото издание</p>
+      <p class="buy-gifts">+ 3 подаръка на стойност 18&nbsp;€ — включени в първото издание</p>
       <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
       <div class="guarantee-card">
         <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
@@ -313,7 +311,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
               <span class="fc fc-back pb-card pb-card--s1" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#cb-s1"/></svg><span class="lbl">I · Първите моменти</span></span>
               <span class="fc fc-front fc--s1">
                 <span class="fc-stage">I · Първите моменти</span>
-                <span class="fc-q">Какво забеляза в&nbsp;мен — и&nbsp;какво още забелязваш и&nbsp;до днес?</span>
+                <span class="fc-q">Какво забеляза първо в&nbsp;мен — и&nbsp;какво още забелязваш днес?</span>
                 <span class="fc-act"><b>Действие</b>Всеки казва по едно нещо, което другият прави и което още го трогва.</span>
               </span>
             </span>
@@ -360,7 +358,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
   <section class="sec bonusi" id="bonusi" data-theme="light" aria-labelledby="bonusi-title">
     <div class="bonusi-head">
       <p class="bonusi-kicker"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Бонусите са включени в първото издание</p>
-      <h2 class="sec-title" id="bonusi-title">Твоето тесте идва с 3 подаръка</h2>
+      <h2 class="sec-title" id="bonusi-title">Твоето тесте идва с&nbsp;3&nbsp;подаръка</h2>
       <p class="bonusi-sub">Един физически подарък в кутията и два PDF-а, които правят първата крачка лесна — без допълнително заплащане.</p>
     </div>
     <div class="bonus-list">
@@ -370,7 +368,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <h3 class="bn-title" id="bn1-t">Покана за първата вечер</h3>
         <p class="bn-text">Красива картичка в кутията, с която да поканиш партньора си на първата вечер по пътеката. Плюс 5 готови съобщения, ако предпочитате да започнете с едно SMS.</p>
         <p class="bn-who"><b>За теб, ако</b> …се притесняваш, че той няма да иска.</p>
-        <p class="bn-value"><b>Подарък</b></p>
+        <p class="bn-value">Стойност: <s>4&nbsp;€</s> · <b>Подарък</b></p>
       </article>
       <article class="bonus" aria-labelledby="bn2-t">
         <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF наръчник</span></div>
@@ -386,10 +384,10 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <h3 class="bn-title" id="bn3-t">Календар на 15-те вечери</h3>
         <p class="bn-text">Разпечатвате го и го закачате на хладилника. След всяка вечер отмятате полето и записвате с една дума какво сте решили да запазите — така тестето не остава в шкафа, а става ваш седмичен навик.</p>
         <p class="bn-who"><b>За теб, ако</b> …се страхуваш, че ще го ползвате веднъж и ще го забравите.</p>
-        <p class="bn-value"><b>Подарък</b></p>
+        <p class="bn-value">Стойност: <s>5&nbsp;€</s> · <b>Подарък</b></p>
       </article>
     </div>
-    <p class="bonusi-extra">И малък подарък: плейлист „Нашата вечер“ — QR код в кутията.</p>
+    <p class="bonusi-total">Общо 18&nbsp;€ в подаръци — включени безплатно с всяко тесте.</p>
   </section>
 
   <!-- ============ 9 · Офертата ============ -->
@@ -404,8 +402,7 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
         <p class="plan-price">29,90&nbsp;€</p>
         <ul class="plan-list">
           <li>Тестето „По-близо“ — 52 карти в твърда кутия</li>
-          <li>3-те бонуса</li>
-          <li>Плейлист „Нашата вечер“</li>
+          <li>3 подаръка на стойност 18&nbsp;€: Покана за първата вечер · Мек старт · Календар на 15-те вечери</li>
           <li>Доставка по тарифа на куриера</li>
         </ul>
         <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
@@ -474,7 +471,6 @@ setTimeout(function(){c.classList.remove("intro")},4000);}})(document);
           <li>30 дни гаранция</li>
         </ul>
         <p class="final-ship">Основно издание: доставка по тарифа на куриера. Подаръчно издание: безплатна доставка.</p>
-        <p class="final-guarantee"><b>30 дни гаранция.</b> Ако до 30 дни от получаването картите не ви сближат, върнете ги и ви възстановяваме цената на продукта. Гаранцията е отделно от законовото 14-дневно право на отказ.</p>
       </div>
     </div>
   </section>

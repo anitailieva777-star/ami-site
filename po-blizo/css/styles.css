@@ -82,7 +82,7 @@ p{margin:0}
 
 /* ---------- Хедър ---------- */
 .site-header{
-  position:absolute;inset:0 0 auto 0;z-index:20;height:56px;
+  position:absolute;inset:0 0 auto 0;z-index:20;height:48px;
   display:flex;align-items:center;justify-content:center;padding:0 var(--gutter);
   color:var(--ivory);
 }
@@ -109,9 +109,10 @@ p{margin:0}
 .hero-inner{position:relative;max-width:1180px;margin:0 auto}
 
 /* --- визуалната част: продуктовата снимка + нощта на анимираното начало --- */
-.hero-visual{position:relative;height:min(108vw,480px);margin-top:52px;overflow:hidden}
+/* телефон: снимката до 45vh, фокус върху кутията и трите тестета */
+.hero-visual{position:relative;height:min(108vw,480px);max-height:45vh;margin-top:48px;overflow:hidden}
 /* кадрирането показва цялата кутия с въздух над нея и купчинките карти без рязане */
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform-origin:50% 40%}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform-origin:50% 40%}
 .hero-visual::before,.hero-visual::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
 .hero-visual::before{display:none}
 .hero-visual::after{bottom:0;height:12%;background:linear-gradient(180deg,rgba(20,28,42,0) 0%,var(--night) 100%)}
@@ -225,10 +226,19 @@ p{margin:0}
 /* --- текстът в hero --- */
 .hero-copy{position:relative;z-index:3;text-align:center;padding:0 var(--gutter);margin-top:0!important;max-width:620px;margin:0 auto}
 .eyebrow{font-family:var(--f-text);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blush)}
-.hero h1{font-size:clamp(29px,8vw,60px);margin-top:8px;color:var(--ivory);text-wrap:balance}
+.hero h1{font-size:clamp(32px,8.2vw,60px);margin-top:8px;color:var(--ivory);text-wrap:balance}
 .hero h1 em{font-style:italic;font-weight:500;color:var(--blush)}
 .hero-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.84);text-wrap:balance}
-.hero-ctas{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:14px auto 0;max-width:360px}
+.hero-ctas{display:flex;flex-direction:row;align-items:stretch;gap:10px;margin:16px auto 0;max-width:420px}
+.hero-ctas .btn{padding:0 16px;font-size:15.5px;white-space:nowrap}
+.hero-ctas .btn--primary{flex:1.35}
+.hero-ctas .btn--ghost{flex:1;--btn-h:52px}
+.hero-buy{display:flex;flex-direction:column;align-items:center}
+.hero-guar{margin-top:14px;font-size:13.5px;line-height:1.5;color:rgba(247,240,232,.9);text-align:center;text-wrap:balance}
+.hero-guar .i{width:18px;height:18px;color:var(--blush);margin-right:6px;vertical-align:-4px}
+.hero-buy .buy-gifts{text-wrap:balance}
+.hero-buy .buy-gifts{margin-top:8px;font-size:14px}
+.hero-buy .trust{margin-top:6px}
 .trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12.5px;color:rgba(247,240,232,.8);letter-spacing:.01em}
 .trust li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 /* всяка точка има своя звездичка — при пренасяне ред никога не започва с разделител */
@@ -436,8 +446,8 @@ p{margin:0}
    ============================================================ */
 .bonusi{background:linear-gradient(180deg,var(--ivory) 0,#EFE4D8 140px,#EFE4D8 calc(100% - 140px),var(--ivory) 100%)!important;padding-bottom:88px}
 .bonusi-head{text-align:center;max-width:620px;margin:0 auto}
-.bonusi-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cherry)}
-.bonusi-kicker .i{width:18px;height:18px}
+.bonusi-kicker{display:block;text-wrap:balance;max-width:300px;margin:0 auto;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cherry)}
+.bonusi-kicker .i{width:17px;height:17px;margin-right:6px;vertical-align:-3px}
 .bonusi .sec-title{margin-top:10px}
 .bonusi-sub{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
 .bonus-list{display:grid;gap:22px;max-width:1100px;margin:28px auto 0}
@@ -461,7 +471,7 @@ p{margin:0}
 .bn-text+.bn-who+.bn-value{margin-top:14px}
 .bn-value s{color:#5a6481}
 .bn-value b{color:var(--cherry);font-weight:700}
-.bonusi-extra{text-align:center;margin-top:22px;font-size:13.5px;color:#46506a}
+.bonusi-total{text-align:center;margin-top:24px;font-family:var(--f-display);font-weight:600;font-size:clamp(20px,5.4vw,24px);color:var(--navy);text-wrap:balance}
 
 /* ============================================================
    9 · Офертата
@@ -582,7 +592,7 @@ p{margin:0}
   .hero-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:48px;padding:84px 40px 28px;width:100%;max-width:1440px}
   /* снимката заема почти цялата дясна половина */
   /* ширината следва височината (до 0.86:1), за да не се реже кутията отгоре и картите отдолу */
-  .hero-visual{order:2;margin-top:0;height:clamp(560px,calc(100vh - 112px),920px);width:min(100%,calc(clamp(560px,calc(100vh - 112px),920px) * .86));aspect-ratio:auto;justify-self:end;max-width:none;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(230,207,160,.08)}
+  .hero-visual{order:2;margin-top:0;max-height:none;height:clamp(560px,calc(100vh - 112px),920px);width:min(100%,calc(clamp(560px,calc(100vh - 112px),920px) * .86));aspect-ratio:auto;justify-self:end;max-width:none;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(230,207,160,.08)}
   .hero-visual::before{display:none}
   .hero-photo{object-position:50% 50%}
   .hero-visual::after{height:18%;background:linear-gradient(180deg,rgba(20,28,42,0),rgba(20,28,42,.35))}
@@ -591,8 +601,9 @@ p{margin:0}
   .hero-sub{font-size:18px}
   .trust{justify-content:flex-start;font-size:13.5px;gap:8px 20px}
   .sticky-cta{display:none}
-  .buy--hero{align-items:flex-start;text-align:left;margin-left:0}
-  .buy--hero .trust{justify-content:flex-start}
+  .hero-buy{align-items:flex-start;text-align:left}
+  .hero-guar{text-align:left}
+  .hero-ctas .btn{flex:none;padding:0 26px}
   .bonus-list{grid-template-columns:repeat(3,1fr);padding:0 40px}
   .offer-grid{grid-template-columns:1fr 1fr;padding:0 40px}
   .plan--gift{order:0}

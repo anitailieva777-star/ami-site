@@ -131,7 +131,7 @@
      ---------------------------------------------------------- */
   var bar = document.querySelector(".sticky-cta");
   // главният бутон в hero (в ценовия блок)
-  var heroCtas = document.querySelector(".buy--hero .btn--primary");
+  var heroCtas = document.querySelector(".hero-buy .btn--primary");
   if (bar && heroCtas && "IntersectionObserver" in window) {
     var pastHero = false, hiders = new Set();
     var heroBtn = heroCtas, ck = document.getElementById("cookie");
