@@ -42,8 +42,11 @@ export(Image.open(SRC / "box-hero.png").convert("RGB"), "box-hero")
 for n, stem in enumerate(["scene-1-sofa", "scene-2-kitchen", "scene-3-dinner", "scene-4-window"], 1):
     export(warm(to_45(Image.open(SRC / f"{stem}.png"))), stem)
 export(to_45(Image.open(SRC / "scene-5-evening.png").convert("RGB")), "scene-5-evening")
+# бонусите: търсим първо в po-blizo-src/images, после в images/ в корена на проекта
 for stem in ["bonus-1-pokana", "bonus-2-mek-start", "bonus-3-kalendar"]:
-    f = SRC / f"{stem}.png"
-    if f.exists():
-        export(Image.open(f).convert("RGB"), stem)
+    for d in (HERE / "images", SRC):
+        f = d / f"{stem}.png"
+        if f.exists():
+            export(Image.open(f).convert("RGB"), stem)
+            break
 print("ok")
