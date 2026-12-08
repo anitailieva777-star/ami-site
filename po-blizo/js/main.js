@@ -126,47 +126,39 @@
   });
 
   /* ----------------------------------------------------------
-     3. Лепкава лента „Поръчай“ — винаги, когато главният бутон в hero не се вижда;
-        скрива се над офертата
+     3. Лепкава лента „Поръчай“ — скрива се (плавно, надолу), докато на екрана се вижда
+        който и да е голям бутон „Поръчай“: hero, ценовия блок, офертата, под ЧЗВ, финала.
+        Показва се отново, щом всички излязат от екрана.
      ---------------------------------------------------------- */
   var bar = document.querySelector(".sticky-cta");
-  // главният бутон в hero (в ценовия блок)
-  var heroCtas = document.querySelector(".hero-buy .btn--primary");
-  if (bar && heroCtas && "IntersectionObserver" in window) {
-    var pastHero = false, hiders = new Set();
-    var heroBtn = heroCtas, ck = document.getElementById("cookie");
-    // Ако банерът за бисквитки застъпи главния бутон, показваме лентата „Поръчай“ под банера.
+  var heroBtn = document.querySelector(".hero-buy .btn--primary");
+  var orderBtns = Array.prototype.slice.call(document.querySelectorAll("main .btn--primary[data-checkout]"));
+  if (bar && heroBtn && "IntersectionObserver" in window) {
+    var visibleBtns = new Set(), ck = document.getElementById("cookie");
+    // Изключение: ако банерът за бисквитки закрива бутона в hero, лентата се показва под банера,
+    // за да има винаги видим бутон за поръчка.
     var coveredByBanner = function () {
-      if (!ck || ck.hidden || pastHero) return false;
-      // сравняваме с мястото на банера без лентата, за да няма „залепване“
+      if (!ck || ck.hidden || !visibleBtns.has(heroBtn)) return false;
       var b = heroBtn.getBoundingClientRect(), baseTop = window.innerHeight - 8 - ck.offsetHeight;
       return b.bottom > baseTop && b.top < window.innerHeight;
     };
     var sync = function () {
-      // ако банерът за бисквитки закрива главния бутон — лентата се показва винаги;
-      // иначе — само когато бутонът не се вижда и на екрана няма друг ценови блок / оферта
-      var on = coveredByBanner() || (pastHero && hiders.size === 0);
+      var on = visibleBtns.size === 0 || coveredByBanner();
       bar.classList.toggle("is-on", on);
       root.style.setProperty("--bar-h", on ? bar.offsetHeight + "px" : "0px");
       bar.setAttribute("aria-hidden", on ? "false" : "true");
       bar.querySelectorAll("a").forEach(function (l) { l.tabIndex = on ? 0 : -1; });
     };
-    new IntersectionObserver(function (en) {
-      en.forEach(function (x) { pastHero = !x.isIntersecting; }); // главният бутон не се вижда (над или под екрана)
+    var bo = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.isIntersecting ? visibleBtns.add(x.target) : visibleBtns.delete(x.target); });
       sync();
-    }).observe(heroCtas);
-    var ho = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { x.isIntersecting ? hiders.add(x.target) : hiders.delete(x.target); });
-      sync();
-    }, { rootMargin: "0px 0px -20% 0px" });
-    document.querySelectorAll("[data-hide-sticky]").forEach(function (el) { ho.observe(el); });
-    window.__pbSyncHiders = function (el) { ho.unobserve(el); ho.observe(el); };
-    var raf = 0, onMove = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; sync(); }); };
-    window.addEventListener("resize", onMove, { passive: true });
-    window.addEventListener("scroll", onMove, { passive: true });
+    });
+    orderBtns.forEach(function (b) { bo.observe(b); });
+    // бутон, който се показва по-късно (напр. след третата карта), се наблюдава отново
+    window.__pbSyncHiders = function (el) { el.querySelectorAll(".btn--primary[data-checkout]").forEach(function (b) { bo.unobserve(b); bo.observe(b); }); };
     window.__pbSync = sync;
+    window.addEventListener("resize", sync, { passive: true });
     sync();
-    setTimeout(sync, 450); // след като текстът в hero се плъзне на мястото си
   }
 
   /* ----------------------------------------------------------

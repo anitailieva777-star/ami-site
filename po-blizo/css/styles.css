@@ -503,7 +503,10 @@ p{margin:0}
 /* ============================================================
    11 · ЧЗВ — акордеон
    ============================================================ */
-.faq{background:linear-gradient(180deg,var(--ivory) var(--band),#EFE4D8 calc(var(--band) + 140px),#EFE4D8 calc(100% - 110px),var(--ivory) 100%)!important;padding-bottom:88px}
+/* преходът от офертата към ЧЗВ: чиста рязка граница, без сив градиент */
+.faq{background:linear-gradient(180deg,#EFE4D8 0,#EFE4D8 calc(100% - 110px),var(--ivory) 100%)!important;padding-bottom:88px}
+[data-theme="dark"]+.faq{padding-top:72px}
+[data-theme="dark"]+.faq::before{display:none}
 .faq .sec-title{text-align:center;max-width:620px;margin:0 auto}
 .faq-list{max-width:720px;margin:24px auto 0;border-top:1px solid rgba(20,32,57,.14)}
 .faq-item{border-bottom:1px solid rgba(20,32,57,.14)}
