@@ -215,6 +215,22 @@
   }
 
   /* ----------------------------------------------------------
+     3в. ЧЗВ — акордеон: само един отворен въпрос наведнъж
+     ---------------------------------------------------------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  faqItems.forEach(function (it) {
+    var btn = it.querySelector(".faq-btn");
+    btn.addEventListener("click", function () {
+      var open = !it.classList.contains("is-open");
+      faqItems.forEach(function (o) {
+        var on = o === it && open;
+        o.classList.toggle("is-open", on);
+        o.querySelector(".faq-btn").setAttribute("aria-expanded", String(on));
+      });
+    });
+  });
+
+  /* ----------------------------------------------------------
      4. Движение (GSAP + ScrollTrigger)
      ---------------------------------------------------------- */
   function endIntro() { root.classList.remove("intro"); }
