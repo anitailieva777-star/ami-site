@@ -210,16 +210,24 @@
      3в. ЧЗВ — акордеон: само един отворен въпрос наведнъж
      ---------------------------------------------------------- */
   var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
-  faqItems.forEach(function (it) {
-    var btn = it.querySelector(".faq-btn");
-    btn.addEventListener("click", function () {
-      var open = !it.classList.contains("is-open");
-      faqItems.forEach(function (o) {
-        var on = o === it && open;
-        o.classList.toggle("is-open", on);
-        o.querySelector(".faq-btn").setAttribute("aria-expanded", String(on));
-      });
+  // Затворените отговори са скрити с hidden="until-found": „Търси в страницата“ ги намира и отваря.
+  // Без JS атрибутът не се слага и всички отговори се виждат.
+  function faqSet(open) {
+    faqItems.forEach(function (o) {
+      var on = o === open, a = o.querySelector(".faq-a");
+      o.classList.toggle("is-open", on);
+      o.querySelector(".faq-btn").setAttribute("aria-expanded", String(on));
+      if (on) a.removeAttribute("hidden"); else a.setAttribute("hidden", "until-found");
     });
+  }
+  faqItems.forEach(function (it) {
+    var a = it.querySelector(".faq-a");
+    a.setAttribute("hidden", "until-found");
+    it.querySelector(".faq-btn").addEventListener("click", function () {
+      faqSet(it.classList.contains("is-open") ? null : it);
+    });
+    // браузърът отвори отговора при търсене — синхронизираме бутона и затваряме останалите
+    a.addEventListener("beforematch", function () { faqSet(it); });
   });
 
   /* ----------------------------------------------------------
