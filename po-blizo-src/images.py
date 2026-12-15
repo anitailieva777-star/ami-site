@@ -42,8 +42,9 @@ export(Image.open(SRC / "box-hero.png").convert("RGB"), "box-hero")
 for n, stem in enumerate(["scene-1-sofa", "scene-2-kitchen", "scene-3-dinner", "scene-4-window"], 1):
     export(warm(to_45(Image.open(SRC / f"{stem}.png"))), stem)
 export(to_45(Image.open(SRC / "scene-5-evening.png").convert("RGB")), "scene-5-evening")
-# бонусите: търсим първо в po-blizo-src/images, после в images/ в корена на проекта
-for stem in ["bonus-1-pokana", "bonus-2-mek-start", "bonus-3-kalendar"]:
+# бонус 1: търсим първо в po-blizo-src/images, после в images/ в корена на проекта.
+# Бонус 2 и 3 идват готови (WebP 480/800/1122) в po-blizo/assets/img/ — оригиналите са в po-blizo-src/images/.
+for stem in ["bonus-1-pokana"]:
     for d in (HERE / "images", SRC):
         f = d / f"{stem}.png"
         if f.exists():
