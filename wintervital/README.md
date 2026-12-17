@@ -33,6 +33,10 @@ cd wintervital && python3 -m http.server 8080
 
 Качи цялата папка на статичен хостинг (Netlify, Vercel, GitHub Pages, cPanel). За ConvertBuilder първо потвърди поддържания формат за импорт — не се приема, че произволен код се импортира автоматично.
 
+## ConvertBuilder
+
+`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp` с адреса на изображението от медийната библиотека на CB.
+
 ## Смяна на изображенията
 
 Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус кориците са CSS (`.cover` в `index.html`) — заглавията се сменят директно в HTML.

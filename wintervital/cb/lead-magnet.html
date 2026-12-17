@@ -1,0 +1,372 @@
+<!-- WinterVital 360™ · CB блок: Lead Magnet · адрес на стъпката в CB: /lead-magnet -->
+<!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
+<style>:root{
+  --green: #234B40;
+  --green-dark: #1A3830;
+  --bg: #F6F4EE;
+  --mint: #DCE8DF;
+  --gold: #C49A60;
+  --gold-soft: #E9D9BF;
+  --text: #26332F;
+  --muted: #5C6B66;
+  --white: #FFFFFF;
+  --line: rgba(35, 75, 64, .14);
+  --radius: 18px;
+  --shadow: 0 18px 50px -24px rgba(26, 56, 48, .35);
+  --shadow-soft: 0 8px 24px -14px rgba(26, 56, 48, .28);
+  --serif: Georgia, "Times New Roman", "PT Serif", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}.wv-root *,.wv-root *::before,.wv-root *::after{ box-sizing: border-box; }html{ scroll-behavior: smooth; }.wv-root{
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}.wv-root img{ max-width: 100%; height: auto; display: block; }.wv-root a{ color: var(--green); }.wv-root h1,.wv-root h2,.wv-root h3{ font-family: var(--serif); color: var(--green); line-height: 1.2; margin: 0 0 .6em; font-weight: 600; letter-spacing: -.01em; }.wv-root h1{ font-size: 38px; }.wv-root h2{ font-size: 32px; }.wv-root h3{ font-size: 22px; }.wv-root p{ margin: 0 0 1em; }.wv-root .container{ width: min(1140px, 100% - 40px); margin-inline: auto; }.wv-root .narrow{ width: min(760px, 100% - 40px); margin-inline: auto; }.wv-root .center{ text-align: center; }.wv-root .muted{ color: var(--muted); }.wv-root .small{ font-size: 15px; }.wv-root .eyebrow{ display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 12px; }.wv-root .gold-rule{ width: 64px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border: 0; margin: 18px auto 26px; }.wv-root .sr-only{ position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }.wv-root .demo-bar{ background: var(--green-dark); color: #EAF1EC; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: .02em; }.wv-root .demo-bar strong{ color: var(--gold-soft); }.wv-root .demo-bar a{ color: #EAF1EC; }.wv-root .site-header{ background: rgba(246, 244, 238, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }.wv-root .site-header .container{ display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }.wv-root .logo{ display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 21px; color: var(--green); font-weight: 600; }.wv-root .logo svg{ width: 30px; height: 30px; }.wv-root .header-cta{ font-size: 15px; padding: 10px 18px; }.wv-root .steps{ display: flex; gap: 6px; font-size: 13px; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }.wv-root .steps span{ padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }.wv-root .steps .on{ background: var(--green); color: #fff; border-color: var(--green); }.wv-root .steps .done{ background: var(--mint); color: var(--green); border-color: var(--mint); }.wv-root .btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--green); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+  font: 700 17px/1.3 var(--sans); letter-spacing: .02em;
+  padding: 18px 30px; border-radius: 999px; box-shadow: 0 14px 30px -14px rgba(35, 75, 64, .65);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+  text-align: center; max-width: 100%;
+}.wv-root .btn:hover{ background: var(--green-dark); transform: translateY(-2px); }.wv-root .btn:focus-visible,.wv-root a:focus-visible,.wv-root input:focus-visible,.wv-root button:focus-visible{ outline: 3px solid var(--gold); outline-offset: 3px; }.wv-root .btn-lg{ font-size: 18px; padding: 21px 36px; }.wv-root .btn-block{ width: 100%; }.wv-root .btn-ghost{ background: transparent; color: var(--muted); box-shadow: none; font-weight: 500; font-size: 15px; text-decoration: underline; padding: 12px 16px; }.wv-root .btn-ghost:hover{ background: transparent; color: var(--text); transform: none; }.wv-root .btn-outline{ background: transparent; color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }.wv-root .btn-outline:hover{ background: var(--green); color: #fff; }.wv-root .cta-note{ font-size: 14px; color: var(--muted); margin-top: 12px; }.wv-root section{ padding: 88px 0; }.wv-root .section-mint{ background: var(--mint); }.wv-root .section-green{ background: var(--green); color: #EEF3EF; }.wv-root .section-green h2,.wv-root .section-green h3{ color: #fff; }.wv-root .section-white{ background: var(--white); }.wv-root .section-head{ text-align: center; max-width: 760px; margin: 0 auto 48px; }.wv-root .hero{ padding: 64px 0 80px; background:
+  radial-gradient(1200px 500px at 85% -10%, rgba(196, 154, 96, .16), transparent 60%),
+  radial-gradient(900px 500px at -10% 110%, rgba(220, 232, 223, .9), transparent 60%), var(--bg); }.wv-root .hero-grid{ display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }.wv-root .pre-head{ font-size: 16px; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 14px; margin-bottom: 22px; }.wv-root .hero h1{ margin-bottom: 18px; }.wv-root .hero-lead{ font-size: 19px; }.wv-root .no-list{ list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 8px; }.wv-root .no-list li{ display: flex; gap: 10px; align-items: center; font-weight: 600; }.wv-root .no-list li::before{ content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5' fill='none' stroke='%23234B40' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }.wv-root .tagline{ font-family: var(--serif); font-size: 21px; color: var(--green); margin: 26px 0 22px; }.wv-root .hero-media{ position: relative; }.wv-root .hero-media img{ border-radius: 26px; box-shadow: var(--shadow); }.wv-root .hero-media figcaption{ text-align: center; font-size: 14px; color: var(--muted); margin-top: 16px; letter-spacing: .02em; }.wv-root .pain-list{ list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }.wv-root .pain-list li{ background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 16px 52px; position: relative; box-shadow: var(--shadow-soft); }.wv-root .pain-list li::before{ content: ""; position: absolute; left: 20px; top: 24px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); }.wv-root .statement{ font-family: var(--serif); font-size: 24px; color: var(--green); text-align: center; margin-top: 10px; }.wv-root .split{ display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }.wv-root .method-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }.wv-root .pillars{ display: grid; gap: 14px; }.wv-root .pillar{ display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }.wv-root .pillar .num{ width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--serif); font-size: 22px; }.wv-root .pillar h3{ font-size: 19px; margin: 4px 0 4px; }.wv-root .pillar p{ margin: 0; font-size: 16px; color: var(--muted); }.wv-root .method-svg{ width: 100%; max-width: 460px; margin: 0 auto; display: block; }.wv-root .disclaimer-inline{ font-size: 14px; color: var(--muted); font-style: italic; margin-top: 18px; text-align: center; }.wv-root .timeline{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }.wv-root .timeline::before{ content: ""; position: absolute; top: 26px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--gold), var(--green)); opacity: .5; }.wv-root .t-step{ position: relative; text-align: center; }.wv-root .t-dot{ width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--gold); font-family: var(--serif); color: var(--green); font-weight: 700; position: relative; z-index: 1; }.wv-root .t-card{ background: var(--white); border-radius: 16px; padding: 18px 16px; box-shadow: var(--shadow-soft); height: calc(100% - 66px); }.wv-root .t-card strong{ display: block; color: var(--green); font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }.wv-root .t-card p{ font-size: 15px; margin: 0; color: var(--muted); }.wv-root .include-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }.wv-root .include{ background: var(--white); border-radius: 16px; padding: 22px; border: 1px solid var(--line); }.wv-root .include .ico{ width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; margin-bottom: 12px; color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 15px; }.wv-root .include h3{ font-size: 18px; margin-bottom: 6px; }.wv-root .include p{ font-size: 15px; margin: 0; color: var(--muted); }.wv-root .bonus-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }.wv-root .bonus{ display: flex; flex-direction: column; gap: 14px; }.wv-root .cover{
+  aspect-ratio: 3 / 4; border-radius: 14px; position: relative; overflow: hidden; padding: 22px 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+  background: linear-gradient(180deg, #FBFAF6 0%, #F1EEE5 58%, var(--mint) 100%);
+  box-shadow: 0 22px 40px -22px rgba(26, 56, 48, .55), inset 0 0 0 1px rgba(196, 154, 96, .35);
+}.wv-root .cover::after{ content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background:
+    linear-gradient(170deg, transparent 40%, rgba(35, 75, 64, .9) 41%),
+    linear-gradient(195deg, transparent 52%, rgba(35, 75, 64, .65) 53%); }.wv-root .cover .c-leaf{ width: 34px; height: 34px; color: var(--gold); margin-top: 6px; }.wv-root .cover .c-tag{ font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 10px 0 6px; font-weight: 700; }.wv-root .cover .c-title{ font-family: var(--serif); color: var(--green); font-size: 19px; line-height: 1.2; font-weight: 600; }.wv-root .cover .c-line{ width: 50%; height: 1px; background: var(--gold); margin: 12px auto 0; }.wv-root .cover .c-brand{ position: absolute; bottom: 12px; left: 0; right: 0; z-index: 1; color: #fff; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }.wv-root .bonus h3{ font-size: 18px; margin: 0; }.wv-root .bonus p{ font-size: 15px; color: var(--muted); margin: 0; }.wv-root .bonus .val{ font-size: 14px; color: var(--green); font-weight: 700; }.wv-root .offer-card{ background: var(--white); border-radius: 26px; box-shadow: var(--shadow); padding: 44px; max-width: 820px; margin: 0 auto; border: 1px solid rgba(196, 154, 96, .4); }.wv-root .value-table{ width: 100%; border-collapse: collapse; margin: 10px 0 24px; font-size: 16px; }.wv-root .value-table td{ padding: 13px 4px; border-bottom: 1px dashed var(--line); vertical-align: top; }.wv-root .value-table td:last-child{ text-align: right; white-space: nowrap; font-weight: 600; color: var(--green); }.wv-root .value-table tr.total td{ border-bottom: 0; border-top: 2px solid var(--green); font-weight: 700; font-size: 17px; }.wv-root .price-box{ text-align: center; background: var(--mint); border-radius: 18px; padding: 26px 20px; margin-bottom: 24px; }.wv-root .price-box .label{ font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }.wv-root .price-box .price{ font-family: var(--serif); font-size: 56px; color: var(--green); line-height: 1.1; margin: 6px 0; }.wv-root .price-box .diff{ font-size: 15px; color: var(--text); }.wv-root .trust-row{ display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; font-size: 14px; color: var(--muted); margin-top: 18px; }.wv-root .trust-row span::before{ content: "✓ "; color: var(--gold); font-weight: 700; }.wv-root .note-box{ font-size: 14px; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 14px 16px; margin-top: 20px; }.wv-root .guarantee{ display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; max-width: 860px; margin: 0 auto; }.wv-root .seal{ width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; text-align: center; font-family: var(--serif); color: var(--gold-soft); line-height: 1.1; }.wv-root .seal b{ display: block; font-size: 34px; color: #fff; }.wv-root .faq{ max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }.wv-root .faq details{ background: var(--white); border-radius: 14px; border: 1px solid var(--line); padding: 4px 22px; }.wv-root .faq summary{ cursor: pointer; list-style: none; padding: 16px 30px 16px 0; font-weight: 700; color: var(--green); position: relative; }.wv-root .faq summary::-webkit-details-marker{ display: none; }.wv-root .faq summary::after{ content: "+"; position: absolute; right: 0; top: 12px; font-size: 24px; color: var(--gold); font-weight: 400; }.wv-root .faq details[open] summary::after{ content: "–"; }.wv-root .faq details p{ color: var(--muted); font-size: 16px; }.wv-root .final-cta{ text-align: center; }.wv-root .site-footer{ background: var(--green-dark); color: #BFD0C7; font-size: 14px; padding: 40px 0 34px; }.wv-root .site-footer a{ color: #E6EFEA; }.wv-root .footer-links{ display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 16px; }.wv-root .site-footer p{ text-align: center; margin: 6px 0; }.wv-root .page{ padding: 48px 0 80px; }.wv-root .checkout-grid{ display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; }.wv-root .card{ background: var(--white); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }.wv-root .card h2{ font-size: 24px; }.wv-root .field{ margin-bottom: 18px; }.wv-root .field label{ display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }.wv-root .field input[type=text],.wv-root .field input[type=email]{
+  width: 100%; font: 16px var(--sans); padding: 14px 16px; border-radius: 12px; border: 1.5px solid #CBD5CF; background: #FCFCFA; color: var(--text);
+}.wv-root .field input:focus{ border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(35, 75, 64, .14); }.wv-root .field .err{ color: #A1402E; font-size: 14px; margin-top: 6px; display: none; }.wv-root .field.invalid input{ border-color: #A1402E; }.wv-root .field.invalid .err{ display: block; }.wv-root .check{ display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 15px; margin-bottom: 14px; }.wv-root .check input{ width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--green); }.wv-root .check.invalid{ color: #A1402E; }.wv-root .test-pay{ border: 1.5px dashed var(--gold); border-radius: 14px; padding: 16px 18px; background: #FBF7F0; font-size: 15px; margin: 8px 0 20px; }.wv-root .test-pay strong{ color: var(--green); }.wv-root .bump{ border: 2px dashed var(--gold); background: #FFFCF6; border-radius: 16px; padding: 20px; margin: 6px 0 22px; }.wv-root .bump-head{ display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; background: var(--gold-soft); margin: -20px -20px 14px; padding: 14px 20px; border-radius: 14px 14px 0 0; cursor: pointer; }.wv-root .bump-head input{ width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--green); }.wv-root .bump-head span{ font-weight: 800; color: var(--green-dark); }.wv-root .bump p{ font-size: 15px; margin: 0; }.wv-root .summary-list{ list-style: none; margin: 0 0 14px; padding: 0; font-size: 16px; }.wv-root .summary-list li{ display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }.wv-root .summary-list li span:last-child{ white-space: nowrap; font-weight: 600; }.wv-root .summary-total{ display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; color: var(--green); padding-top: 8px; }.wv-root .summary-mock{ border-radius: 14px; margin-bottom: 16px; }.wv-root .sticky{ position: sticky; top: 90px; }.wv-root .oto{ text-align: center; }.wv-root .oto-badge{ display: inline-block; background: var(--gold-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 18px; }.wv-root .oto-card{ max-width: 820px; margin: 0 auto; text-align: left; }.wv-root .oto-feature{ list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }.wv-root .oto-feature li{ padding-left: 32px; position: relative; }.wv-root .oto-feature li::before{ content: "✓"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 13px; display: grid; place-items: center; font-weight: 800; }.wv-root .oto-price{ font-family: var(--serif); font-size: 46px; color: var(--green); text-align: center; margin: 8px 0 4px; }.wv-root .oto-actions{ display: grid; gap: 6px; justify-items: center; margin-top: 18px; }.wv-root .progress{ height: 8px; background: var(--mint); border-radius: 99px; overflow: hidden; max-width: 420px; margin: 0 auto 26px; }.wv-root .progress span{ display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 99px; }.wv-root .ty-icon{ width: 76px; height: 76px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; margin: 0 auto 18px; }.wv-root .log{ list-style: none; padding: 0; margin: 0; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }.wv-root .log li{ padding: 9px 12px; border-left: 3px solid var(--gold); background: var(--bg); border-radius: 0 8px 8px 0; margin-bottom: 8px; }.wv-root .log time{ color: var(--muted); margin-right: 8px; }.wv-root .empty{ color: var(--muted); font-style: italic; }.wv-root .lm-grid{ display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }.wv-root .lm-cover{ max-width: 320px; margin: 0 auto; }.wv-root .lm-cover .cover{ padding: 30px 22px; }.wv-root .lm-cover .c-title{ font-size: 26px; }.wv-root .flow{ display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 10px 0 20px; }.wv-root .flow .node{ background: var(--white); border: 1.5px solid var(--green); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--green); }.wv-root .flow .node.alt{ border-style: dashed; border-color: var(--gold); color: var(--text); }.wv-root .flow .arr{ color: var(--gold); font-weight: 700; }.wv-root .table{ width: 100%; border-collapse: collapse; font-size: 15px; background: var(--white); border-radius: 12px; overflow: hidden; }.wv-root .table th,.wv-root .table td{ padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }.wv-root .table th{ background: var(--green); color: #fff; font-weight: 600; }.wv-root .table-wrap{ overflow-x: auto; }.wv-root .email{ background: var(--white); border-radius: 14px; border: 1px solid var(--line); padding: 20px 22px; margin-bottom: 14px; }.wv-root .email .when{ font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 700; }.wv-root .email h3{ font-size: 19px; margin: 4px 0 8px; }.wv-root .email p{ font-size: 15px; margin: 0 0 8px; color: var(--muted); }.wv-root .bars{ display: grid; gap: 10px; }.wv-root .bar{ display: grid; grid-template-columns: 160px 1fr 90px; gap: 12px; align-items: center; font-size: 15px; }.wv-root .bar .track{ height: 14px; background: var(--mint); border-radius: 99px; overflow: hidden; }.wv-root .bar .fill{ height: 100%; background: var(--green); border-radius: 99px; }.wv-root .tag{ display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--gold-soft); color: var(--green-dark); font-weight: 700; }.wv-root .grid-2{ display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }.wv-root .legal section{ padding: 34px 0; border-bottom: 1px solid var(--line); }.wv-root .reveal{ opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }.wv-root .reveal.in{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {.wv-root .reveal{ opacity: 1; transform: none; transition: none; }html{ scroll-behavior: auto; }.wv-root .btn{ transition: none; } }
+
+
+@media (max-width: 1024px) {.wv-root .bonus-grid{ grid-template-columns: repeat(2, 1fr); }.wv-root .timeline{ grid-template-columns: 1fr; }.wv-root .timeline::before{ display: none; }.wv-root .t-step{ display: grid; grid-template-columns: 52px 1fr; gap: 16px; text-align: left; }.wv-root .t-dot{ margin: 0; }.wv-root .t-card{ height: auto; }
+}
+@media (max-width: 860px) {.wv-root{ font-size: 16px; }.wv-root h1{ font-size: 27px; }.wv-root h2{ font-size: 24px; }.wv-root h3{ font-size: 19px; }.wv-root section{ padding: 60px 0; }.wv-root .hero{ padding: 36px 0 56px; }.wv-root .hero-grid,.wv-root .split,.wv-root .method-grid,.wv-root .checkout-grid,.wv-root .lm-grid,.wv-root .grid-2{ grid-template-columns: 1fr; gap: 32px; }.wv-root .hero-media{ order: -1; max-width: 520px; margin: 0 auto; }.wv-root .hero-lead{ font-size: 17px; }.wv-root .tagline{ font-size: 19px; }.wv-root .include-grid{ grid-template-columns: 1fr; }.wv-root .offer-card{ padding: 26px 20px; }.wv-root .price-box .price{ font-size: 44px; }.wv-root .guarantee{ grid-template-columns: 1fr; justify-items: center; text-align: center; }.wv-root .btn-lg{ font-size: 16px; padding: 18px 22px; width: 100%; }.wv-root .header-cta{ display: none; }.wv-root .steps{ display: none; }.wv-root .sticky{ position: static; }.wv-root .card{ padding: 22px 18px; }.wv-root .bar{ grid-template-columns: 1fr 70px; }.wv-root .bar .label{ grid-column: 1 / -1; }.wv-root .statement{ font-size: 20px; }.wv-root .oto-price{ font-size: 38px; }
+}
+@media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
+}.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: "→"; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: ""; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover > *{ position: relative; z-index: 1; }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: ""; margin: 0; } }
+</style>
+<div class="wv-root" data-page="lead">
+<div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Формата не изпраща данни · Имейлите се симулират</div>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="#C49A60" stroke-width="1.6"/></svg>WinterVital 360™</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="container lm-grid">
+    <div class="lm-cover">
+      <div class="cover" role="img" aria-label="Корица на PDF „7 грешки в зимната грижа за здравето“">
+        <svg class="c-leaf" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div class="c-tag">Безплатен PDF</div>
+        <div class="c-title">7 грешки в зимната грижа за здравето</div>
+        <div class="c-line"></div>
+        <div class="c-brand">WinterVital 360™</div>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Безплатен наръчник</span>
+      <h1>„7 грешки в зимната грижа за здравето“</h1>
+      <p class="hero-lead">Кратък практичен PDF за работещи хора, които искат по-подредена зимна рутина. Въведи имейла си и ще ти изпратим наръчника.</p>
+
+      <div id="lm-form-wrap">
+        <form id="lead-form" class="card" novalidate>
+          <div class="field">
+            <label for="lm-email">Имейл адрес</label>
+            <input type="email" id="lm-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="lm-email-err">
+            <div class="err" id="lm-email-err">Моля, въведи валиден имейл адрес.</div>
+          </div>
+          <label class="check" for="lm-privacy">
+            <input type="checkbox" id="lm-privacy" required>
+            <span>Запознат/а съм с <a href="/legal#privacy" target="_blank" rel="noopener">Политиката за поверителност</a> и искам да получа PDF наръчника.</span>
+          </label>
+          <label class="check" for="lm-marketing">
+            <input type="checkbox" id="lm-marketing">
+            <span>По желание: съгласен/на съм да получавам кратка имейл серия със съвети и информация за WinterVital 360™. Мога да се отпиша по всяко време.</span>
+          </label>
+          <button type="submit" class="btn btn-lg btn-block">ИЗПРАТИ МИ БЕЗПЛАТНИЯ PDF</button>
+          <p class="cta-note center">Без спам. Данните не се изпращат в тази демонстрация.</p>
+        </form>
+      </div>
+
+      <div id="lm-confirm" class="card" tabindex="-1" hidden>
+        <h2>Готово! Провери пощата си.</h2>
+        <p>В реална версия на имейла ти ще пристигне писмо „Твоят зимен наръчник е тук“ с линк към PDF файла.</p>
+        <p class="note-box"><strong>Демо:</strong> PDF файлът е заместител и все още не е добавен. Имейл не е изпратен.</p>
+        <p id="lm-series">Тъй като даде съгласие, ще получиш и кратка серия: <strong>Ден 1</strong> „Защо зимната рутина се разпада?“, <strong>Ден 3</strong> „Четири направления, една система“, <strong>Ден 5</strong> „Започни своя 30-дневен план“.</p>
+        <p id="lm-no-series" class="muted" hidden>Не избра маркетингово съгласие, затова ще получиш само наръчника.</p>
+        <a class="btn" href="/">Виж програмата WinterVital 360™</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <nav class="footer-links" aria-label="Правна информация"><a href="/legal#terms">Общи условия</a><a href="/legal#privacy">Поверителност</a><a href="/legal#contact">Контакт</a></nav>
+  <p>© <span id="year">2026</span> WinterVital 360™ · Демонстрационна версия за изпит</p>
+</div></footer>
+</div>
+<script>/* WinterVital 360™ — демонстрационна логика на фунията.
+   ТЕСТОВ РЕЖИМ: няма реални плащания, няма изпращане на данни, няма съхранение на лични данни.
+   Състоянието на поръчката се пази само в sessionStorage на браузъра (без име/имейл). */
+(function () {
+  'use strict';
+
+  var PRODUCTS = {
+    main:     { name: 'WinterVital 360™ — 30-дневна дигитална програма + 4 бонуса', price: 49.90 },
+    bump:     { name: 'Семеен зимен планер', price: 9.90 },
+    upsell:   { name: 'WinterVital 360 Plus™ — 60-дневна поддържаща програма', price: 29.90 },
+    downsell: { name: 'WinterVital 360 Essential™ — 30-дневен план за затвърждаване', price: 14.90 }
+  };
+  var ORDER_KEY = 'wv360_order';
+  var LOG_KEY = 'wv360_log';
+
+  // ---------- helpers ----------
+  function eur(n) { return n.toFixed(2).replace('.', ',') + ' €'; }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function read(key, fallback) {
+    try { var v = sessionStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function write(key, val) { try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
+  function getOrder() { return read(ORDER_KEY, null); }
+  function saveOrder(o) { write(ORDER_KEY, o); }
+  function go(url) { window.location.href = url; }
+
+  // Демонстрационен лог на автоматизациите (симулира CRM/имейл тригери)
+  function logEvent(event, detail) {
+    var log = read(LOG_KEY, []);
+    log.push({ t: new Date().toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), event: event, detail: detail || '' });
+    write(LOG_KEY, log);
+  }
+
+  function orderLines(o) {
+    var lines = [];
+    if (!o) return lines;
+    if (o.main) lines.push(PRODUCTS.main);
+    if (o.bump) lines.push(PRODUCTS.bump);
+    if (o.upsell === 'accepted') lines.push(PRODUCTS.upsell);
+    else if (o.downsell === 'accepted') lines.push(PRODUCTS.downsell); // никога и двете
+    return lines;
+  }
+  function total(lines) { return lines.reduce(function (s, l) { return s + l.price; }, 0); }
+
+  function renderSummary(listEl, totalEl, lines) {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    lines.forEach(function (l) {
+      var li = document.createElement('li');
+      var a = document.createElement('span'); a.textContent = l.name;
+      var b = document.createElement('span'); b.textContent = eur(l.price);
+      li.appendChild(a); li.appendChild(b); listEl.appendChild(li);
+    });
+    if (totalEl) totalEl.textContent = eur(total(lines));
+  }
+
+  function renderLog(el) {
+    if (!el) return;
+    var log = read(LOG_KEY, []);
+    el.innerHTML = '';
+    if (!log.length) { el.innerHTML = '<li class="empty">Все още няма събития. Премини през фунията, за да ги видиш.</li>'; return; }
+    log.forEach(function (e) {
+      var li = document.createElement('li');
+      var t = document.createElement('time'); t.textContent = e.t;
+      li.appendChild(t);
+      li.appendChild(document.createTextNode(e.event + (e.detail ? ' — ' + e.detail : '')));
+      el.appendChild(li);
+    });
+  }
+
+  // ---------- form validation ----------
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function validateField(input) {
+    var wrap = input.closest('.field, .check');
+    var ok;
+    if (input.type === 'checkbox') ok = !input.required || input.checked;
+    else if (input.type === 'email') ok = EMAIL_RE.test(input.value.trim());
+    else ok = !input.required || input.value.trim().length >= 2;
+    if (wrap) wrap.classList.toggle('invalid', !ok);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+  function validateForm(form) {
+    var inputs = $all('input[required]', form);
+    var firstBad = null;
+    inputs.forEach(function (i) { if (!validateField(i) && !firstBad) firstBad = i; });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  function liveValidate(form) {
+    $all('input[required]', form).forEach(function (i) {
+      i.addEventListener(i.type === 'checkbox' ? 'change' : 'blur', function () { validateField(i); });
+    });
+  }
+
+  // ---------- pages ----------
+  var pages = {
+    landing: function () {
+      // Нова сесия от landing стартира чиста демо поръчка при клик на CTA
+      $all('[data-cta="checkout"]').forEach(function (a) {
+        a.addEventListener('click', function () { logEvent('CTA клик', a.getAttribute('data-cta-id') || 'landing'); });
+      });
+    },
+
+    checkout: function () {
+      var form = $('#checkout-form');
+      var bump = $('#bump');
+      var listEl = $('#summary-list');
+      var totalEl = $('#summary-total');
+      var o = getOrder();
+      if (!o || o.status === 'paid') o = { main: true, bump: false, upsell: null, downsell: null, status: 'checkout' };
+      bump.checked = !!o.bump; // по подразбиране НЕ е маркиран
+      function refresh() { o.bump = bump.checked; renderSummary(listEl, totalEl, orderLines(o)); $('#inline-total').textContent = eur(total(orderLines(o))); }
+      bump.addEventListener('change', function () {
+        refresh();
+        logEvent(bump.checked ? 'Order Bump добавен' : 'Order Bump премахнат', PRODUCTS.bump.name);
+      });
+      refresh();
+      liveValidate(form);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm(form)) return;
+        var btn = $('button[type=submit]', form);
+        btn.disabled = true; btn.textContent = 'Обработка на тестово плащане…';
+        o.status = 'paid';
+        o.orderId = 'WV-DEMO-' + Date.now().toString().slice(-6);
+        o.marketing = $('#marketing').checked;
+        saveOrder(o);
+        logEvent('Тестово плащане успешно', o.orderId + ' · ' + eur(total(orderLines(o))));
+        logEvent('Таг: Купувач WinterVital 360', o.bump ? '+ Семеен зимен планер' : 'без bump');
+        logEvent('Имейл (симулация): Потвърждение на поръчката', 'в опашка');
+        // Личните данни от формата НЕ се записват никъде.
+        setTimeout(function () { go('/upsell'); }, 700);
+      });
+    },
+
+    upsell: function () {
+      var o = getOrder();
+      if (!o || o.status !== 'paid') return go('/checkout');
+      if (o.upsell === 'accepted' || o.downsell) return go('/thank-you');
+      $('#accept').addEventListener('click', function () {
+        o.upsell = 'accepted'; o.downsell = null; saveOrder(o);
+        logEvent('Upsell приет', PRODUCTS.upsell.name + ' · ' + eur(PRODUCTS.upsell.price));
+        go('/thank-you'); // при приемане Downsell се прескача
+      });
+      $('#decline').addEventListener('click', function () {
+        o.upsell = 'declined'; saveOrder(o);
+        logEvent('Upsell отказан', 'пренасочване към Downsell');
+        go('/downsell');
+      });
+    },
+
+    downsell: function () {
+      var o = getOrder();
+      if (!o || o.status !== 'paid') return go('/checkout');
+      if (o.upsell !== 'declined') return go(o.upsell === 'accepted' ? '/thank-you' : '/upsell');
+      if (o.downsell) return go('/thank-you');
+      $('#accept').addEventListener('click', function () {
+        o.downsell = 'accepted'; saveOrder(o);
+        logEvent('Downsell приет', PRODUCTS.downsell.name + ' · ' + eur(PRODUCTS.downsell.price));
+        go('/thank-you');
+      });
+      $('#decline').addEventListener('click', function () {
+        o.downsell = 'declined'; saveOrder(o);
+        logEvent('Downsell отказан', '');
+        go('/thank-you');
+      });
+    },
+
+    thankyou: function () {
+      var o = getOrder();
+      if (!o || o.status !== 'paid') { $('#ty-content').hidden = true; $('#ty-empty').hidden = false; return; }
+      if (!o.finalLogged) {
+        o.finalLogged = true; saveOrder(o);
+        logEvent('Поръчка финализирана', o.orderId + ' · общо ' + eur(total(orderLines(o))));
+        logEvent('Автоматизация (симулация): серия „Седмични напомняния“', 'старт след активиране');
+        logEvent('Автоматизация (симулация): Club оферта', 'насрочена след края на закупените програми');
+      }
+      $('#order-id').textContent = o.orderId;
+      renderSummary($('#summary-list'), $('#summary-total'), orderLines(o));
+      renderLog($('#automation-log'));
+      $('#restart').addEventListener('click', function () {
+        sessionStorage.removeItem(ORDER_KEY); sessionStorage.removeItem(LOG_KEY);
+        go('/');
+      });
+    },
+
+    lead: function () {
+      var form = $('#lead-form');
+      liveValidate(form);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm(form)) return;
+        var consent = $('#lm-marketing').checked;
+        logEvent('Lead magnet заявка', '„7 грешки в зимната грижа за здравето“');
+        logEvent('Имейл Lead 0 (симулация)', '„Твоят зимен наръчник е тук“');
+        if (consent) logEvent('Имейл серия (симулация)', 'Ден 1, Ден 3, Ден 5 насрочени');
+        else logEvent('Без маркетингово съгласие', 'серията НЕ се стартира');
+        $('#lm-form-wrap').hidden = true;
+        var ok = $('#lm-confirm');
+        ok.hidden = false;
+        $('#lm-series').hidden = !consent;
+        $('#lm-no-series').hidden = consent;
+        ok.focus();
+        form.reset(); // не пазим имейла
+      });
+    },
+
+    project: function () {
+      renderLog($('#automation-log'));
+      var clear = $('#clear-log');
+      if (clear) clear.addEventListener('click', function () { sessionStorage.removeItem(LOG_KEY); renderLog($('#automation-log')); });
+      var club = $('#club-form');
+      if (club) {
+        club.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!validateForm(club)) return;
+          logEvent('Club (симулация)', 'съгласие за автоматично подновяване получено — реален абонамент НЕ е активиран');
+          $('#club-ok').hidden = false;
+          renderLog($('#automation-log'));
+        });
+      }
+    }
+  };
+
+  // ---------- reveal on scroll ----------
+  function reveal() {
+    var els = $all('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function init() {
+    var holder = document.querySelector('[data-page]'); // body или обвивка в ConvertBuilder
+    var page = holder ? holder.getAttribute('data-page') : '';
+    if (pages[page]) pages[page]();
+    reveal();
+    var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+  }
+  // В ConvertBuilder скриптът може да се зареди след DOMContentLoaded
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.WV360 = { eur: eur, PRODUCTS: PRODUCTS }; // за отстраняване на грешки в демото
+})();
+</script>

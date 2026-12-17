@@ -234,12 +234,15 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var page = document.body.getAttribute('data-page');
+  function init() {
+    var holder = document.querySelector('[data-page]'); // body или обвивка в ConvertBuilder
+    var page = holder ? holder.getAttribute('data-page') : '';
     if (pages[page]) pages[page]();
     reveal();
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
-  });
+  }
+  // В ConvertBuilder скриптът може да се зареди след DOMContentLoaded
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
   window.WV360 = { eur: eur, PRODUCTS: PRODUCTS }; // за отстраняване на грешки в демото
 })();
