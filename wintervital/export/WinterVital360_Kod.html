@@ -25,6 +25,7 @@ pre{background:#fff;border:1px solid #dfe5e0;border-radius:10px;padding:16px;ove
 | `assets/hero-mockup.webp` | Основен продуктов mockup |
 | `assets/winter-moment.webp` | Емоционална снимка в секция „Познат сценарий“ |
 | `assets/wintervital-{nutrition,movement,recovery,protection}.webp` | Снимки на четирите направления на Метода 4×360™ (4:3, 1200×900, WebP) |
+| `assets/bonus-{winter-menu,evening-reset,tracker,office-rhythm}.webp` | Mockup-и на четирите бонуса (1:1, 900×900, WebP; демонстрационни визуализации) |
 
 ## Логика
 
@@ -48,7 +49,7 @@ cd wintervital &amp;&amp; python3 -m http.server 8080
 
 ## Смяна на изображенията
 
-Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус кориците са CSS (`.cover` в `index.html`) — заглавията се сменят директно в HTML.
+Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус изображенията са `assets/bonus-*.webp` (квадрат 1:1); корицата на lead magnet-а е CSS (`.cover`).
 
 ## Липсващи интеграции (преди реално пускане)
 
@@ -246,23 +247,62 @@ cd wintervital &amp;&amp; python3 -m http.server 8080
       &lt;span class=&quot;eyebrow&quot;&gt;Включени бонуси&lt;/span&gt;
       &lt;h2&gt;Четири практични бонуса към програмата&lt;/h2&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;bonus-grid reveal&quot;&gt;
-      &lt;article class=&quot;bonus&quot;&gt;
-        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 1&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Зимно меню за заети хора&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
-        &lt;h3&gt;Зимно меню за заети хора&lt;/h3&gt;&lt;p&gt;14-дневно примерно меню, рецепти и списък за пазаруване.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 19,90 €&lt;/span&gt;
+    &lt;div class=&quot;bonus-cards reveal&quot;&gt;
+      &lt;article class=&quot;bonus-card&quot;&gt;
+        &lt;figure class=&quot;bc-media&quot;&gt;
+          &lt;img src=&quot;assets/bonus-winter-menu.webp&quot; width=&quot;900&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Таблет с корица „Зимно меню за заети хора“ — 14-дневно меню, рецепти и списък за пазаруване&quot;&gt;
+          &lt;span class=&quot;bc-tag&quot;&gt;Бонус №1&lt;/span&gt;
+          &lt;figcaption&gt;Демонстрационна визуализация на дигиталния продукт&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;div class=&quot;bc-body&quot;&gt;
+          &lt;h3&gt;Зимно меню за заети хора&lt;/h3&gt;
+          &lt;p&gt;14-дневно примерно меню, лесни рецепти и готов списък за пазаруване. Спестяваш време в планирането и организирането на балансирано хранене.&lt;/p&gt;
+          &lt;div class=&quot;bc-value&quot;&gt;&lt;span&gt;Стойност: &lt;strong&gt;19,90 €&lt;/strong&gt;&lt;/span&gt;&lt;span class=&quot;bc-free&quot;&gt;Включен без допълнително заплащане&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
       &lt;/article&gt;
-      &lt;article class=&quot;bonus&quot;&gt;
-        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 2&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Вечерен Reset&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
-        &lt;h3&gt;Вечерен Reset&lt;/h3&gt;&lt;p&gt;Наръчник и аудио за релаксация.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 14,90 €&lt;/span&gt;
+      &lt;article class=&quot;bonus-card&quot;&gt;
+        &lt;figure class=&quot;bc-media&quot;&gt;
+          &lt;img src=&quot;assets/bonus-evening-reset.webp&quot; width=&quot;900&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Таблет с аудио плейър „Вечерен Reset“ — наръчник и аудио за релаксация, до свещ и лавандула&quot;&gt;
+          &lt;span class=&quot;bc-tag&quot;&gt;Бонус №2&lt;/span&gt;
+          &lt;figcaption&gt;Демонстрационна визуализация на дигиталния продукт&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;div class=&quot;bc-body&quot;&gt;
+          &lt;h3&gt;Вечерен Reset&lt;/h3&gt;
+          &lt;p&gt;Дигитален наръчник и аудио за релаксация, които ти помагат да се освободиш от напрежението след натоварения ден и да изградиш спокоен вечерен ритуал.&lt;/p&gt;
+          &lt;div class=&quot;bc-value&quot;&gt;&lt;span&gt;Стойност: &lt;strong&gt;14,90 €&lt;/strong&gt;&lt;/span&gt;&lt;span class=&quot;bc-free&quot;&gt;Включен без допълнително заплащане&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
       &lt;/article&gt;
-      &lt;article class=&quot;bonus&quot;&gt;
-        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 3&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;WinterVital Tracker&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
-        &lt;h3&gt;WinterVital Tracker&lt;/h3&gt;&lt;p&gt;Интерактивен дигитален дневник за навици, сън, субективна енергия и задачи.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 14,90 €&lt;/span&gt;
+      &lt;article class=&quot;bonus-card&quot;&gt;
+        &lt;figure class=&quot;bc-media&quot;&gt;
+          &lt;img src=&quot;assets/bonus-tracker.webp&quot; width=&quot;900&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Таблет с екран на „WinterVital Tracker“ — седмична таблица за отбелязване на навици&quot;&gt;
+          &lt;span class=&quot;bc-tag&quot;&gt;Бонус №3&lt;/span&gt;
+          &lt;figcaption&gt;Демонстрационна визуализация на дигиталния продукт&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;div class=&quot;bc-body&quot;&gt;
+          &lt;h3&gt;WinterVital Tracker&lt;/h3&gt;
+          &lt;p&gt;Интерактивен дигитален дневник за проследяване на ежедневните навици, съня, субективното усещане за енергия и личния напредък.&lt;/p&gt;
+          &lt;div class=&quot;bc-value&quot;&gt;&lt;span&gt;Стойност: &lt;strong&gt;14,90 €&lt;/strong&gt;&lt;/span&gt;&lt;span class=&quot;bc-free&quot;&gt;Включен без допълнително заплащане&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
       &lt;/article&gt;
-      &lt;article class=&quot;bonus&quot;&gt;
-        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 4&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Здравословен ритъм в офиса&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
-        &lt;h3&gt;Здравословен ритъм в офиса&lt;/h3&gt;&lt;p&gt;Хранене, движение, хидратация, хигиена и натоварване.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 19,90 €&lt;/span&gt;
+      &lt;article class=&quot;bonus-card&quot;&gt;
+        &lt;figure class=&quot;bc-media&quot;&gt;
+          &lt;img src=&quot;assets/bonus-office-rhythm.webp&quot; width=&quot;900&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Лаптоп с корица „Здравословен ритъм в офиса“ — практически наръчник, на бюро до прозорец&quot;&gt;
+          &lt;span class=&quot;bc-tag&quot;&gt;Бонус №4&lt;/span&gt;
+          &lt;figcaption&gt;Демонстрационна визуализация на дигиталния продукт&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;div class=&quot;bc-body&quot;&gt;
+          &lt;h3&gt;Здравословен ритъм в офиса&lt;/h3&gt;
+          &lt;p&gt;Практически дигитален наръчник за балансирано хранене, хидратация, активни почивки и полезни навици през натоварения работен ден.&lt;/p&gt;
+          &lt;div class=&quot;bc-value&quot;&gt;&lt;span&gt;Стойност: &lt;strong&gt;19,90 €&lt;/strong&gt;&lt;/span&gt;&lt;span class=&quot;bc-free&quot;&gt;Включен без допълнително заплащане&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
       &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bonus-summary reveal&quot;&gt;
+      &lt;p class=&quot;bs-row&quot;&gt;&lt;span&gt;Обща стойност на бонусите&lt;/span&gt;&lt;strong&gt;69,60 €&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class=&quot;bs-note&quot;&gt;Получаваш всички четири бонуса без допълнително заплащане с WinterVital 360™.&lt;/p&gt;
+      &lt;p class=&quot;bs-row&quot;&gt;&lt;span&gt;Обща предложена стойност на пакета&lt;/span&gt;&lt;strong&gt;149,50 €&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class=&quot;bs-row bs-final&quot;&gt;&lt;span&gt;Твоята крайна цена&lt;/span&gt;&lt;strong&gt;49,90 €&lt;/strong&gt;&lt;/p&gt;
+      &lt;a class=&quot;btn btn-lg btn-block&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;bonuses&quot;&gt;ЗАПОЧНИ СВОЯТА 30-ДНЕВНА ПРОМЯНА&lt;/a&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 &lt;/section&gt;
@@ -1190,6 +1230,38 @@ section { padding: 88px 0; }
   .pc-body p { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .pillar-card, .pillar-card:hover { transition: none; transform: none; } }
+
+/* Bonus mockup cards (v5) */
+.bonus-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }
+.bonus-card { background: var(--bg); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .25); }
+.bc-media { margin: 0; position: relative; background: var(--mint); }
+.bc-media img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }
+.bc-tag { position: absolute; top: 16px; left: 16px; background: linear-gradient(135deg, #D7B57E, var(--gold)); color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; box-shadow: 0 8px 18px -10px rgba(26, 56, 48, .6); }
+.bc-media figcaption { position: absolute; right: 12px; bottom: 12px; background: rgba(26, 56, 48, .72); color: #F6F4EE; font-size: 12px; padding: 5px 10px; border-radius: 8px; backdrop-filter: blur(4px); }
+.bc-body { padding: 26px 30px 30px; display: flex; flex-direction: column; flex: 1; }
+.bc-body h3 { font-size: 22px; margin: 0 0 10px; }
+.bc-body p { margin: 0 0 20px; color: var(--muted); font-size: 17px; }
+.bc-value { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px dashed rgba(196, 154, 96, .6); padding-top: 16px; font-size: 16px; }
+.bc-value strong { color: var(--green); font-family: var(--serif); font-size: 20px; }
+.bc-free { background: var(--mint); color: var(--green); font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 99px; }
+.bonus-summary { max-width: 640px; margin: 48px auto 0; background: var(--bg); border: 1px solid rgba(196, 154, 96, .45); border-radius: 22px; padding: 30px 34px; box-shadow: var(--shadow-soft); }
+.bs-row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin: 0; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.bs-row strong { color: var(--green); font-family: var(--serif); font-size: 22px; white-space: nowrap; }
+.bs-note { margin: 4px 0 6px; color: var(--muted); font-size: 15px; }
+.bs-final { border-bottom: 0; padding: 14px 0 22px; font-weight: 700; color: var(--green); }
+.bs-final strong { font-size: 36px; }
+@media (max-width: 860px) {
+  .bonus-cards { grid-template-columns: 1fr; gap: 26px; max-width: 520px; }
+  .bc-body { padding: 20px 22px 24px; }
+  .bc-body h3 { font-size: 20px; }
+  .bc-body p { font-size: 16px; }
+  .bonus-summary { padding: 22px 20px; margin-top: 36px; }
+  .bs-final strong { font-size: 30px; }
+}
+@media (max-width: 860px) {
+  .bc-media figcaption { position: static; display: block; border-radius: 0; background: var(--green-dark); text-align: center; font-size: 12px; padding: 7px 10px; backdrop-filter: none; }
+  .bc-free { font-size: 13px; white-space: nowrap; }
+}
 </code></pre></section><section id="f10"><h2>app.js</h2><pre><code>/* WinterVital 360™ — демонстрационна логика на фунията.
    ТЕСТОВ РЕЖИМ: няма реални плащания, няма изпращане на данни, няма съхранение на лични данни.
    Състоянието на поръчката се пази само в sessionStorage на браузъра (без име/имейл). */
@@ -1449,8 +1521,6 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / &quot;cb&quot;
-IMG_URL = &quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp&quot;
-IMG2_URL = &quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp&quot;
 
 # Страница -&gt; slug на стъпката в CB (страницата в CB трябва да има точно този адрес)
 PAGES = [
@@ -1588,10 +1658,10 @@ a{{color:inherit}}
 &lt;main class=&quot;wrap&quot;&gt;
 &lt;ol class=&quot;how&quot;&gt;
 &lt;li&gt;В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: &lt;b&gt;/&lt;/b&gt;, &lt;b&gt;/checkout&lt;/b&gt;, &lt;b&gt;/upsell&lt;/b&gt;, &lt;b&gt;/downsell&lt;/b&gt;, &lt;b&gt;/thank-you&lt;/b&gt;, &lt;b&gt;/lead-magnet&lt;/b&gt;, &lt;b&gt;/legal&lt;/b&gt;. Всички трябва да са на един и същ домейн.&lt;/li&gt;
-&lt;li&gt;Качи изображенията от папка &lt;b&gt;assets/&lt;/b&gt; (hero-mockup, winter-moment, wintervital-nutrition, wintervital-movement, wintervital-recovery, wintervital-protection — всички .webp) в медийната библиотека на CB.&lt;/li&gt;
+&lt;li&gt;Качи изображенията от папка &lt;b&gt;assets/&lt;/b&gt; (всички .webp файлове: hero-mockup, winter-moment, 4 снимки wintervital-* за метода и 4 корици bonus-* за бонусите) в медийната библиотека на CB.&lt;/li&gt;
 &lt;li&gt;Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент &lt;b&gt;Custom HTML/JS&lt;/b&gt;.&lt;/li&gt;
 &lt;li&gt;Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.&lt;/li&gt;
-&lt;li&gt;В кода замени &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/&lt;/b&gt; с началото на адреса на файловете в CB (ако всички са в една папка — с една операция „Намери и замени“). Landing има 6 изображения, Checkout — 1.&lt;/li&gt;
+&lt;li&gt;В кода замени &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/&lt;/b&gt; с началото на адреса на файловете в CB (ако всички са в една папка — с една операция „Намери и замени“). Landing има 10 изображения, Checkout — 1.&lt;/li&gt;
 &lt;li&gt;Публикувай и мини през цялата фуния в режим Preview.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p class=&quot;warn&quot;&gt;Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.&lt;/p&gt;

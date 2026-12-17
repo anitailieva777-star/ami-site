@@ -60,7 +60,11 @@
 }.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
 @media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }.wv-root .bonus-cards{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .bonus-card{ background: var(--bg); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .25); }.wv-root .bc-media{ margin: 0; position: relative; background: var(--mint); }.wv-root .bc-media img{ width: 100%; aspect-ratio: 1 / 1; object-fit: contain; }.wv-root .bc-tag{ position: absolute; top: 16px; left: 16px; background: linear-gradient(135deg, #D7B57E, var(--gold)); color: var(--green-dark); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; border-radius: 99px; box-shadow: 0 8px 18px -10px rgba(26, 56, 48, .6); }.wv-root .bc-media figcaption{ position: absolute; right: 12px; bottom: 12px; background: rgba(26, 56, 48, .72); color: #F6F4EE; font-size: 12px; padding: 5px 10px; border-radius: 8px; backdrop-filter: blur(4px); }.wv-root .bc-body{ padding: 26px 30px 30px; display: flex; flex-direction: column; flex: 1; }.wv-root .bc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .bc-body p{ margin: 0 0 20px; color: var(--muted); font-size: 17px; }.wv-root .bc-value{ margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px dashed rgba(196, 154, 96, .6); padding-top: 16px; font-size: 16px; }.wv-root .bc-value strong{ color: var(--green); font-family: var(--serif); font-size: 20px; }.wv-root .bc-free{ background: var(--mint); color: var(--green); font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 99px; }.wv-root .bonus-summary{ max-width: 640px; margin: 48px auto 0; background: var(--bg); border: 1px solid rgba(196, 154, 96, .45); border-radius: 22px; padding: 30px 34px; box-shadow: var(--shadow-soft); }.wv-root .bs-row{ display: flex; justify-content: space-between; gap: 16px; align-items: baseline; margin: 0; padding: 10px 0; border-bottom: 1px dashed var(--line); }.wv-root .bs-row strong{ color: var(--green); font-family: var(--serif); font-size: 22px; white-space: nowrap; }.wv-root .bs-note{ margin: 4px 0 6px; color: var(--muted); font-size: 15px; }.wv-root .bs-final{ border-bottom: 0; padding: 14px 0 22px; font-weight: 700; color: var(--green); }.wv-root .bs-final strong{ font-size: 36px; }
+@media (max-width: 860px) {.wv-root .bonus-cards{ grid-template-columns: 1fr; gap: 26px; max-width: 520px; }.wv-root .bc-body{ padding: 20px 22px 24px; }.wv-root .bc-body h3{ font-size: 20px; }.wv-root .bc-body p{ font-size: 16px; }.wv-root .bonus-summary{ padding: 22px 20px; margin-top: 36px; }.wv-root .bs-final strong{ font-size: 30px; }
+}
+@media (max-width: 860px) {.wv-root .bc-media figcaption{ position: static; display: block; border-radius: 0; background: var(--green-dark); text-align: center; font-size: 12px; padding: 7px 10px; backdrop-filter: none; }.wv-root .bc-free{ font-size: 13px; white-space: nowrap; }
+}
 </style>
 <div class="wv-root" data-page="landing">
 <div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Изпитна версия · Без реални плащания</div>
@@ -239,23 +243,62 @@
       <span class="eyebrow">Включени бонуси</span>
       <h2>Четири практични бонуса към програмата</h2>
     </div>
-    <div class="bonus-grid reveal">
-      <article class="bonus">
-        <div class="cover" aria-hidden="true"><svg class="c-leaf" viewBox="0 0 32 32"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div class="c-tag">Бонус 1</div><div class="c-title">Зимно меню за заети хора</div><div class="c-line"></div><div class="c-brand">WinterVital 360™</div></div>
-        <h3>Зимно меню за заети хора</h3><p>14-дневно примерно меню, рецепти и списък за пазаруване.</p><span class="val">Предложена стойност: 19,90 €</span>
+    <div class="bonus-cards reveal">
+      <article class="bonus-card">
+        <figure class="bc-media">
+          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-winter-menu.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с корица „Зимно меню за заети хора“ — 14-дневно меню, рецепти и списък за пазаруване">
+          <span class="bc-tag">Бонус №1</span>
+          <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
+        </figure>
+        <div class="bc-body">
+          <h3>Зимно меню за заети хора</h3>
+          <p>14-дневно примерно меню, лесни рецепти и готов списък за пазаруване. Спестяваш време в планирането и организирането на балансирано хранене.</p>
+          <div class="bc-value"><span>Стойност: <strong>19,90 €</strong></span><span class="bc-free">Включен без допълнително заплащане</span></div>
+        </div>
       </article>
-      <article class="bonus">
-        <div class="cover" aria-hidden="true"><svg class="c-leaf" viewBox="0 0 32 32"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div class="c-tag">Бонус 2</div><div class="c-title">Вечерен Reset</div><div class="c-line"></div><div class="c-brand">WinterVital 360™</div></div>
-        <h3>Вечерен Reset</h3><p>Наръчник и аудио за релаксация.</p><span class="val">Предложена стойност: 14,90 €</span>
+      <article class="bonus-card">
+        <figure class="bc-media">
+          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-evening-reset.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с аудио плейър „Вечерен Reset“ — наръчник и аудио за релаксация, до свещ и лавандула">
+          <span class="bc-tag">Бонус №2</span>
+          <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
+        </figure>
+        <div class="bc-body">
+          <h3>Вечерен Reset</h3>
+          <p>Дигитален наръчник и аудио за релаксация, които ти помагат да се освободиш от напрежението след натоварения ден и да изградиш спокоен вечерен ритуал.</p>
+          <div class="bc-value"><span>Стойност: <strong>14,90 €</strong></span><span class="bc-free">Включен без допълнително заплащане</span></div>
+        </div>
       </article>
-      <article class="bonus">
-        <div class="cover" aria-hidden="true"><svg class="c-leaf" viewBox="0 0 32 32"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div class="c-tag">Бонус 3</div><div class="c-title">WinterVital Tracker</div><div class="c-line"></div><div class="c-brand">WinterVital 360™</div></div>
-        <h3>WinterVital Tracker</h3><p>Интерактивен дигитален дневник за навици, сън, субективна енергия и задачи.</p><span class="val">Предложена стойност: 14,90 €</span>
+      <article class="bonus-card">
+        <figure class="bc-media">
+          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-tracker.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с екран на „WinterVital Tracker“ — седмична таблица за отбелязване на навици">
+          <span class="bc-tag">Бонус №3</span>
+          <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
+        </figure>
+        <div class="bc-body">
+          <h3>WinterVital Tracker</h3>
+          <p>Интерактивен дигитален дневник за проследяване на ежедневните навици, съня, субективното усещане за енергия и личния напредък.</p>
+          <div class="bc-value"><span>Стойност: <strong>14,90 €</strong></span><span class="bc-free">Включен без допълнително заплащане</span></div>
+        </div>
       </article>
-      <article class="bonus">
-        <div class="cover" aria-hidden="true"><svg class="c-leaf" viewBox="0 0 32 32"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><div class="c-tag">Бонус 4</div><div class="c-title">Здравословен ритъм в офиса</div><div class="c-line"></div><div class="c-brand">WinterVital 360™</div></div>
-        <h3>Здравословен ритъм в офиса</h3><p>Хранене, движение, хидратация, хигиена и натоварване.</p><span class="val">Предложена стойност: 19,90 €</span>
+      <article class="bonus-card">
+        <figure class="bc-media">
+          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-office-rhythm.webp" width="900" height="900" loading="lazy" decoding="async" alt="Лаптоп с корица „Здравословен ритъм в офиса“ — практически наръчник, на бюро до прозорец">
+          <span class="bc-tag">Бонус №4</span>
+          <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
+        </figure>
+        <div class="bc-body">
+          <h3>Здравословен ритъм в офиса</h3>
+          <p>Практически дигитален наръчник за балансирано хранене, хидратация, активни почивки и полезни навици през натоварения работен ден.</p>
+          <div class="bc-value"><span>Стойност: <strong>19,90 €</strong></span><span class="bc-free">Включен без допълнително заплащане</span></div>
+        </div>
       </article>
+    </div>
+    <div class="bonus-summary reveal">
+      <p class="bs-row"><span>Обща стойност на бонусите</span><strong>69,60 €</strong></p>
+      <p class="bs-note">Получаваш всички четири бонуса без допълнително заплащане с WinterVital 360™.</p>
+      <p class="bs-row"><span>Обща предложена стойност на пакета</span><strong>149,50 €</strong></p>
+      <p class="bs-row bs-final"><span>Твоята крайна цена</span><strong>49,90 €</strong></p>
+      <a class="btn btn-lg btn-block" href="/checkout" data-cta="checkout" data-cta-id="bonuses">ЗАПОЧНИ СВОЯТА 30-ДНЕВНА ПРОМЯНА</a>
     </div>
   </div>
 </section>

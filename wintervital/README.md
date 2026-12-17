@@ -18,6 +18,7 @@
 | `assets/hero-mockup.webp` | Основен продуктов mockup |
 | `assets/winter-moment.webp` | Емоционална снимка в секция „Познат сценарий“ |
 | `assets/wintervital-{nutrition,movement,recovery,protection}.webp` | Снимки на четирите направления на Метода 4×360™ (4:3, 1200×900, WebP) |
+| `assets/bonus-{winter-menu,evening-reset,tracker,office-rhythm}.webp` | Mockup-и на четирите бонуса (1:1, 900×900, WebP; демонстрационни визуализации) |
 
 ## Логика
 
@@ -41,7 +42,7 @@ cd wintervital && python3 -m http.server 8080
 
 ## Смяна на изображенията
 
-Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус кориците са CSS (`.cover` в `index.html`) — заглавията се сменят директно в HTML.
+Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус изображенията са `assets/bonus-*.webp` (квадрат 1:1); корицата на lead magnet-а е CSS (`.cover`).
 
 ## Липсващи интеграции (преди реално пускане)
 
