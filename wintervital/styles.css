@@ -501,3 +501,35 @@ section { padding: 88px 0; }
 }
 .grid-2 > *, .swot > *, .oto-grid > * { min-width: 0; }
 @media (max-width: 480px) { .include-grid { grid-template-columns: 1fr !important; } }
+
+/* ===== v7: аудитория — центрирана, удебелена, първа на всички устройства ===== */
+.audience { max-width: 860px; margin: 0 auto 40px; text-align: center; font-family: var(--sans); font-size: 20px; line-height: 1.45; font-weight: 700; color: var(--green); background: var(--white); border: 1px solid rgba(196, 154, 96, .55); border-radius: 18px; padding: 18px 28px; box-shadow: var(--shadow-soft); position: relative; }
+.audience::before, .audience::after { content: ""; display: block; width: 56px; height: 2px; background: var(--gold); margin: 0 auto 10px; }
+.audience::after { margin: 10px auto 0; }
+@media (max-width: 860px) {
+  .audience { font-size: 17px; padding: 14px 16px; margin-bottom: 24px; border-radius: 14px; }
+}
+@media (max-width: 400px) {
+  .audience { font-size: 16px; }
+}
+.bc-media figcaption { font-size: 13px !important; }
+.checkout-h1 { font-size: 32px; }
+@media (max-width: 860px) {
+  .checkout-h1, .oto h1 { font-size: 26px; }
+  .oto-price { font-size: 40px; }
+}
+
+/* ===== v7: изолация от глобалните стилове на ConvertBuilder (Bootstrap класове и общи тагове) ===== */
+.container, .narrow { padding-left: 0; padding-right: 0; max-width: none; }
+.btn { height: auto; min-height: 48px; box-sizing: border-box; white-space: normal; vertical-align: middle; }
+.card { display: block; height: auto; }
+.progress { display: block; }
+h1, h2, h3, p, li, td, th, label, summary, figcaption { text-align: inherit; }
+img { width: auto; max-width: 100%; height: auto; }
+@media (max-width: 480px) {
+  .bump-media { grid-template-columns: 1fr; gap: 12px; }
+  .bump-media img { width: 150px; height: 150px; margin: 0 auto; }
+  .card { padding: 22px 18px; }
+  .bump { padding: 18px 16px; }
+  .bump-head { margin: -18px -16px 14px; padding: 14px 16px; }
+}
