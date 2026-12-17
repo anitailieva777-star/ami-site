@@ -1,6 +1,6 @@
 <!-- WinterVital 360™ · CB блок: Downsell — WinterVital 360 Essential™ · адрес на стъпката в CB: /downsell -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
-<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/ -->
 <script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
@@ -95,7 +95,7 @@
     <div class="card oto-card" style="max-width:1040px">
       <div class="oto-grid">
         <figure style="margin:0">
-          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/downsell-essential.webp" width="900" height="900" decoding="async" alt="WinterVital 360 Essential™ — 30-дневен план на екрана на таблет до чаша чай и тетрадка">
+          <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/downsell-essential.webp" width="900" height="900" decoding="async" alt="WinterVital 360 Essential™ — 30-дневен план на екрана на таблет до чаша чай и тетрадка">
           <figcaption class="media-note">Демонстрационна визуализация на дигиталния продукт</figcaption>
         </figure>
         <div>

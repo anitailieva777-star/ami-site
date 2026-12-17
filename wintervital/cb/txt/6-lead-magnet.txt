@@ -1,6 +1,6 @@
 <!-- WinterVital 360™ · CB блок: Lead Magnet · адрес на стъпката в CB: /lead-magnet -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
-<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/ -->
 <script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
@@ -86,7 +86,7 @@
 <section class="hero">
   <div class="container lm-grid">
     <figure class="lm-media" style="margin:0">
-      <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/lead-magnet-7-mistakes.webp" width="900" height="900" fetchpriority="high" alt="Безплатен PDF наръчник „7 грешки в зимната грижа за здравето“ от WinterVital 360™ на екрана на таблет до чаша чай с лимон">
+      <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/lead-magnet-7-mistakes.webp" width="900" height="900" fetchpriority="high" alt="Безплатен PDF наръчник „7 грешки в зимната грижа за здравето“ от WinterVital 360™ на екрана на таблет до чаша чай с лимон">
       <figcaption class="media-note">Демонстрационна визуализация · Наръчникът е PDF файл</figcaption>
     </figure>
     <div>

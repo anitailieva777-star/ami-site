@@ -1,6 +1,6 @@
 <!-- WinterVital 360™ · CB блок: Recurring — WinterVital 360 Club™ · адрес на стъпката в CB: /club -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
-<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/ -->
 <script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
@@ -92,7 +92,7 @@
         <div class="hero-price" style="margin:10px 0 4px"><span class="hp-num">9,90 € / месец</span><span class="hp-sub">автоматично подновяване само при изрично съгласие · прекратяване по всяко време</span></div>
       </div>
       <figure class="hero-media" style="margin:0">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Бранд визия на WinterVital 360™ — дигитални материали на таблет, смартфон и електронен четец">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/hero-mockup.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Бранд визия на WinterVital 360™ — дигитални материали на таблет, смартфон и електронен четец">
         <figcaption>Временна бранд визия · Club няма отделно продуктово изображение</figcaption>
       </figure>
     </div>

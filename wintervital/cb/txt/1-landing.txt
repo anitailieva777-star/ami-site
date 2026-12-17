@@ -1,6 +1,6 @@
 <!-- WinterVital 360™ · CB блок: Landing (продажбена страница) · адрес на стъпката в CB: / -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
-<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/ -->
 <script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
@@ -108,7 +108,7 @@
       </div>
     </div>
     <figure class="hero-media">
-      <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp" width="1254" height="1254" alt="WinterVital 360™ на таблет, „30-дневен план“ на смартфон и „Практически наръчник“ на електронен четец върху дървена маса със зимен фон" fetchpriority="high">
+      <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/hero-mockup.webp" width="1254" height="1254" alt="WinterVital 360™ на таблет, „30-дневен план“ на смартфон и „Практически наръчник“ на електронен четец върху дървена маса със зимен фон" fetchpriority="high">
       <figcaption>100% дигитален продукт • Достъп онлайн • Без разходи за доставка</figcaption>
     </figure>
   </div>
@@ -123,7 +123,7 @@
     </div>
     <div class="problem-grid">
       <figure class="problem-photo">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp" width="1086" height="1448" loading="lazy" alt="Жена, загърната с плетено одеяло, държи чаша чай и замислено гледа през прозореца към заснежени дървета">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/winter-moment.webp" width="1086" height="1448" loading="lazy" alt="Жена, загърната с плетено одеяло, държи чаша чай и замислено гледа през прозореца към заснежени дървета">
       </figure>
       <ul class="pain-list">
         <li>Пропускаш ценни моменти със семейството заради поредното неразположение.</li>
@@ -151,7 +151,7 @@
       <p class="small muted">WinterVital 360™ ти дава структурата и ежедневните стъпки. Резултатите зависят от индивидуалните особености и от последователното прилагане.</p>
     </div>
     <figure class="dream-photo">
-      <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/dream-family.webp" width="900" height="900" loading="lazy" decoding="async" alt="Усмихнато семейство — майка, баща и две деца — под плетено одеяло с чаши топъл чай в уютна стая със зимен прозорец и камина">
+      <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/dream-family.webp" width="900" height="900" loading="lazy" decoding="async" alt="Усмихнато семейство — майка, баща и две деца — под плетено одеяло с чаши топъл чай в уютна стая със зимен прозорец и камина">
     </figure>
   </div>
 </section>
@@ -215,7 +215,7 @@
     </div>
     <div class="pillar-grid reveal">
       <article class="pillar-card">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-nutrition.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Купа с овесена каша, боровинки, нар и орехи, чаша вода и кана с лимон и мента до зимен прозорец">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-nutrition.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Купа с овесена каша, боровинки, нар и орехи, чаша вода и кана с лимон и мента до зимен прозорец">
         <div class="pc-body">
           <span class="pc-num">01</span>
           <h3>Хранене и хидратация</h3>
@@ -224,7 +224,7 @@
         </div>
       </article>
       <article class="pillar-card">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-movement.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена с шал и ръкавици на разходка по заснежена горска пътека край река">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-movement.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена с шал и ръкавици на разходка по заснежена горска пътека край река">
         <div class="pc-body">
           <span class="pc-num">02</span>
           <h3>Движение и физическа активност</h3>
@@ -233,7 +233,7 @@
         </div>
       </article>
       <article class="pillar-card">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-recovery.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Уютно легло с отворена книга, чаша билков чай и свещ на топла вечерна светлина">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-recovery.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Уютно легло с отворена книга, чаша билков чай и свещ на топла вечерна светлина">
         <div class="pc-body">
           <span class="pc-num">03</span>
           <h3>Сън и възстановяване</h3>
@@ -242,7 +242,7 @@
         </div>
       </article>
       <article class="pillar-card">
-        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-protection.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена отваря прозореца, за да проветри стаята, със зимна гора навън">
+        <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-protection.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена отваря прозореца, за да проветри стаята, със зимна гора навън">
         <div class="pc-body">
           <span class="pc-num">04</span>
           <h3>Защитни навици и ежедневна грижа</h3>
@@ -270,7 +270,7 @@
     </div>
     <ol class="path reveal">
       <li class="path-step">
-        <img class="ps-img" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-nutrition.webp" width="160" height="160" loading="lazy" decoding="async" alt="Купа с овесена каша и чаша вода до зимен прозорец">
+        <img class="ps-img" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-nutrition.webp" width="160" height="160" loading="lazy" decoding="async" alt="Купа с овесена каша и чаша вода до зимен прозорец">
         <div class="ps-body">
           <span class="ps-days">Дни 1–7</span>
           <h3>Постави основите</h3>
@@ -279,7 +279,7 @@
         </div>
       </li>
       <li class="path-step">
-        <img class="ps-img" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-movement.webp" width="160" height="160" loading="lazy" decoding="async" alt="Жена на разходка по заснежена горска пътека">
+        <img class="ps-img" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-movement.webp" width="160" height="160" loading="lazy" decoding="async" alt="Жена на разходка по заснежена горска пътека">
         <div class="ps-body">
           <span class="ps-days">Дни 8–14</span>
           <h3>Влез в ритъм</h3>
@@ -288,7 +288,7 @@
         </div>
       </li>
       <li class="path-step">
-        <img class="ps-img" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-recovery.webp" width="160" height="160" loading="lazy" decoding="async" alt="Уютно легло с книга, чаша чай и свещ">
+        <img class="ps-img" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/wintervital-recovery.webp" width="160" height="160" loading="lazy" decoding="async" alt="Уютно легло с книга, чаша чай и свещ">
         <div class="ps-body">
           <span class="ps-days">Дни 15–21</span>
           <h3>Възстанови баланса</h3>
@@ -297,7 +297,7 @@
         </div>
       </li>
       <li class="path-step">
-        <img class="ps-img" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-tracker.webp" width="160" height="160" loading="lazy" decoding="async" alt="Таблет с WinterVital Tracker — седмична таблица на навиците">
+        <img class="ps-img" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bonus-tracker.webp" width="160" height="160" loading="lazy" decoding="async" alt="Таблет с WinterVital Tracker — седмична таблица на навиците">
         <div class="ps-body">
           <span class="ps-days">Дни 22–28</span>
           <h3>Затвърди навиците</h3>
@@ -306,7 +306,7 @@
         </div>
       </li>
       <li class="path-step">
-        <img class="ps-img" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp" width="160" height="160" loading="lazy" decoding="async" alt="WinterVital 360™ на таблет, смартфон и електронен четец">
+        <img class="ps-img" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/hero-mockup.webp" width="160" height="160" loading="lazy" decoding="async" alt="WinterVital 360™ на таблет, смартфон и електронен четец">
         <div class="ps-body">
           <span class="ps-days">Дни 29–30</span>
           <h3>Създай своя личен план</h3>
@@ -328,7 +328,7 @@
     <div class="bonus-cards reveal">
       <article class="bonus-card">
         <figure class="bc-media">
-          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-winter-menu.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с корица „Зимно меню за заети хора“ — 14-дневно меню, рецепти и списък за пазаруване">
+          <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bonus-winter-menu.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с корица „Зимно меню за заети хора“ — 14-дневно меню, рецепти и списък за пазаруване">
           <span class="bc-tag">Бонус №1</span>
           <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
         </figure>
@@ -341,7 +341,7 @@
       </article>
       <article class="bonus-card">
         <figure class="bc-media">
-          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-evening-reset.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с аудио плейър „Вечерен Reset“ — наръчник и аудио за релаксация, до свещ и лавандула">
+          <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bonus-evening-reset.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с аудио плейър „Вечерен Reset“ — наръчник и аудио за релаксация, до свещ и лавандула">
           <span class="bc-tag">Бонус №2</span>
           <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
         </figure>
@@ -354,7 +354,7 @@
       </article>
       <article class="bonus-card">
         <figure class="bc-media">
-          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-tracker.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с екран на „WinterVital Tracker“ — седмична таблица за отбелязване на навици">
+          <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bonus-tracker.webp" width="900" height="900" loading="lazy" decoding="async" alt="Таблет с екран на „WinterVital Tracker“ — седмична таблица за отбелязване на навици">
           <span class="bc-tag">Бонус №3</span>
           <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
         </figure>
@@ -367,7 +367,7 @@
       </article>
       <article class="bonus-card">
         <figure class="bc-media">
-          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bonus-office-rhythm.webp" width="900" height="900" loading="lazy" decoding="async" alt="Лаптоп с корица „Здравословен ритъм в офиса“ — практически наръчник, на бюро до прозорец">
+          <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bonus-office-rhythm.webp" width="900" height="900" loading="lazy" decoding="async" alt="Лаптоп с корица „Здравословен ритъм в офиса“ — практически наръчник, на бюро до прозорец">
           <span class="bc-tag">Бонус №4</span>
           <figcaption>Демонстрационна визуализация на дигиталния продукт</figcaption>
         </figure>
@@ -395,7 +395,7 @@
       <h2>Всичко необходимо за твоята 30-дневна промяна на едно място!</h2>
     </div>
     <figure class="offer-media reveal">
-      <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/offer-bundle.webp" width="900" height="900" loading="lazy" decoding="async" alt="Пакетът WinterVital 360™: основната програма на лаптоп и четирите бонуса на таблети — Зимно меню за заети хора, Вечерен Reset, WinterVital Tracker и Здравословен ритъм в офиса">
+      <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/offer-bundle.webp" width="900" height="900" loading="lazy" decoding="async" alt="Пакетът WinterVital 360™: основната програма на лаптоп и четирите бонуса на таблети — Зимно меню за заети хора, Вечерен Reset, WinterVital Tracker и Здравословен ритъм в офиса">
       <figcaption>Демонстрационна визуализация · Всички материали са дигитални</figcaption>
     </figure>
     <div class="offer-card reveal">

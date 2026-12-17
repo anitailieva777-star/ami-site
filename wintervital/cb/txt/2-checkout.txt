@@ -1,6 +1,6 @@
 <!-- WinterVital 360™ · CB блок: Checkout + Order Bump · адрес на стъпката в CB: /checkout -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
-<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/ -->
 <script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
@@ -123,7 +123,7 @@
             <span>ДА! Искам да включа и семейството си само за още 9,90 €!</span>
           </label>
           <div class="bump-media">
-            <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/bump-family-planner.webp" width="900" height="900" loading="lazy" decoding="async" alt="Дигитален „Семеен зимен планер“ на таблет — планиране на семейното време, седмично меню, задачи и идеи за зимни активности">
+            <img src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/bump-family-planner.webp" width="900" height="900" loading="lazy" decoding="async" alt="Дигитален „Семеен зимен планер“ на таблет — планиране на семейното време, седмично меню, задачи и идеи за зимни активности">
             <p><strong>Семеен зимен планер · 9,90 €</strong><br>Превърни индивидуалната грижа за себе си в полезен семеен навик! Организирай седмичното меню, пазаруването, общите активности и здравословните навици на едно място.</p>
           </div>
         </div>
@@ -143,7 +143,7 @@
       </form>
 
       <aside class="card sticky" aria-labelledby="sum-h">
-        <img class="summary-mock" src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp" width="1254" height="1254" alt="WinterVital 360™ — 30-дневна дигитална програма на таблет, смартфон и електронен четец" loading="lazy">
+        <img class="summary-mock" src="https://raw.githubusercontent.com/anitailieva777-star/ami-site/claude/tender-babbage-d3g4fl/wintervital/assets/hero-mockup.webp" width="1254" height="1254" alt="WinterVital 360™ — 30-дневна дигитална програма на таблет, смартфон и електронен четец" loading="lazy">
         <p class="media-note">Демонстрационна визуализация · 100% дигитален продукт</p>
         <h2 id="sum-h">Твоята поръчка</h2>
         <ul class="summary-list" id="summary-list" aria-live="polite"></ul>
