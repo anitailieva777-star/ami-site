@@ -11,7 +11,7 @@
 <div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Тестова поръчка · Не е извършено реално плащане</div>
 <header class="site-header">
   <div class="container">
-    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="#C49A60" stroke-width="1.6"/></svg>WinterVital 360™</a>
+    <a class="logo" href="landing.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="#C49A60" stroke-width="1.6"/></svg>WinterVital 360™</a>
     <div class="steps"><span class="done">1. Поръчка ✓</span><span class="done">2. Специална оферта ✓</span><span class="on">3. Потвърждение</span></div>
   </div>
 </header>
@@ -20,7 +20,8 @@
   <div class="narrow" id="ty-content">
     <div class="center">
       <div class="ty-icon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1>Благодарим ти! Тестовата поръчка е потвърдена.</h1>
+      <h1>Благодарим ти за поръчката!</h1>
+      <p>Тестовата поръчка е регистрирана в браузъра ти. <strong>Не е извършено реално плащане и не е изпратен имейл.</strong></p>
       <p class="muted">Номер на поръчката: <strong id="order-id">—</strong></p>
       <hr class="gold-rule">
     </div>
@@ -32,9 +33,32 @@
     </div>
 
     <div class="card" style="margin-top:22px">
-      <h2>Какво следва</h2>
-      <p>В реална версия тук ще получиш инструкции за достъп и имейл с потвърждение. <strong>В тази демонстрация достъпът до програмата все още не е реализиран</strong> и не е изпратен имейл.</p>
-      <p class="small muted">Съдържанието на програмата е с образователна цел и не замества консултация с лекар.</p>
+      <h2>Достъп до дигиталните материали</h2>
+      <p>При реално публикуване достъпът се предоставя чрез имейл с линк към членската зона на ConvertBuilder веднага след успешно плащане.</p>
+      <div class="demo-access" id="demo-access">
+        <strong>ДЕМО: примерен достъп</strong> <span class="small muted">(само за изпитната демонстрация — реалните материали не са качени)</span>
+        <ul id="access-list">
+          <li>WinterVital 360™ — практически PDF наръчник <span class="ph">файл предстои</span></li>
+          <li>30-дневен календар и 4 седмични модула <span class="ph">файл предстои</span></li>
+          <li>4 бонуса: Зимно меню, Вечерен Reset, WinterVital Tracker, Здравословен ритъм в офиса <span class="ph">файлове предстоят</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>Следващи стъпки</h2>
+      <ol class="step-list">
+        <li>Отвори имейла с инструкциите за достъп (в реална версия — до няколко минути след плащането).</li>
+        <li>Започни с Ден 1: попълни началната самооценка и избери 3 лични цели.</li>
+        <li>Отделяй 10–15 минути дневно за плана, проследяването и кратката задача за деня.</li>
+      </ol>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>Гаранция и контакт</h2>
+      <p><strong>30-дневна гаранция за удовлетвореност:</strong> ако програмата не отговаря на очакванията ти, изпрати заявка за възстановяване в рамките на 30 дни от покупката на имейла за поддръжка, като посочиш номера на поръчката. Подробности: <a href="legal.html#refund">условия на гаранцията</a>. Гаранцията не е обещание за здравен резултат и не ограничава законовите ти права.</p>
+      <p>Имейл за поддръжка: <span class="ph">[ДЕМО — предстои]</span> · <a href="legal.html#contact">Контакти</a></p>
+      <p class="small muted">Съдържанието на програмата е с образователен характер и не замества медицинска консултация, диагностика или лечение.</p>
     </div>
 
     <div class="card" style="margin-top:22px">
@@ -45,14 +69,14 @@
 
     <div class="center" style="margin-top:30px">
       <button class="btn btn-outline" id="restart" type="button">Изчисти демото и започни отначало</button>
-      <p class="small" style="margin-top:14px"><a href="project.html">Виж проектния изглед: имейли, реклами и KPI →</a></p>
+      <p class="small" style="margin-top:14px"><a href="project-presentation.html">Виж проектния изглед: имейли, реклами и KPI →</a></p>
     </div>
   </div>
 
   <div class="narrow center" id="ty-empty" hidden>
     <h1>Няма активна поръчка</h1>
     <p class="muted">Започни от продажбената страница, за да преминеш през демонстрационната фуния.</p>
-    <a class="btn" href="index.html">Към WinterVital 360™</a>
+    <a class="btn" href="landing.html">Към WinterVital 360™</a>
   </div>
 </main>
 

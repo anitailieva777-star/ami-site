@@ -1,5 +1,7 @@
 <!-- WinterVital 360™ · CB блок: Downsell — WinterVital 360 Essential™ · адрес на стъпката в CB: /downsell -->
 <!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. -->
+<!-- НАСТРОЙКИ: адреси на стъпките (смени ги, ако в CB са различни). Изображения: замени https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/ -->
+<script>window.WV_ROUTES = {'landing': '/', 'checkout': '/checkout', 'upsell': '/upsell', 'downsell': '/downsell', 'thank-you': '/thank-you', 'lead-magnet': '/lead-magnet', 'lead-magnet-thank-you': '/lead-magnet-thank-you', 'club': '/club', 'legal': '/legal'};</script>
 <style>:root{
   --green: #234B40;
   --green-dark: #1A3830;
@@ -32,7 +34,7 @@
   padding: 18px 30px; border-radius: 999px; box-shadow: 0 14px 30px -14px rgba(35, 75, 64, .65);
   transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
   text-align: center; max-width: 100%;
-}.wv-root .btn:hover{ background: var(--green-dark); transform: translateY(-2px); }.wv-root .btn:focus-visible,.wv-root a:focus-visible,.wv-root input:focus-visible,.wv-root button:focus-visible{ outline: 3px solid var(--gold); outline-offset: 3px; }.wv-root .btn-lg{ font-size: 18px; padding: 21px 36px; }.wv-root .btn-block{ width: 100%; }.wv-root .btn-ghost{ background: transparent; color: var(--muted); box-shadow: none; font-weight: 500; font-size: 15px; text-decoration: underline; padding: 12px 16px; }.wv-root .btn-ghost:hover{ background: transparent; color: var(--text); transform: none; }.wv-root .btn-outline{ background: transparent; color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }.wv-root .btn-outline:hover{ background: var(--green); color: #fff; }.wv-root .cta-note{ font-size: 14px; color: var(--muted); margin-top: 12px; }.wv-root section{ padding: 88px 0; }.wv-root .section-mint{ background: var(--mint); }.wv-root .section-green{ background: var(--green); color: #EEF3EF; }.wv-root .section-green h2,.wv-root .section-green h3{ color: #fff; }.wv-root .section-white{ background: var(--white); }.wv-root .section-head{ text-align: center; max-width: 760px; margin: 0 auto 48px; }.wv-root .hero{ padding: 64px 0 80px; background:
+}.wv-root .btn:hover{ background: var(--green-dark); transform: translateY(-2px); }.wv-root .btn:focus-visible,.wv-root a:focus-visible,.wv-root input:focus-visible,.wv-root button:focus-visible{ outline: 3px solid var(--gold); outline-offset: 3px; }.wv-root .btn-lg{ font-size: 18px; padding: 21px 36px; }.wv-root .btn-block{ width: 100%; }.wv-root .btn-ghost{ background: transparent; color: var(--muted); box-shadow: none; font-weight: 500; font-size: 15px; text-decoration: underline; padding: 12px 16px; min-height: 48px; }.wv-root .btn-ghost:hover{ background: transparent; color: var(--text); transform: none; }.wv-root .btn-outline{ background: transparent; color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }.wv-root .btn-outline:hover{ background: var(--green); color: #fff; }.wv-root .cta-note{ font-size: 14px; color: var(--muted); margin-top: 12px; }.wv-root section{ padding: 88px 0; }.wv-root .section-mint{ background: var(--mint); }.wv-root .section-green{ background: var(--green); color: #EEF3EF; }.wv-root .section-green h2,.wv-root .section-green h3{ color: #fff; }.wv-root .section-white{ background: var(--white); }.wv-root .section-head{ text-align: center; max-width: 760px; margin: 0 auto 48px; }.wv-root .hero{ padding: 64px 0 80px; background:
   radial-gradient(1200px 500px at 85% -10%, rgba(196, 154, 96, .16), transparent 60%),
   radial-gradient(900px 500px at -10% 110%, rgba(220, 232, 223, .9), transparent 60%), var(--bg); }.wv-root .hero-grid{ display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }.wv-root .pre-head{ font-size: 16px; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 14px; margin-bottom: 22px; }.wv-root .hero h1{ margin-bottom: 18px; }.wv-root .hero-lead{ font-size: 19px; }.wv-root .no-list{ list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 8px; }.wv-root .no-list li{ display: flex; gap: 10px; align-items: center; font-weight: 600; }.wv-root .no-list li::before{ content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.6 2.6L14 7.5' fill='none' stroke='%23234B40' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat; }.wv-root .tagline{ font-family: var(--serif); font-size: 21px; color: var(--green); margin: 26px 0 22px; }.wv-root .hero-media{ position: relative; }.wv-root .hero-media img{ border-radius: 26px; box-shadow: var(--shadow); }.wv-root .hero-media figcaption{ text-align: center; font-size: 14px; color: var(--muted); margin-top: 16px; letter-spacing: .02em; }.wv-root .pain-list{ list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }.wv-root .pain-list li{ background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 16px 52px; position: relative; box-shadow: var(--shadow-soft); }.wv-root .pain-list li::before{ content: ""; position: absolute; left: 20px; top: 24px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); }.wv-root .statement{ font-family: var(--serif); font-size: 24px; color: var(--green); text-align: center; margin-top: 10px; }.wv-root .split{ display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }.wv-root .method-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }.wv-root .pillars{ display: grid; gap: 14px; }.wv-root .pillar{ display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }.wv-root .pillar .num{ width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--serif); font-size: 22px; }.wv-root .pillar h3{ font-size: 19px; margin: 4px 0 4px; }.wv-root .pillar p{ margin: 0; font-size: 16px; color: var(--muted); }.wv-root .method-svg{ width: 100%; max-width: 460px; margin: 0 auto; display: block; }.wv-root .disclaimer-inline{ font-size: 14px; color: var(--muted); font-style: italic; margin-top: 18px; text-align: center; }.wv-root .timeline{ display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }.wv-root .timeline::before{ content: ""; position: absolute; top: 26px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--gold), var(--green)); opacity: .5; }.wv-root .t-step{ position: relative; text-align: center; }.wv-root .t-dot{ width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--gold); font-family: var(--serif); color: var(--green); font-weight: 700; position: relative; z-index: 1; }.wv-root .t-card{ background: var(--white); border-radius: 16px; padding: 18px 16px; box-shadow: var(--shadow-soft); height: calc(100% - 66px); }.wv-root .t-card strong{ display: block; color: var(--green); font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }.wv-root .t-card p{ font-size: 15px; margin: 0; color: var(--muted); }.wv-root .include-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }.wv-root .include{ background: var(--white); border-radius: 16px; padding: 22px; border: 1px solid var(--line); }.wv-root .include .ico{ width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; margin-bottom: 12px; color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 15px; }.wv-root .include h3{ font-size: 18px; margin-bottom: 6px; }.wv-root .include p{ font-size: 15px; margin: 0; color: var(--muted); }.wv-root .bonus-grid{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }.wv-root .bonus{ display: flex; flex-direction: column; gap: 14px; }.wv-root .cover{
   aspect-ratio: 3 / 4; border-radius: 14px; position: relative; overflow: hidden; padding: 22px 18px;
@@ -64,7 +66,14 @@
 @media (max-width: 860px) {.wv-root .bonus-cards{ grid-template-columns: 1fr; gap: 26px; max-width: 520px; }.wv-root .bc-body{ padding: 20px 22px 24px; }.wv-root .bc-body h3{ font-size: 20px; }.wv-root .bc-body p{ font-size: 16px; }.wv-root .bonus-summary{ padding: 22px 20px; margin-top: 36px; }.wv-root .bs-final strong{ font-size: 30px; }
 }
 @media (max-width: 860px) {.wv-root .bc-media figcaption{ position: static; display: block; border-radius: 0; background: var(--green-dark); text-align: center; font-size: 12px; padding: 7px 10px; backdrop-filter: none; }.wv-root .bc-free{ font-size: 13px; white-space: nowrap; }
-}
+}.wv-root .hero-buy{ display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; }.wv-root .hero-price{ display: flex; flex-direction: column; line-height: 1.2; }.wv-root .hp-num{ font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--green); }.wv-root .hp-sub{ font-size: 14px; color: var(--muted); }.wv-root .dream-grid{ display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 52px; align-items: center; }.wv-root .dream-photo{ margin: 0; }.wv-root .dream-photo img{ border-radius: 24px; box-shadow: var(--shadow); width: 100%; aspect-ratio: 1; object-fit: cover; }.wv-root .dream-list{ list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 12px; }.wv-root .dream-list li{ position: relative; padding: 14px 18px 14px 52px; background: var(--white); border-radius: 14px; box-shadow: var(--shadow-soft); font-size: 17px; }.wv-root .dream-list li::before{ content: ""; position: absolute; left: 18px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }.wv-root .time-note{ background: var(--mint); border-left: 4px solid var(--gold); padding: 12px 16px; border-radius: 10px; }.wv-root .pc-action{ font-size: 15px; background: var(--bg); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; }.wv-root .pc-action span,.wv-root .ps-act span,.wv-root .bc-benefit span{ font-weight: 700; color: var(--green); }.wv-root .method-why{ max-width: 860px; margin: 36px auto 8px; background: var(--white); border: 1px solid rgba(196,154,96,.45); border-radius: 18px; padding: 24px 28px; text-align: center; box-shadow: var(--shadow-soft); }.wv-root .method-why p{ margin: 0; }.wv-root .path{ list-style: none; margin: 0 auto; padding: 0; max-width: 900px; position: relative; display: grid; gap: 20px; }.wv-root .path::before{ content: ""; position: absolute; left: 79px; top: 20px; bottom: 20px; width: 2px; background: linear-gradient(var(--gold), var(--mint)); }.wv-root .path-step{ position: relative; display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center; background: var(--white); border-radius: 20px; padding: 16px; box-shadow: var(--shadow-soft); }.wv-root .ps-img{ width: 160px; height: 120px; object-fit: cover; border-radius: 14px; position: relative; }.wv-root .ps-days{ display: inline-block; background: var(--green); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .04em; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }.wv-root .ps-body h3{ margin: 0 0 6px; }.wv-root .ps-body p{ margin: 0 0 8px; font-size: 16px; }.wv-root .ps-act{ font-size: 15px !important; background: var(--bg); padding: 8px 12px; border-radius: 10px; margin: 0 !important; }.wv-root .bc-benefit{ font-size: 15px; margin: -4px 0 12px; }.wv-root .offer-media{ max-width: 560px; margin: 0 auto 28px; }.wv-root .offer-media img{ border-radius: 22px; box-shadow: var(--shadow); width: 100%; }.wv-root .offer-media figcaption,.wv-root .media-note{ font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; }.wv-root .final-price{ display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 6px 0 20px; color: var(--muted); font-size: 15px; }.wv-root .fp-num{ font-family: var(--serif); font-size: 40px; font-weight: 700; color: var(--green); line-height: 1.1; }
+@media (max-width: 860px) {.wv-root .dream-grid{ grid-template-columns: 1fr; gap: 28px; }.wv-root .dream-photo{ order: -1; }.wv-root .dream-text .eyebrow{ display: block; }.wv-root .path::before{ display: none; }.wv-root .path-step{ grid-template-columns: 1fr; gap: 14px; }.wv-root .ps-img{ width: 100%; height: auto; aspect-ratio: 16/9; }.wv-root .method-why{ padding: 20px; text-align: left; }.wv-root .hp-num{ font-size: 30px; }
+}.wv-root .bump-media{ display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center; }.wv-root .bump-media img{ border-radius: 12px; width: 110px; height: 110px; object-fit: cover; }.wv-root .cb-slot{ border: 2px dashed var(--line); border-radius: 14px; padding: 14px 16px; font-size: 14px; color: var(--muted); background: #fff; margin: 0 0 18px; }.wv-root .cb-slot code{ font-size: 13px; }.wv-root .pay-fields{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }.wv-root .pay-fields .field:first-child{ grid-column: 1 / -1; }.wv-root .pay-fields input[disabled]{ background: #F1F0EB; color: #8a948f; cursor: not-allowed; }.wv-root .guarantee-mini{ display: flex; gap: 12px; align-items: flex-start; background: var(--mint); border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 16px; }.wv-root .guarantee-mini b{ color: var(--green); }.wv-root .oto-grid{ display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 36px; align-items: center; }.wv-root .oto-grid img{ border-radius: 20px; box-shadow: var(--shadow); width: 100%; }.wv-root .compare{ width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0; }.wv-root .compare th,.wv-root .compare td{ padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }.wv-root .compare td:not(:first-child),.wv-root .compare th:not(:first-child){ text-align: center; width: 22%; }.wv-root .benefits-3{ list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }.wv-root .benefits-3 li{ position: relative; padding-left: 34px; }.wv-root .benefits-3 li::before{ content: ""; position: absolute; left: 0; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4L18 8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }.wv-root .lm-media img{ border-radius: 22px; box-shadow: var(--shadow); width: 100%; }.wv-root .club-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 26px 0; }.wv-root .club-grid .include{ text-align: left; }.wv-root .step-list{ counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }.wv-root .step-list li{ counter-increment: s; position: relative; padding-left: 46px; }.wv-root .step-list li::before{ content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }.wv-root .demo-access{ border: 2px dashed var(--gold); border-radius: 16px; padding: 18px; background: #FFFCF6; }.wv-root .demo-access ul{ margin: 8px 0 0; padding-left: 20px; }
+@media (max-width: 860px) {.wv-root .oto-grid{ grid-template-columns: 1fr; gap: 22px; }.wv-root .club-grid{ grid-template-columns: 1fr; }.wv-root .pay-fields{ grid-template-columns: 1fr; }.wv-root .bump-media{ grid-template-columns: 84px 1fr; }.wv-root .bump-media img{ width: 84px; height: 84px; }
+}.wv-root .pp-nav{ position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }.wv-root .pp-nav a{ display: inline-block; padding: 12px 12px; font-size: 14px; text-decoration: none; font-weight: 600; }.wv-root .pp-sec{ padding: 46px 0 10px; scroll-margin-top: 50px; }.wv-root .pp-sec > h2{ border-bottom: 2px solid var(--gold); padding-bottom: 8px; }.wv-root .ph{ display: inline-block; background: #FFF4E0; border: 1px dashed var(--gold); color: #7A5A2A; border-radius: 6px; padding: 1px 8px; font-size: 14px; }.wv-root .badge{ display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; vertical-align: middle; }.wv-root .b-hyp{ background: #FFF4E0; color: #7A5A2A; }.wv-root .b-demo{ background: var(--mint); color: var(--green); }.wv-root .b-real{ background: #E8E8E8; color: #444; }.wv-root .ladder{ display: flex; align-items: flex-end; gap: 10px; margin: 22px 0; }.wv-root .ladder .rung{ flex: 1; background: var(--green); color: #fff; border-radius: 12px 12px 4px 4px; padding: 12px 10px; text-align: center; font-size: 14px; line-height: 1.3; }.wv-root .ladder .rung b{ display: block; font-size: 17px; color: var(--gold-soft); }.wv-root .swot{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }.wv-root .swot > div{ border-radius: 14px; padding: 16px 18px; background: #fff; border-top: 4px solid var(--green); }.wv-root .swot > div:nth-child(2){ border-color: #B5655A; }.wv-root .swot > div:nth-child(3){ border-color: var(--gold); }.wv-root .swot > div:nth-child(4){ border-color: #6B7C77; }.wv-root .swot ul{ margin: 0; padding-left: 18px; font-size: 15px; }.wv-root .fmap{ display: grid; gap: 10px; }.wv-root .fmap .row{ display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }.wv-root .formula{ font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; background: #fff; border-radius: 8px; padding: 2px 8px; }
+@media (max-width: 860px) {.wv-root .ladder{ flex-direction: column; align-items: stretch; }.wv-root .ladder .rung{ height: auto !important; }.wv-root .swot{ grid-template-columns: 1fr; }
+}.wv-root .grid-2 > *,.wv-root .swot > *,.wv-root .oto-grid > *{ min-width: 0; }
+@media (max-width: 480px) {.wv-root .include-grid{ grid-template-columns: 1fr !important; } }
 </style>
 <div class="wv-root" data-page="downsell">
 <div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Алтернативна оферта · Без реално плащане</div>
@@ -83,23 +92,42 @@
     <p class="muted narrow">Ако 60 дни ти се струват много, затвърди навиците си с кратък и фокусиран 30-дневен план.</p>
     <hr class="gold-rule">
 
-    <div class="card oto-card">
-      <h2 class="center">WinterVital 360 Essential™</h2>
-      <p class="center muted">30-дневен план за затвърждаване на навиците</p>
-      <ul class="oto-feature">
-        <li>Календар за 30 дни</li>
-        <li>Четири седмични чеклиста</li>
-        <li>Кратки задачи</li>
-        <li>Финална самооценка</li>
-      </ul>
-      <p class="small muted">Не включва разширените предизвикателства на WinterVital 360 Plus™.</p>
-      <div class="oto-price">14,90 €</div>
-      <p class="center small muted">еднократно · добавя се към тестовата поръчка</p>
+    <div class="card oto-card" style="max-width:1040px">
+      <div class="oto-grid">
+        <figure style="margin:0">
+          <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/downsell-essential.webp" width="900" height="900" decoding="async" alt="WinterVital 360 Essential™ — 30-дневен план на екрана на таблет до чаша чай и тетрадка">
+          <figcaption class="media-note">Демонстрационна визуализация на дигиталния продукт</figcaption>
+        </figure>
+        <div>
+          <h2>WinterVital 360 Essential™</h2>
+          <p class="muted">30-дневен план за затвърждаване на навиците</p>
+          <ul class="oto-feature">
+            <li>30-дневен дигитален календар</li>
+            <li>Четири седмични контролни списъка</li>
+            <li>Кратки практически задачи</li>
+            <li>Финална самооценка</li>
+          </ul>
+          <div class="oto-price">14,90 €</div>
+          <p class="small muted">еднократно · добавя се само след твое изрично потвърждение</p>
+        </div>
+      </div>
+      <div class="table-wrap"><table class="compare">
+        <caption class="sr-only">Сравнение Essential и Plus</caption>
+        <thead><tr><th>Какво включва</th><th>Essential™</th><th>Plus™</th></tr></thead>
+        <tbody>
+          <tr><td>Продължителност</td><td>30 дни</td><td>60 дни</td></tr>
+          <tr><td>Календар, контролни списъци, кратки задачи</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Финална самооценка</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Разширени седмични предизвикателства</td><td>—</td><td>✓</td></tr>
+          <tr><td>Мотивационни стратегии за последователност</td><td>—</td><td>✓</td></tr>
+          <tr><td>Дългосрочен персонален шаблон</td><td>—</td><td>✓</td></tr>
+        </tbody>
+      </table></div>
       <div class="oto-actions">
         <button class="btn btn-lg" id="accept" type="button">ДА, ДОБАВИ WINTERVITAL 360 ESSENTIAL™ ЗА 14,90 €</button>
-        <button class="btn btn-ghost" id="decline" type="button">Не, благодаря — завърши поръчката ми</button>
+        <button class="btn btn-ghost" id="decline" type="button">Не, благодаря. Завърши поръчката ми.</button>
       </div>
-      <p class="note-box">Предложена 30-дневна гаранция за удовлетвореност от датата на активиране (подлежи на техническа реализация). Не е гаранция за здравен резултат.</p>
+      <p class="note-box">Предложена 30-дневна гаранция за удовлетвореност от датата на активиране (подлежи на техническа реализация). Не е обещание за здравен резултат.</p>
     </div>
   </div>
 </main>
@@ -129,7 +157,10 @@
   function write(key, val) { try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
   function getOrder() { return read(ORDER_KEY, null); }
   function saveOrder(o) { write(ORDER_KEY, o); }
-  function go(url) { window.location.href = url; }
+  // Маршрути: локално — *.html; в ConvertBuilder — задай window.WV_ROUTES преди app.js (виж README).
+  var ROUTES = window.WV_ROUTES || {};
+  function route(key) { return ROUTES[key] || (key + '.html'); }
+  function go(key) { window.location.href = route(key); }
 
   // Демонстрационен лог на автоматизациите (симулира CRM/имейл тригери)
   function logEvent(event, detail) {
@@ -223,6 +254,7 @@
         logEvent(bump.checked ? 'Order Bump добавен' : 'Order Bump премахнат', PRODUCTS.bump.name);
       });
       refresh();
+      if (!o.started) { o.started = true; saveOrder(o); logEvent('Checkout започнат', 'тригер „Изоставена количка“: имейл 1 след 2 ч., имейл 2 след 24 ч. (спира при покупка)'); }
       liveValidate(form);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -235,42 +267,43 @@
         saveOrder(o);
         logEvent('Тестово плащане успешно', o.orderId + ' · ' + eur(total(orderLines(o))));
         logEvent('Таг: Купувач WinterVital 360', o.bump ? '+ Семеен зимен планер' : 'без bump');
-        logEvent('Имейл (симулация): Потвърждение на поръчката', 'в опашка');
+        logEvent('Изоставена количка (симулация)', 'напомнянията са спрени — има покупка');
+        logEvent('Имейл (симулация): Потвърждение на поръчката', 'не е изпратен — изисква имейл доставчик');
         // Личните данни от формата НЕ се записват никъде.
-        setTimeout(function () { go('/upsell'); }, 700);
+        setTimeout(function () { go('upsell'); }, 700);
       });
     },
 
     upsell: function () {
       var o = getOrder();
-      if (!o || o.status !== 'paid') return go('/checkout');
-      if (o.upsell === 'accepted' || o.downsell) return go('/thank-you');
+      if (!o || o.status !== 'paid') return go('checkout');
+      if (o.upsell === 'accepted' || o.downsell) return go('thank-you');
       $('#accept').addEventListener('click', function () {
         o.upsell = 'accepted'; o.downsell = null; saveOrder(o);
         logEvent('Upsell приет', PRODUCTS.upsell.name + ' · ' + eur(PRODUCTS.upsell.price));
-        go('/thank-you'); // при приемане Downsell се прескача
+        go('thank-you'); // при приемане Downsell се прескача
       });
       $('#decline').addEventListener('click', function () {
         o.upsell = 'declined'; saveOrder(o);
         logEvent('Upsell отказан', 'пренасочване към Downsell');
-        go('/downsell');
+        go('downsell');
       });
     },
 
     downsell: function () {
       var o = getOrder();
-      if (!o || o.status !== 'paid') return go('/checkout');
-      if (o.upsell !== 'declined') return go(o.upsell === 'accepted' ? '/thank-you' : '/upsell');
-      if (o.downsell) return go('/thank-you');
+      if (!o || o.status !== 'paid') return go('checkout');
+      if (o.upsell !== 'declined') return go(o.upsell === 'accepted' ? 'thank-you' : 'upsell');
+      if (o.downsell) return go('thank-you');
       $('#accept').addEventListener('click', function () {
         o.downsell = 'accepted'; saveOrder(o);
         logEvent('Downsell приет', PRODUCTS.downsell.name + ' · ' + eur(PRODUCTS.downsell.price));
-        go('/thank-you');
+        go('thank-you');
       });
       $('#decline').addEventListener('click', function () {
         o.downsell = 'declined'; saveOrder(o);
         logEvent('Downsell отказан', '');
-        go('/thank-you');
+        go('thank-you');
       });
     },
 
@@ -284,11 +317,21 @@
         logEvent('Автоматизация (симулация): Club оферта', 'насрочена след края на закупените програми');
       }
       $('#order-id').textContent = o.orderId;
+      var acc = $('#access-list');
+      if (acc) {
+        var extra = o.upsell === 'accepted' ? PRODUCTS.upsell.name : (o.downsell === 'accepted' ? PRODUCTS.downsell.name : null);
+        [o.bump ? PRODUCTS.bump.name : null, extra].forEach(function (n) {
+          if (!n) return;
+          var li = document.createElement('li'); li.textContent = n + ' ';
+          var ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = 'файл предстои';
+          li.appendChild(ph); acc.appendChild(li);
+        });
+      }
       renderSummary($('#summary-list'), $('#summary-total'), orderLines(o));
       renderLog($('#automation-log'));
       $('#restart').addEventListener('click', function () {
         sessionStorage.removeItem(ORDER_KEY); sessionStorage.removeItem(LOG_KEY);
-        go('/');
+        go('landing');
       });
     },
 
@@ -299,17 +342,32 @@
         e.preventDefault();
         if (!validateForm(form)) return;
         var consent = $('#lm-marketing').checked;
-        logEvent('Lead magnet заявка', '„7 грешки в зимната грижа за здравето“');
-        logEvent('Имейл Lead 0 (симулация)', '„Твоят зимен наръчник е тук“');
-        if (consent) logEvent('Имейл серия (симулация)', 'Ден 1, Ден 3, Ден 5 насрочени');
+        write('wv360_lead', { consent: consent }); // само флаг за съгласие — без име и имейл
+        logEvent('Lead magnet регистрация', '„7 грешки в зимната грижа за здравето“');
+        logEvent('Приветстващ имейл (симулация)', 'веднага · PDF наръчник · не е изпратен');
+        if (consent) logEvent('Lead серия (симулация)', 'образователен +24 ч. · оферта +72 ч. · възражения +48 ч. след офертата, ако няма покупка');
         else logEvent('Без маркетингово съгласие', 'серията НЕ се стартира');
-        $('#lm-form-wrap').hidden = true;
-        var ok = $('#lm-confirm');
-        ok.hidden = false;
-        $('#lm-series').hidden = !consent;
-        $('#lm-no-series').hidden = consent;
-        ok.focus();
-        form.reset(); // не пазим имейла
+        form.reset(); // не пазим име и имейл
+        go('lead-magnet-thank-you');
+      });
+    },
+
+    lmthankyou: function () {
+      var lead = read('wv360_lead', null);
+      if (!lead) return;
+      $('#lm-series').hidden = !lead.consent;
+      $('#lm-no-series').hidden = !!lead.consent;
+    },
+
+    club: function () {
+      var club = $('#club-form');
+      liveValidate(club);
+      club.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm(club)) return;
+        logEvent('Club (симулация)', 'изрично съгласие за автоматично подновяване 9,90 €/месец — реален абонамент НЕ е активиран');
+        var ok = $('#club-ok'); ok.hidden = false; ok.focus();
+        $('button[type=submit]', club).disabled = true;
       });
     },
 
@@ -343,6 +401,12 @@
   function init() {
     var holder = document.querySelector('[data-page]'); // body или обвивка в ConvertBuilder
     var page = holder ? holder.getAttribute('data-page') : '';
+    if (window.WV_ROUTES) {
+      $all('a[href]').forEach(function (a) {
+        var m = a.getAttribute('href').match(/^([a-z-]+)\.html(#.*)?$/);
+        if (m && ROUTES[m[1]]) a.setAttribute('href', ROUTES[m[1]] + (m[2] || ''));
+      });
+    }
     if (pages[page]) pages[page]();
     reveal();
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();

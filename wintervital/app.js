@@ -23,7 +23,10 @@
   function write(key, val) { try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
   function getOrder() { return read(ORDER_KEY, null); }
   function saveOrder(o) { write(ORDER_KEY, o); }
-  function go(url) { window.location.href = url; }
+  // Маршрути: локално — *.html; в ConvertBuilder — задай window.WV_ROUTES преди app.js (виж README).
+  var ROUTES = window.WV_ROUTES || {};
+  function route(key) { return ROUTES[key] || (key + '.html'); }
+  function go(key) { window.location.href = route(key); }
 
   // Демонстрационен лог на автоматизациите (симулира CRM/имейл тригери)
   function logEvent(event, detail) {
@@ -117,6 +120,7 @@
         logEvent(bump.checked ? 'Order Bump добавен' : 'Order Bump премахнат', PRODUCTS.bump.name);
       });
       refresh();
+      if (!o.started) { o.started = true; saveOrder(o); logEvent('Checkout започнат', 'тригер „Изоставена количка“: имейл 1 след 2 ч., имейл 2 след 24 ч. (спира при покупка)'); }
       liveValidate(form);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -129,42 +133,43 @@
         saveOrder(o);
         logEvent('Тестово плащане успешно', o.orderId + ' · ' + eur(total(orderLines(o))));
         logEvent('Таг: Купувач WinterVital 360', o.bump ? '+ Семеен зимен планер' : 'без bump');
-        logEvent('Имейл (симулация): Потвърждение на поръчката', 'в опашка');
+        logEvent('Изоставена количка (симулация)', 'напомнянията са спрени — има покупка');
+        logEvent('Имейл (симулация): Потвърждение на поръчката', 'не е изпратен — изисква имейл доставчик');
         // Личните данни от формата НЕ се записват никъде.
-        setTimeout(function () { go('upsell.html'); }, 700);
+        setTimeout(function () { go('upsell'); }, 700);
       });
     },
 
     upsell: function () {
       var o = getOrder();
-      if (!o || o.status !== 'paid') return go('checkout.html');
-      if (o.upsell === 'accepted' || o.downsell) return go('thank-you.html');
+      if (!o || o.status !== 'paid') return go('checkout');
+      if (o.upsell === 'accepted' || o.downsell) return go('thank-you');
       $('#accept').addEventListener('click', function () {
         o.upsell = 'accepted'; o.downsell = null; saveOrder(o);
         logEvent('Upsell приет', PRODUCTS.upsell.name + ' · ' + eur(PRODUCTS.upsell.price));
-        go('thank-you.html'); // при приемане Downsell се прескача
+        go('thank-you'); // при приемане Downsell се прескача
       });
       $('#decline').addEventListener('click', function () {
         o.upsell = 'declined'; saveOrder(o);
         logEvent('Upsell отказан', 'пренасочване към Downsell');
-        go('downsell.html');
+        go('downsell');
       });
     },
 
     downsell: function () {
       var o = getOrder();
-      if (!o || o.status !== 'paid') return go('checkout.html');
-      if (o.upsell !== 'declined') return go(o.upsell === 'accepted' ? 'thank-you.html' : 'upsell.html');
-      if (o.downsell) return go('thank-you.html');
+      if (!o || o.status !== 'paid') return go('checkout');
+      if (o.upsell !== 'declined') return go(o.upsell === 'accepted' ? 'thank-you' : 'upsell');
+      if (o.downsell) return go('thank-you');
       $('#accept').addEventListener('click', function () {
         o.downsell = 'accepted'; saveOrder(o);
         logEvent('Downsell приет', PRODUCTS.downsell.name + ' · ' + eur(PRODUCTS.downsell.price));
-        go('thank-you.html');
+        go('thank-you');
       });
       $('#decline').addEventListener('click', function () {
         o.downsell = 'declined'; saveOrder(o);
         logEvent('Downsell отказан', '');
-        go('thank-you.html');
+        go('thank-you');
       });
     },
 
@@ -178,11 +183,21 @@
         logEvent('Автоматизация (симулация): Club оферта', 'насрочена след края на закупените програми');
       }
       $('#order-id').textContent = o.orderId;
+      var acc = $('#access-list');
+      if (acc) {
+        var extra = o.upsell === 'accepted' ? PRODUCTS.upsell.name : (o.downsell === 'accepted' ? PRODUCTS.downsell.name : null);
+        [o.bump ? PRODUCTS.bump.name : null, extra].forEach(function (n) {
+          if (!n) return;
+          var li = document.createElement('li'); li.textContent = n + ' ';
+          var ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = 'файл предстои';
+          li.appendChild(ph); acc.appendChild(li);
+        });
+      }
       renderSummary($('#summary-list'), $('#summary-total'), orderLines(o));
       renderLog($('#automation-log'));
       $('#restart').addEventListener('click', function () {
         sessionStorage.removeItem(ORDER_KEY); sessionStorage.removeItem(LOG_KEY);
-        go('index.html');
+        go('landing');
       });
     },
 
@@ -193,17 +208,32 @@
         e.preventDefault();
         if (!validateForm(form)) return;
         var consent = $('#lm-marketing').checked;
-        logEvent('Lead magnet заявка', '„7 грешки в зимната грижа за здравето“');
-        logEvent('Имейл Lead 0 (симулация)', '„Твоят зимен наръчник е тук“');
-        if (consent) logEvent('Имейл серия (симулация)', 'Ден 1, Ден 3, Ден 5 насрочени');
+        write('wv360_lead', { consent: consent }); // само флаг за съгласие — без име и имейл
+        logEvent('Lead magnet регистрация', '„7 грешки в зимната грижа за здравето“');
+        logEvent('Приветстващ имейл (симулация)', 'веднага · PDF наръчник · не е изпратен');
+        if (consent) logEvent('Lead серия (симулация)', 'образователен +24 ч. · оферта +72 ч. · възражения +48 ч. след офертата, ако няма покупка');
         else logEvent('Без маркетингово съгласие', 'серията НЕ се стартира');
-        $('#lm-form-wrap').hidden = true;
-        var ok = $('#lm-confirm');
-        ok.hidden = false;
-        $('#lm-series').hidden = !consent;
-        $('#lm-no-series').hidden = consent;
-        ok.focus();
-        form.reset(); // не пазим имейла
+        form.reset(); // не пазим име и имейл
+        go('lead-magnet-thank-you');
+      });
+    },
+
+    lmthankyou: function () {
+      var lead = read('wv360_lead', null);
+      if (!lead) return;
+      $('#lm-series').hidden = !lead.consent;
+      $('#lm-no-series').hidden = !!lead.consent;
+    },
+
+    club: function () {
+      var club = $('#club-form');
+      liveValidate(club);
+      club.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!validateForm(club)) return;
+        logEvent('Club (симулация)', 'изрично съгласие за автоматично подновяване 9,90 €/месец — реален абонамент НЕ е активиран');
+        var ok = $('#club-ok'); ok.hidden = false; ok.focus();
+        $('button[type=submit]', club).disabled = true;
       });
     },
 
@@ -237,6 +267,12 @@
   function init() {
     var holder = document.querySelector('[data-page]'); // body или обвивка в ConvertBuilder
     var page = holder ? holder.getAttribute('data-page') : '';
+    if (window.WV_ROUTES) {
+      $all('a[href]').forEach(function (a) {
+        var m = a.getAttribute('href').match(/^([a-z-]+)\.html(#.*)?$/);
+        if (m && ROUTES[m[1]]) a.setAttribute('href', ROUTES[m[1]] + (m[2] || ''));
+      });
+    }
     if (pages[page]) pages[page]();
     reveal();
     var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
