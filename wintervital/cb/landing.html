@@ -57,7 +57,10 @@
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover > *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: ""; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 </style>
 <div class="wv-root" data-page="landing">
 <div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Изпитна версия · Без реални плащания</div>
@@ -147,7 +150,7 @@
       <h2>Методът 4×360™</h2>
       <p>Четири направления, интегрирани чрез повтарящ се цикъл <strong>Изпълнение → Проследяване → Адаптиране → Затвърждаване</strong>.</p>
     </div>
-    <div class="method-grid reveal">
+    <div class="method-diagram reveal">
       <svg class="method-svg" viewBox="0 0 400 400" role="img" aria-labelledby="mtitle mdesc">
         <title id="mtitle">Методът 4×360™</title>
         <desc id="mdesc">Кръг от четири направления — хранене и хидратация, движение, сън и възстановяване, защитни навици — около цикъла Изпълнение, Проследяване, Адаптиране, Затвърждаване.</desc>
@@ -172,12 +175,40 @@
         <circle cx="200" cy="200" r="66" fill="none" stroke="#C49A60" stroke-width="1.6" stroke-dasharray="78 26" marker-end="url(#ah)" transform="rotate(-70 200 200)"/>
         <text x="200" y="208" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#C49A60" font-weight="700">4×360™</text>
       </svg>
-      <div class="pillars">
-        <div class="pillar"><div class="num">1</div><div><h3>Хранене и хидратация</h3><p>Балансирани избори и прием на течности.</p></div></div>
-        <div class="pillar"><div class="num">2</div><div><h3>Движение и физическа активност</h3><p>Достъпни активности в натовареното ежедневие.</p></div></div>
-        <div class="pillar"><div class="num">3</div><div><h3>Сън и възстановяване</h3><p>Последователни навици за почивка.</p></div></div>
-        <div class="pillar"><div class="num">4</div><div><h3>Защитни навици и ежедневна грижа</h3><p>Хигиена, проветряване, управление на натоварването и информирана грижа.</p></div></div>
-      </div>
+    </div>
+    <div class="pillar-grid reveal">
+      <article class="pillar-card">
+        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-nutrition.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Купа с овесена каша, боровинки, нар и орехи, чаша вода и кана с лимон и мента до зимен прозорец">
+        <div class="pc-body">
+          <span class="pc-num">01</span>
+          <h3>Хранене и хидратация</h3>
+          <p>Изгради балансирани хранителни навици и поддържай редовна хидратация, съобразена с ежедневието ти.</p>
+        </div>
+      </article>
+      <article class="pillar-card">
+        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-movement.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена с шал и ръкавици на разходка по заснежена горска пътека край река">
+        <div class="pc-body">
+          <span class="pc-num">02</span>
+          <h3>Движение и физическа активност</h3>
+          <p>Включи кратки разходки и достъпни физически активности, без да нарушаваш натоварения си график.</p>
+        </div>
+      </article>
+      <article class="pillar-card">
+        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-recovery.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Уютно легло с отворена книга, чаша билков чай и свещ на топла вечерна светлина">
+        <div class="pc-body">
+          <span class="pc-num">03</span>
+          <h3>Сън и възстановяване</h3>
+          <p>Създай пълноценен вечерен ритуал и последователни навици за качествена почивка.</p>
+        </div>
+      </article>
+      <article class="pillar-card">
+        <img src="https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-protection.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Жена отваря прозореца, за да проветри стаята, със зимна гора навън">
+        <div class="pc-body">
+          <span class="pc-num">04</span>
+          <h3>Защитни навици и ежедневна грижа</h3>
+          <p>Изгради полезни ежедневни навици за хигиена, проветряване и осъзната грижа за себе си.</p>
+        </div>
+      </article>
     </div>
     <ol class="cycle" aria-label="Цикълът на метода"><li>Изпълнение</li><li>Проследяване</li><li>Адаптиране</li><li>Затвърждаване</li></ol>
     <p class="disclaimer-inline">Методът 4×360™ е авторска организация на навици, а не клинично доказан метод.</p>

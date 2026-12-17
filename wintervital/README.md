@@ -17,6 +17,7 @@
 | `styles.css`, `app.js` | Общ стил и логика на фунията |
 | `assets/hero-mockup.webp` | Основен продуктов mockup |
 | `assets/winter-moment.webp` | Емоционална снимка в секция „Познат сценарий“ |
+| `assets/wintervital-{nutrition,movement,recovery,protection}.webp` | Снимки на четирите направления на Метода 4×360™ (4:3, 1200×900, WebP) |
 
 ## Логика
 
@@ -36,7 +37,7 @@ cd wintervital && python3 -m http.server 8080
 
 ## ConvertBuilder
 
-`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp` и `.../winter-moment.webp` с адресите на изображенията от медийната библиотека на CB.
+`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/` с адреса на папката с изображенията в медийната библиотека на CB.
 
 ## Смяна на изображенията
 

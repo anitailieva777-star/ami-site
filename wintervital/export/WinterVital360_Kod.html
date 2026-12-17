@@ -24,6 +24,7 @@ pre{background:#fff;border:1px solid #dfe5e0;border-radius:10px;padding:16px;ove
 | `styles.css`, `app.js` | Общ стил и логика на фунията |
 | `assets/hero-mockup.webp` | Основен продуктов mockup |
 | `assets/winter-moment.webp` | Емоционална снимка в секция „Познат сценарий“ |
+| `assets/wintervital-{nutrition,movement,recovery,protection}.webp` | Снимки на четирите направления на Метода 4×360™ (4:3, 1200×900, WebP) |
 
 ## Логика
 
@@ -43,7 +44,7 @@ cd wintervital &amp;&amp; python3 -m http.server 8080
 
 ## ConvertBuilder
 
-`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp` и `.../winter-moment.webp` с адресите на изображенията от медийната библиотека на CB.
+`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/` с адреса на папката с изображенията в медийната библиотека на CB.
 
 ## Смяна на изображенията
 
@@ -156,7 +157,7 @@ cd wintervital &amp;&amp; python3 -m http.server 8080
       &lt;h2&gt;Методът 4×360™&lt;/h2&gt;
       &lt;p&gt;Четири направления, интегрирани чрез повтарящ се цикъл &lt;strong&gt;Изпълнение → Проследяване → Адаптиране → Затвърждаване&lt;/strong&gt;.&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;method-grid reveal&quot;&gt;
+    &lt;div class=&quot;method-diagram reveal&quot;&gt;
       &lt;svg class=&quot;method-svg&quot; viewBox=&quot;0 0 400 400&quot; role=&quot;img&quot; aria-labelledby=&quot;mtitle mdesc&quot;&gt;
         &lt;title id=&quot;mtitle&quot;&gt;Методът 4×360™&lt;/title&gt;
         &lt;desc id=&quot;mdesc&quot;&gt;Кръг от четири направления — хранене и хидратация, движение, сън и възстановяване, защитни навици — около цикъла Изпълнение, Проследяване, Адаптиране, Затвърждаване.&lt;/desc&gt;
@@ -181,12 +182,40 @@ cd wintervital &amp;&amp; python3 -m http.server 8080
         &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;66&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;78 26&quot; marker-end=&quot;url(#ah)&quot; transform=&quot;rotate(-70 200 200)&quot;/&gt;
         &lt;text x=&quot;200&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia, serif&quot; font-size=&quot;24&quot; fill=&quot;#C49A60&quot; font-weight=&quot;700&quot;&gt;4×360™&lt;/text&gt;
       &lt;/svg&gt;
-      &lt;div class=&quot;pillars&quot;&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;1&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Хранене и хидратация&lt;/h3&gt;&lt;p&gt;Балансирани избори и прием на течности.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Движение и физическа активност&lt;/h3&gt;&lt;p&gt;Достъпни активности в натовареното ежедневие.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;3&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Сън и възстановяване&lt;/h3&gt;&lt;p&gt;Последователни навици за почивка.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;4&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Защитни навици и ежедневна грижа&lt;/h3&gt;&lt;p&gt;Хигиена, проветряване, управление на натоварването и информирана грижа.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;pillar-grid reveal&quot;&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;assets/wintervital-nutrition.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Купа с овесена каша, боровинки, нар и орехи, чаша вода и кана с лимон и мента до зимен прозорец&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;01&lt;/span&gt;
+          &lt;h3&gt;Хранене и хидратация&lt;/h3&gt;
+          &lt;p&gt;Изгради балансирани хранителни навици и поддържай редовна хидратация, съобразена с ежедневието ти.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;assets/wintervital-movement.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Жена с шал и ръкавици на разходка по заснежена горска пътека край река&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;02&lt;/span&gt;
+          &lt;h3&gt;Движение и физическа активност&lt;/h3&gt;
+          &lt;p&gt;Включи кратки разходки и достъпни физически активности, без да нарушаваш натоварения си график.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;assets/wintervital-recovery.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Уютно легло с отворена книга, чаша билков чай и свещ на топла вечерна светлина&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;03&lt;/span&gt;
+          &lt;h3&gt;Сън и възстановяване&lt;/h3&gt;
+          &lt;p&gt;Създай пълноценен вечерен ритуал и последователни навици за качествена почивка.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;assets/wintervital-protection.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Жена отваря прозореца, за да проветри стаята, със зимна гора навън&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;04&lt;/span&gt;
+          &lt;h3&gt;Защитни навици и ежедневна грижа&lt;/h3&gt;
+          &lt;p&gt;Изгради полезни ежедневни навици за хигиена, проветряване и осъзната грижа за себе си.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
     &lt;/div&gt;
     &lt;ol class=&quot;cycle&quot; aria-label=&quot;Цикълът на метода&quot;&gt;&lt;li&gt;Изпълнение&lt;/li&gt;&lt;li&gt;Проследяване&lt;/li&gt;&lt;li&gt;Адаптиране&lt;/li&gt;&lt;li&gt;Затвърждаване&lt;/li&gt;&lt;/ol&gt;
     &lt;p class=&quot;disclaimer-inline&quot;&gt;Методът 4×360™ е авторска организация на навици, а не клинично доказан метод.&lt;/p&gt;
@@ -1142,6 +1171,25 @@ section { padding: 88px 0; }
   .problem-grid .pain-list li { font-size: 16px; padding: 16px 18px 16px 50px; }
   .problem-grid .pain-list li::before { left: 18px; top: 22px; }
 }
+
+/* Method: diagram + 2x2 image cards (v4) */
+.method-diagram { max-width: 400px; margin: 0 auto 56px; }
+.pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }
+.pillar-card { background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+.pillar-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }
+.pillar-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }
+.pc-body { padding: 26px 30px 32px; }
+.pc-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+.pc-body h3 { font-size: 22px; margin: 0 0 10px; }
+.pc-body p { margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {
+  .method-diagram { max-width: 320px; margin-bottom: 40px; }
+  .pillar-grid { grid-template-columns: 1fr; gap: 24px; max-width: 520px; }
+  .pc-body { padding: 20px 22px 26px; }
+  .pc-body h3 { font-size: 20px; }
+  .pc-body p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pillar-card, .pillar-card:hover { transition: none; transform: none; } }
 </code></pre></section><section id="f10"><h2>app.js</h2><pre><code>/* WinterVital 360™ — демонстрационна логика на фунията.
    ТЕСТОВ РЕЖИМ: няма реални плащания, няма изпращане на данни, няма съхранение на лични данни.
    Състоянието на поръчката се пази само в sessionStorage на браузъра (без име/имейл). */
@@ -1424,7 +1472,7 @@ def fix_links(text: str) -&gt; str:
     text = re.sub(r&quot;\b(index|checkout|upsell|downsell|thank-you|lead-magnet|legal|project)\.html&quot;, repl, text)
     text = text.replace(&#x27; · &lt;a href=&quot;/project&quot;&gt;Проектен изглед&lt;/a&gt;&#x27;, &#x27;&#x27;)  # вътрешен изглед, не е в CB
     text = text.replace(&#x27;&lt;p class=&quot;small&quot; style=&quot;margin-top:14px&quot;&gt;&lt;a href=&quot;/project&quot;&gt;Виж проектния изглед: имейли, реклами и KPI →&lt;/a&gt;&lt;/p&gt;&#x27;, &#x27;&#x27;)
-    return text.replace(&quot;assets/hero-mockup.webp&quot;, IMG_URL).replace(&quot;assets/winter-moment.webp&quot;, IMG2_URL)
+    return re.sub(r&quot;assets/([\w.-]+\.webp)&quot;, r&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/\1&quot;, text)  # всяко изображение -&gt; адрес от CB media
 
 
 def scope_selector(sel: str) -&gt; str:
@@ -1540,10 +1588,10 @@ a{{color:inherit}}
 &lt;main class=&quot;wrap&quot;&gt;
 &lt;ol class=&quot;how&quot;&gt;
 &lt;li&gt;В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: &lt;b&gt;/&lt;/b&gt;, &lt;b&gt;/checkout&lt;/b&gt;, &lt;b&gt;/upsell&lt;/b&gt;, &lt;b&gt;/downsell&lt;/b&gt;, &lt;b&gt;/thank-you&lt;/b&gt;, &lt;b&gt;/lead-magnet&lt;/b&gt;, &lt;b&gt;/legal&lt;/b&gt;. Всички трябва да са на един и същ домейн.&lt;/li&gt;
-&lt;li&gt;Качи изображенията &lt;b&gt;hero-mockup.webp&lt;/b&gt; и &lt;b&gt;winter-moment.webp&lt;/b&gt; в медийната библиотека на CB и копирай адресите им.&lt;/li&gt;
+&lt;li&gt;Качи изображенията от папка &lt;b&gt;assets/&lt;/b&gt; (hero-mockup, winter-moment, wintervital-nutrition, wintervital-movement, wintervital-recovery, wintervital-protection — всички .webp) в медийната библиотека на CB.&lt;/li&gt;
 &lt;li&gt;Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент &lt;b&gt;Custom HTML/JS&lt;/b&gt;.&lt;/li&gt;
 &lt;li&gt;Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.&lt;/li&gt;
-&lt;li&gt;В кода на Landing и Checkout замени &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp&lt;/b&gt; с адреса на mockup-а, а в Landing и &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp&lt;/b&gt; с адреса на снимката.&lt;/li&gt;
+&lt;li&gt;В кода замени &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/&lt;/b&gt; с началото на адреса на файловете в CB (ако всички са в една папка — с една операция „Намери и замени“). Landing има 6 изображения, Checkout — 1.&lt;/li&gt;
 &lt;li&gt;Публикувай и мини през цялата фуния в режим Preview.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p class=&quot;warn&quot;&gt;Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.&lt;/p&gt;

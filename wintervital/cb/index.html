@@ -38,10 +38,10 @@ a{color:inherit}
 <main class="wrap">
 <ol class="how">
 <li>В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: <b>/</b>, <b>/checkout</b>, <b>/upsell</b>, <b>/downsell</b>, <b>/thank-you</b>, <b>/lead-magnet</b>, <b>/legal</b>. Всички трябва да са на един и същ домейн.</li>
-<li>Качи изображенията <b>hero-mockup.webp</b> и <b>winter-moment.webp</b> в медийната библиотека на CB и копирай адресите им.</li>
+<li>Качи изображенията от папка <b>assets/</b> (hero-mockup, winter-moment, wintervital-nutrition, wintervital-movement, wintervital-recovery, wintervital-protection — всички .webp) в медийната библиотека на CB.</li>
 <li>Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент <b>Custom HTML/JS</b>.</li>
 <li>Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.</li>
-<li>В кода на Landing и Checkout замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp</b> с адреса на mockup-а, а в Landing и <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp</b> с адреса на снимката.</li>
+<li>В кода замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/</b> с началото на адреса на файловете в CB (ако всички са в една папка — с една операция „Намери и замени“). Landing има 6 изображения, Checkout — 1.</li>
 <li>Публикувай и мини през цялата фуния в режим Preview.</li>
 </ol>
 <p class="warn">Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.</p>
@@ -49,7 +49,7 @@ a{color:inherit}
 
 <article class="blk" id="b-index">
   <header><div><h2>1. Landing (продажбена страница)</h2>
-  <p>Адрес на стъпката в CB: <b>/</b> · Заглавие на страницата: WinterVital 360™ — 30-дневна дигитална програма · 51 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/</b> · Заглавие на страницата: WinterVital 360™ — 30-дневна дигитална програма · 54 KB</p></div>
   <button type="button" data-copy="c-index">Копирай кода</button></header>
   <textarea id="c-index" readonly spellcheck="false" aria-label="Код за Landing (продажбена страница)">&lt;!-- WinterVital 360™ · CB блок: Landing (продажбена страница) · адрес на стъпката в CB: / --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -110,7 +110,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;landing&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Изпитна версия · Без реални плащания&lt;/div&gt;
@@ -200,7 +203,7 @@ a{color:inherit}
       &lt;h2&gt;Методът 4×360™&lt;/h2&gt;
       &lt;p&gt;Четири направления, интегрирани чрез повтарящ се цикъл &lt;strong&gt;Изпълнение → Проследяване → Адаптиране → Затвърждаване&lt;/strong&gt;.&lt;/p&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;method-grid reveal&quot;&gt;
+    &lt;div class=&quot;method-diagram reveal&quot;&gt;
       &lt;svg class=&quot;method-svg&quot; viewBox=&quot;0 0 400 400&quot; role=&quot;img&quot; aria-labelledby=&quot;mtitle mdesc&quot;&gt;
         &lt;title id=&quot;mtitle&quot;&gt;Методът 4×360™&lt;/title&gt;
         &lt;desc id=&quot;mdesc&quot;&gt;Кръг от четири направления — хранене и хидратация, движение, сън и възстановяване, защитни навици — около цикъла Изпълнение, Проследяване, Адаптиране, Затвърждаване.&lt;/desc&gt;
@@ -225,12 +228,40 @@ a{color:inherit}
         &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;66&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;78 26&quot; marker-end=&quot;url(#ah)&quot; transform=&quot;rotate(-70 200 200)&quot;/&gt;
         &lt;text x=&quot;200&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia, serif&quot; font-size=&quot;24&quot; fill=&quot;#C49A60&quot; font-weight=&quot;700&quot;&gt;4×360™&lt;/text&gt;
       &lt;/svg&gt;
-      &lt;div class=&quot;pillars&quot;&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;1&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Хранене и хидратация&lt;/h3&gt;&lt;p&gt;Балансирани избори и прием на течности.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Движение и физическа активност&lt;/h3&gt;&lt;p&gt;Достъпни активности в натовареното ежедневие.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;3&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Сън и възстановяване&lt;/h3&gt;&lt;p&gt;Последователни навици за почивка.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;4&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Защитни навици и ежедневна грижа&lt;/h3&gt;&lt;p&gt;Хигиена, проветряване, управление на натоварването и информирана грижа.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;pillar-grid reveal&quot;&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-nutrition.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Купа с овесена каша, боровинки, нар и орехи, чаша вода и кана с лимон и мента до зимен прозорец&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;01&lt;/span&gt;
+          &lt;h3&gt;Хранене и хидратация&lt;/h3&gt;
+          &lt;p&gt;Изгради балансирани хранителни навици и поддържай редовна хидратация, съобразена с ежедневието ти.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-movement.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Жена с шал и ръкавици на разходка по заснежена горска пътека край река&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;02&lt;/span&gt;
+          &lt;h3&gt;Движение и физическа активност&lt;/h3&gt;
+          &lt;p&gt;Включи кратки разходки и достъпни физически активности, без да нарушаваш натоварения си график.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-recovery.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Уютно легло с отворена книга, чаша билков чай и свещ на топла вечерна светлина&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;03&lt;/span&gt;
+          &lt;h3&gt;Сън и възстановяване&lt;/h3&gt;
+          &lt;p&gt;Създай пълноценен вечерен ритуал и последователни навици за качествена почивка.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;pillar-card&quot;&gt;
+        &lt;img src=&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/wintervital-protection.webp&quot; width=&quot;1200&quot; height=&quot;900&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; alt=&quot;Жена отваря прозореца, за да проветри стаята, със зимна гора навън&quot;&gt;
+        &lt;div class=&quot;pc-body&quot;&gt;
+          &lt;span class=&quot;pc-num&quot;&gt;04&lt;/span&gt;
+          &lt;h3&gt;Защитни навици и ежедневна грижа&lt;/h3&gt;
+          &lt;p&gt;Изгради полезни ежедневни навици за хигиена, проветряване и осъзната грижа за себе си.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
     &lt;/div&gt;
     &lt;ol class=&quot;cycle&quot; aria-label=&quot;Цикълът на метода&quot;&gt;&lt;li&gt;Изпълнение&lt;/li&gt;&lt;li&gt;Проследяване&lt;/li&gt;&lt;li&gt;Адаптиране&lt;/li&gt;&lt;li&gt;Затвърждаване&lt;/li&gt;&lt;/ol&gt;
     &lt;p class=&quot;disclaimer-inline&quot;&gt;Методът 4×360™ е авторска организация на навици, а не клинично доказан метод.&lt;/p&gt;
@@ -613,7 +644,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-checkout">
   <header><div><h2>2. Checkout + Order Bump</h2>
-  <p>Адрес на стъпката в CB: <b>/checkout</b> · Заглавие на страницата: Поръчка — WinterVital 360™ · 39 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/checkout</b> · Заглавие на страницата: Поръчка — WinterVital 360™ · 41 KB</p></div>
   <button type="button" data-copy="c-checkout">Копирай кода</button></header>
   <textarea id="c-checkout" readonly spellcheck="false" aria-label="Код за Checkout + Order Bump">&lt;!-- WinterVital 360™ · CB блок: Checkout + Order Bump · адрес на стъпката в CB: /checkout --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -674,7 +705,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;checkout&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ТЕСТОВ CHECKOUT&lt;/strong&gt; · Не въвеждай картови данни · Няма реално плащане&lt;/div&gt;
@@ -1003,7 +1037,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-upsell">
   <header><div><h2>3. Upsell — WinterVital 360 Plus™</h2>
-  <p>Адрес на стъпката в CB: <b>/upsell</b> · Заглавие на страницата: Специална оферта — WinterVital 360 Plus™ · 37 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/upsell</b> · Заглавие на страницата: Специална оферта — WinterVital 360 Plus™ · 38 KB</p></div>
   <button type="button" data-copy="c-upsell">Копирай кода</button></header>
   <textarea id="c-upsell" readonly spellcheck="false" aria-label="Код за Upsell — WinterVital 360 Plus™">&lt;!-- WinterVital 360™ · CB блок: Upsell — WinterVital 360 Plus™ · адрес на стъпката в CB: /upsell --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1064,7 +1098,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;upsell&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Еднократна оферта след поръчка · Без реално плащане&lt;/div&gt;
@@ -1356,7 +1393,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-downsell">
   <header><div><h2>4. Downsell — WinterVital 360 Essential™</h2>
-  <p>Адрес на стъпката в CB: <b>/downsell</b> · Заглавие на страницата: По-лек вариант — WinterVital 360 Essential™ · 37 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/downsell</b> · Заглавие на страницата: По-лек вариант — WinterVital 360 Essential™ · 38 KB</p></div>
   <button type="button" data-copy="c-downsell">Копирай кода</button></header>
   <textarea id="c-downsell" readonly spellcheck="false" aria-label="Код за Downsell — WinterVital 360 Essential™">&lt;!-- WinterVital 360™ · CB блок: Downsell — WinterVital 360 Essential™ · адрес на стъпката в CB: /downsell --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1417,7 +1454,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;downsell&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Алтернативна оферта · Без реално плащане&lt;/div&gt;
@@ -1710,7 +1750,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-thank-you">
   <header><div><h2>5. Благодарствена страница</h2>
-  <p>Адрес на стъпката в CB: <b>/thank-you</b> · Заглавие на страницата: Благодарим ти! — WinterVital 360™ · 38 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/thank-you</b> · Заглавие на страницата: Благодарим ти! — WinterVital 360™ · 39 KB</p></div>
   <button type="button" data-copy="c-thank-you">Копирай кода</button></header>
   <textarea id="c-thank-you" readonly spellcheck="false" aria-label="Код за Благодарствена страница">&lt;!-- WinterVital 360™ · CB блок: Благодарствена страница · адрес на стъпката в CB: /thank-you --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1771,7 +1811,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;thankyou&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Тестова поръчка · Не е извършено реално плащане&lt;/div&gt;
@@ -2080,7 +2123,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-lead-magnet">
   <header><div><h2>6. Lead Magnet</h2>
-  <p>Адрес на стъпката в CB: <b>/lead-magnet</b> · Заглавие на страницата: Безплатен PDF: 7 грешки в зимната грижа за здравето — WinterVital 360™ · 38 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/lead-magnet</b> · Заглавие на страницата: Безплатен PDF: 7 грешки в зимната грижа за здравето — WinterVital 360™ · 40 KB</p></div>
   <button type="button" data-copy="c-lead-magnet">Копирай кода</button></header>
   <textarea id="c-lead-magnet" readonly spellcheck="false" aria-label="Код за Lead Magnet">&lt;!-- WinterVital 360™ · CB блок: Lead Magnet · адрес на стъпката в CB: /lead-magnet --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -2141,7 +2184,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;lead&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Формата не изпраща данни · Имейлите се симулират&lt;/div&gt;
@@ -2460,7 +2506,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-legal">
   <header><div><h2>7. Правна информация (заместители)</h2>
-  <p>Адрес на стъпката в CB: <b>/legal</b> · Заглавие на страницата: Правна информация (демо) — WinterVital 360™ · 37 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/legal</b> · Заглавие на страницата: Правна информация (демо) — WinterVital 360™ · 38 KB</p></div>
   <button type="button" data-copy="c-legal">Копирай кода</button></header>
   <textarea id="c-legal" readonly spellcheck="false" aria-label="Код за Правна информация (заместители)">&lt;!-- WinterVital 360™ · CB блок: Правна информация (заместители) · адрес на стъпката в CB: /legal --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -2521,7 +2567,10 @@ a{color:inherit}
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
 @media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
 @media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}.wv-root .method-diagram{ max-width: 400px; margin: 0 auto 56px; }.wv-root .pillar-grid{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }.wv-root .pillar-card{ background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }.wv-root .pillar-card:hover{ transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }.wv-root .pillar-card img{ width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }.wv-root .pc-body{ padding: 26px 30px 32px; }.wv-root .pc-num{ display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }.wv-root .pc-body h3{ font-size: 22px; margin: 0 0 10px; }.wv-root .pc-body p{ margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {.wv-root .method-diagram{ max-width: 320px; margin-bottom: 40px; }.wv-root .pillar-grid{ grid-template-columns: 1fr; gap: 24px; max-width: 520px; }.wv-root .pc-body{ padding: 20px 22px 26px; }.wv-root .pc-body h3{ font-size: 20px; }.wv-root .pc-body p{ font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) {.wv-root .pillar-card,.wv-root .pillar-card:hover{ transition: none; transform: none; } }
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;legal&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ЗАМЕСТИТЕЛИ&lt;/strong&gt; · Реалните фирмени данни и правни текстове трябва да бъдат предоставени преди публикуване&lt;/div&gt;

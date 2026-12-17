@@ -347,3 +347,22 @@ section { padding: 88px 0; }
   .problem-grid .pain-list li { font-size: 16px; padding: 16px 18px 16px 50px; }
   .problem-grid .pain-list li::before { left: 18px; top: 22px; }
 }
+
+/* Method: diagram + 2x2 image cards (v4) */
+.method-diagram { max-width: 400px; margin: 0 auto 56px; }
+.pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; max-width: 1040px; margin: 0 auto; }
+.pillar-card { background: var(--bg); border-radius: 22px; overflow: hidden; box-shadow: 0 16px 40px -26px rgba(26, 56, 48, .45), 0 0 0 1px rgba(196, 154, 96, .22); display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+.pillar-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -28px rgba(26, 56, 48, .55), 0 0 0 1px rgba(196, 154, 96, .4); }
+.pillar-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--mint); }
+.pc-body { padding: 26px 30px 32px; }
+.pc-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--gold); color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 16px; margin-bottom: 14px; }
+.pc-body h3 { font-size: 22px; margin: 0 0 10px; }
+.pc-body p { margin: 0; color: var(--muted); font-size: 17px; }
+@media (max-width: 860px) {
+  .method-diagram { max-width: 320px; margin-bottom: 40px; }
+  .pillar-grid { grid-template-columns: 1fr; gap: 24px; max-width: 520px; }
+  .pc-body { padding: 20px 22px 26px; }
+  .pc-body h3 { font-size: 20px; }
+  .pc-body p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .pillar-card, .pillar-card:hover { transition: none; transform: none; } }
