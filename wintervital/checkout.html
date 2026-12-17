@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поръчка — WinterVital 360™</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+<div class="demo-bar"><strong>ТЕСТОВ CHECKOUT</strong> · Не въвеждай картови данни · Няма реално плащане</div>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="#C49A60" stroke-width="1.6"/></svg>WinterVital 360™</a>
+    <div class="steps" aria-label="Стъпки на поръчката"><span class="on">1. Поръчка</span><span>2. Специална оферта</span><span>3. Потвърждение</span></div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="container">
+    <h1 class="center" style="font-size:32px">Завърши поръчката си</h1>
+    <p class="center muted">Само една стъпка до твоята 30-дневна програма.</p>
+    <hr class="gold-rule">
+
+    <div class="checkout-grid">
+      <form id="checkout-form" class="card" novalidate>
+        <h2>1. Твоите данни</h2>
+        <div class="field">
+          <label for="name">Име и фамилия</label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-err">
+          <div class="err" id="name-err">Моля, въведи име (поне 2 символа).</div>
+        </div>
+        <div class="field">
+          <label for="email">Имейл за достъп</label>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+          <div class="err" id="email-err">Моля, въведи валиден имейл адрес.</div>
+        </div>
+
+        <h2 style="margin-top:28px">2. Плащане</h2>
+        <div class="test-pay" role="note">
+          <strong>Тестов режим на плащане.</strong> Тази демонстрация не събира картови данни и не извършва реално плащане. При натискане на бутона поръчката се симулира локално в браузъра.
+        </div>
+
+        <!-- ORDER BUMP — по подразбиране НЕ е маркиран -->
+        <div class="bump">
+          <label class="bump-head" for="bump">
+            <input type="checkbox" id="bump" name="bump">
+            <span>ДА! Искам да включа и семейството си само за още 9,90 €!</span>
+          </label>
+          <p><strong>Семеен зимен планер</strong> — организирай седмичното меню, пазаруването, общите активности и здравословните навици на едно място.</p>
+        </div>
+
+        <label class="check" for="terms">
+          <input type="checkbox" id="terms" required>
+          <span>Прочетох и приемам <a href="legal.html#terms" target="_blank" rel="noopener">Общите условия</a> и <a href="legal.html#privacy" target="_blank" rel="noopener">Политиката за поверителност</a>. Съгласен/на съм достъпът до дигиталното съдържание да започне веднага.</span>
+        </label>
+        <label class="check" for="marketing">
+          <input type="checkbox" id="marketing">
+          <span>По желание: искам да получавам полезни съвети и предложения по имейл. Мога да се отпиша по всяко време.</span>
+        </label>
+
+        <p class="summary-total" style="margin:6px 0 14px"><span>Общо за плащане (тестово)</span><span id="inline-total">49,90 €</span></p>
+        <button type="submit" class="btn btn-lg btn-block">ЗАВЪРШИ ТЕСТОВАТА ПОРЪЧКА</button>
+        <p class="cta-note center">30-дневна доброволна гаранция за удовлетвореност · Без ограничаване на законовите права</p>
+      </form>
+
+      <aside class="card sticky" aria-labelledby="sum-h">
+        <img class="summary-mock" src="assets/hero-mockup.webp" width="1254" height="1254" alt="" loading="lazy">
+        <h2 id="sum-h">Твоята поръчка</h2>
+        <ul class="summary-list" id="summary-list" aria-live="polite"></ul>
+        <div class="summary-total"><span>Общо</span><span id="summary-total">49,90 €</span></div>
+        <p class="small muted" style="margin-top:14px">Включени бонуси: Зимно меню за заети хора, Вечерен Reset, WinterVital Tracker, Здравословен ритъм в офиса.</p>
+        <div class="trust-row" style="justify-content:flex-start"><span>100% дигитален продукт</span><span>Без доставка</span></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <nav class="footer-links" aria-label="Правна информация"><a href="legal.html#terms">Общи условия</a><a href="legal.html#privacy">Поверителност</a><a href="legal.html#refund">Отказ и възстановяване</a><a href="legal.html#contact">Контакт</a></nav>
+  <p>Демонстрационна версия за изпит · Няма реални плащания</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>

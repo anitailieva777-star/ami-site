@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Благодарим ти! — WinterVital 360™</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="thankyou">
+<div class="demo-bar"><strong>ДЕМО РЕЖИМ</strong> · Тестова поръчка · Не е извършено реално плащане</div>
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14" fill="none" stroke="#C49A60" stroke-width="1.6"/></svg>WinterVital 360™</a>
+    <div class="steps"><span class="done">1. Поръчка ✓</span><span class="done">2. Специална оферта ✓</span><span class="on">3. Потвърждение</span></div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="narrow" id="ty-content">
+    <div class="center">
+      <div class="ty-icon" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1>Благодарим ти! Тестовата поръчка е потвърдена.</h1>
+      <p class="muted">Номер на поръчката: <strong id="order-id">—</strong></p>
+      <hr class="gold-rule">
+    </div>
+
+    <div class="card">
+      <h2>Обобщение на поръчката</h2>
+      <ul class="summary-list" id="summary-list"></ul>
+      <div class="summary-total"><span>Общо (тестово)</span><span id="summary-total">0,00 €</span></div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>Какво следва</h2>
+      <p>В реална версия тук ще получиш инструкции за достъп и имейл с потвърждение. <strong>В тази демонстрация достъпът до програмата все още не е реализиран</strong> и не е изпратен имейл.</p>
+      <p class="small muted">Съдържанието на програмата е с образователна цел и не замества консултация с лекар.</p>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>Демо: задействани автоматизации</h2>
+      <p class="small muted">Симулирани събития — показват какво би изпратила реална CRM/имейл интеграция. Нищо не се изпраща.</p>
+      <ul class="log" id="automation-log"></ul>
+    </div>
+
+    <div class="center" style="margin-top:30px">
+      <button class="btn btn-outline" id="restart" type="button">Изчисти демото и започни отначало</button>
+      <p class="small" style="margin-top:14px"><a href="project.html">Виж проектния изглед: имейли, реклами и KPI →</a></p>
+    </div>
+  </div>
+
+  <div class="narrow center" id="ty-empty" hidden>
+    <h1>Няма активна поръчка</h1>
+    <p class="muted">Започни от продажбената страница, за да преминеш през демонстрационната фуния.</p>
+    <a class="btn" href="index.html">Към WinterVital 360™</a>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container">
+  <nav class="footer-links" aria-label="Правна информация"><a href="legal.html#terms">Общи условия</a><a href="legal.html#privacy">Поверителност</a><a href="legal.html#refund">Отказ и възстановяване</a><a href="legal.html#contact">Контакт</a></nav>
+  <p>Демонстрационна версия за изпит</p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
