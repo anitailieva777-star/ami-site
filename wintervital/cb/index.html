@@ -38,10 +38,10 @@ a{color:inherit}
 <main class="wrap">
 <ol class="how">
 <li>В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: <b>/</b>, <b>/checkout</b>, <b>/upsell</b>, <b>/downsell</b>, <b>/thank-you</b>, <b>/lead-magnet</b>, <b>/legal</b>. Всички трябва да са на един и същ домейн.</li>
-<li>Качи изображението <b>hero-mockup.webp</b> в медийната библиотека на CB и копирай адреса му.</li>
+<li>Качи изображенията <b>hero-mockup.webp</b> и <b>winter-moment.webp</b> в медийната библиотека на CB и копирай адресите им.</li>
 <li>Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент <b>Custom HTML/JS</b>.</li>
 <li>Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.</li>
-<li>В кода на Landing и Checkout замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp</b> с адреса от стъпка 2.</li>
+<li>В кода на Landing и Checkout замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp</b> с адреса на mockup-а, а в Landing и <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp</b> с адреса на снимката.</li>
 <li>Публикувай и мини през цялата фуния в режим Preview.</li>
 </ol>
 <p class="warn">Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.</p>
@@ -49,7 +49,7 @@ a{color:inherit}
 
 <article class="blk" id="b-index">
   <header><div><h2>1. Landing (продажбена страница)</h2>
-  <p>Адрес на стъпката в CB: <b>/</b> · Заглавие на страницата: WinterVital 360™ — 30-дневна дигитална програма · 49 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/</b> · Заглавие на страницата: WinterVital 360™ — 30-дневна дигитална програма · 51 KB</p></div>
   <button type="button" data-copy="c-index">Копирай кода</button></header>
   <textarea id="c-index" readonly spellcheck="false" aria-label="Код за Landing (продажбена страница)">&lt;!-- WinterVital 360™ · CB блок: Landing (продажбена страница) · адрес на стъпката в CB: / --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -108,7 +108,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;landing&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Изпитна версия · Без реални плащания&lt;/div&gt;
@@ -148,17 +150,22 @@ a{color:inherit}
 
 &lt;!-- PROBLEM --&gt;
 &lt;section class=&quot;section-white&quot;&gt;
-  &lt;div class=&quot;narrow reveal&quot;&gt;
+  &lt;div class=&quot;container reveal&quot;&gt;
     &lt;div class=&quot;section-head&quot;&gt;
       &lt;span class=&quot;eyebrow&quot;&gt;Познат сценарий&lt;/span&gt;
       &lt;h2&gt;Омръзна ли ти всяка зима да се повтаря един и същ сценарий?&lt;/h2&gt;
     &lt;/div&gt;
-    &lt;ul class=&quot;pain-list&quot;&gt;
-      &lt;li&gt;Пропускаш ценни моменти със семейството заради поредното неразположение.&lt;/li&gt;
-      &lt;li&gt;Натрупват се служебни ангажименти, докато се възстановяваш.&lt;/li&gt;
-      &lt;li&gt;Чувстваш се изтощен и без енергия.&lt;/li&gt;
-      &lt;li&gt;Опитваш различни решения, но ти липсва последователна система за ежедневна грижа.&lt;/li&gt;
-    &lt;/ul&gt;
+    &lt;div class=&quot;problem-grid&quot;&gt;
+      &lt;figure class=&quot;problem-photo&quot;&gt;
+        &lt;img src=&quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp&quot; width=&quot;1086&quot; height=&quot;1448&quot; loading=&quot;lazy&quot; alt=&quot;Жена, загърната с плетено одеяло, държи чаша чай и замислено гледа през прозореца към заснежени дървета&quot;&gt;
+      &lt;/figure&gt;
+      &lt;ul class=&quot;pain-list&quot;&gt;
+        &lt;li&gt;Пропускаш ценни моменти със семейството заради поредното неразположение.&lt;/li&gt;
+        &lt;li&gt;Натрупват се служебни ангажименти, докато се възстановяваш.&lt;/li&gt;
+        &lt;li&gt;Чувстваш се изтощен и без енергия.&lt;/li&gt;
+        &lt;li&gt;Опитваш различни решения, но ти липсва последователна система за ежедневна грижа.&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
     &lt;p class=&quot;statement&quot;&gt;Зимата не трябва да бъде сезон, който просто чакаш да отмине.&lt;/p&gt;
   &lt;/div&gt;
 &lt;/section&gt;
@@ -606,7 +613,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-checkout">
   <header><div><h2>2. Checkout + Order Bump</h2>
-  <p>Адрес на стъпката в CB: <b>/checkout</b> · Заглавие на страницата: Поръчка — WinterVital 360™ · 38 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/checkout</b> · Заглавие на страницата: Поръчка — WinterVital 360™ · 39 KB</p></div>
   <button type="button" data-copy="c-checkout">Копирай кода</button></header>
   <textarea id="c-checkout" readonly spellcheck="false" aria-label="Код за Checkout + Order Bump">&lt;!-- WinterVital 360™ · CB блок: Checkout + Order Bump · адрес на стъпката в CB: /checkout --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -665,7 +672,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;checkout&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ТЕСТОВ CHECKOUT&lt;/strong&gt; · Не въвеждай картови данни · Няма реално плащане&lt;/div&gt;
@@ -994,7 +1003,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-upsell">
   <header><div><h2>3. Upsell — WinterVital 360 Plus™</h2>
-  <p>Адрес на стъпката в CB: <b>/upsell</b> · Заглавие на страницата: Специална оферта — WinterVital 360 Plus™ · 36 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/upsell</b> · Заглавие на страницата: Специална оферта — WinterVital 360 Plus™ · 37 KB</p></div>
   <button type="button" data-copy="c-upsell">Копирай кода</button></header>
   <textarea id="c-upsell" readonly spellcheck="false" aria-label="Код за Upsell — WinterVital 360 Plus™">&lt;!-- WinterVital 360™ · CB блок: Upsell — WinterVital 360 Plus™ · адрес на стъпката в CB: /upsell --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1053,7 +1062,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;upsell&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Еднократна оферта след поръчка · Без реално плащане&lt;/div&gt;
@@ -1345,7 +1356,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-downsell">
   <header><div><h2>4. Downsell — WinterVital 360 Essential™</h2>
-  <p>Адрес на стъпката в CB: <b>/downsell</b> · Заглавие на страницата: По-лек вариант — WinterVital 360 Essential™ · 36 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/downsell</b> · Заглавие на страницата: По-лек вариант — WinterVital 360 Essential™ · 37 KB</p></div>
   <button type="button" data-copy="c-downsell">Копирай кода</button></header>
   <textarea id="c-downsell" readonly spellcheck="false" aria-label="Код за Downsell — WinterVital 360 Essential™">&lt;!-- WinterVital 360™ · CB блок: Downsell — WinterVital 360 Essential™ · адрес на стъпката в CB: /downsell --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1404,7 +1415,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;downsell&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Алтернативна оферта · Без реално плащане&lt;/div&gt;
@@ -1697,7 +1710,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-thank-you">
   <header><div><h2>5. Благодарствена страница</h2>
-  <p>Адрес на стъпката в CB: <b>/thank-you</b> · Заглавие на страницата: Благодарим ти! — WinterVital 360™ · 36 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/thank-you</b> · Заглавие на страницата: Благодарим ти! — WinterVital 360™ · 38 KB</p></div>
   <button type="button" data-copy="c-thank-you">Копирай кода</button></header>
   <textarea id="c-thank-you" readonly spellcheck="false" aria-label="Код за Благодарствена страница">&lt;!-- WinterVital 360™ · CB блок: Благодарствена страница · адрес на стъпката в CB: /thank-you --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -1756,7 +1769,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;thankyou&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Тестова поръчка · Не е извършено реално плащане&lt;/div&gt;
@@ -2065,7 +2080,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-lead-magnet">
   <header><div><h2>6. Lead Magnet</h2>
-  <p>Адрес на стъпката в CB: <b>/lead-magnet</b> · Заглавие на страницата: Безплатен PDF: 7 грешки в зимната грижа за здравето — WinterVital 360™ · 37 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/lead-magnet</b> · Заглавие на страницата: Безплатен PDF: 7 грешки в зимната грижа за здравето — WinterVital 360™ · 38 KB</p></div>
   <button type="button" data-copy="c-lead-magnet">Копирай кода</button></header>
   <textarea id="c-lead-magnet" readonly spellcheck="false" aria-label="Код за Lead Magnet">&lt;!-- WinterVital 360™ · CB блок: Lead Magnet · адрес на стъпката в CB: /lead-magnet --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -2124,7 +2139,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;lead&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Формата не изпраща данни · Имейлите се симулират&lt;/div&gt;
@@ -2443,7 +2460,7 @@ a{color:inherit}
 </article>
 <article class="blk" id="b-legal">
   <header><div><h2>7. Правна информация (заместители)</h2>
-  <p>Адрес на стъпката в CB: <b>/legal</b> · Заглавие на страницата: Правна информация (демо) — WinterVital 360™ · 35 KB</p></div>
+  <p>Адрес на стъпката в CB: <b>/legal</b> · Заглавие на страницата: Правна информация (демо) — WinterVital 360™ · 37 KB</p></div>
   <button type="button" data-copy="c-legal">Копирай кода</button></header>
   <textarea id="c-legal" readonly spellcheck="false" aria-label="Код за Правна информация (заместители)">&lt;!-- WinterVital 360™ · CB блок: Правна информация (заместители) · адрес на стъпката в CB: /legal --&gt;
 &lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;
@@ -2502,7 +2519,9 @@ a{color:inherit}
 @media (max-width: 480px) {.wv-root .bonus-grid{ grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }.wv-root .container,.wv-root .narrow{ width: calc(100% - 32px); }
 }.wv-root .cycle{ list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }.wv-root .cycle li{ counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }.wv-root .cycle li::before{ content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }.wv-root .cycle li:not(:last-child)::after{ content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }.wv-root .cover{ aspect-ratio: 4 / 5; }.wv-root .cover::before{ content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }.wv-root .cover &gt; *{ position: relative; z-index: 1; }
-@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }
+@media (max-width: 860px) {.wv-root .cycle li:not(:last-child)::after{ content: &quot;&quot;; margin: 0; } }.wv-root .problem-grid{ display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }.wv-root .problem-photo{ margin: 0; position: relative; }.wv-root .problem-photo::before{ content: &quot;&quot;; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }.wv-root .problem-photo img{ position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }.wv-root .problem-grid .pain-list{ margin: 0; gap: 16px; }.wv-root .problem-grid .pain-list li{ padding: 20px 22px 20px 56px; font-size: 17px; }.wv-root .problem-grid .pain-list li::before{ left: 22px; top: 27px; }
+@media (max-width: 860px) {.wv-root .problem-grid{ grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }.wv-root .problem-photo{ max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }.wv-root .problem-photo::before{ inset: 12px -12px -12px 12px; }.wv-root .problem-grid .pain-list li{ font-size: 16px; padding: 16px 18px 16px 50px; }.wv-root .problem-grid .pain-list li::before{ left: 18px; top: 22px; }
+}
 &lt;/style&gt;
 &lt;div class=&quot;wv-root&quot; data-page=&quot;legal&quot;&gt;
 &lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ЗАМЕСТИТЕЛИ&lt;/strong&gt; · Реалните фирмени данни и правни текстове трябва да бъдат предоставени преди публикуване&lt;/div&gt;

@@ -10,6 +10,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "cb"
 IMG_URL = "https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp"
+IMG2_URL = "https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp"
 
 # Страница -> slug на стъпката в CB (страницата в CB трябва да има точно този адрес)
 PAGES = [
@@ -31,7 +32,7 @@ def fix_links(text: str) -> str:
     text = re.sub(r"\b(index|checkout|upsell|downsell|thank-you|lead-magnet|legal|project)\.html", repl, text)
     text = text.replace(' · <a href="/project">Проектен изглед</a>', '')  # вътрешен изглед, не е в CB
     text = text.replace('<p class="small" style="margin-top:14px"><a href="/project">Виж проектния изглед: имейли, реклами и KPI →</a></p>', '')
-    return text.replace("assets/hero-mockup.webp", IMG_URL)
+    return text.replace("assets/hero-mockup.webp", IMG_URL).replace("assets/winter-moment.webp", IMG2_URL)
 
 
 def scope_selector(sel: str) -> str:
@@ -147,10 +148,10 @@ a{{color:inherit}}
 <main class="wrap">
 <ol class="how">
 <li>В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: <b>/</b>, <b>/checkout</b>, <b>/upsell</b>, <b>/downsell</b>, <b>/thank-you</b>, <b>/lead-magnet</b>, <b>/legal</b>. Всички трябва да са на един и същ домейн.</li>
-<li>Качи изображението <b>hero-mockup.webp</b> в медийната библиотека на CB и копирай адреса му.</li>
+<li>Качи изображенията <b>hero-mockup.webp</b> и <b>winter-moment.webp</b> в медийната библиотека на CB и копирай адресите им.</li>
 <li>Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент <b>Custom HTML/JS</b>.</li>
 <li>Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.</li>
-<li>В кода на Landing и Checkout замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp</b> с адреса от стъпка 2.</li>
+<li>В кода на Landing и Checkout замени <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp</b> с адреса на mockup-а, а в Landing и <b>https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/winter-moment.webp</b> с адреса на снимката.</li>
 <li>Публикувай и мини през цялата фуния в режим Preview.</li>
 </ol>
 <p class="warn">Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.</p>

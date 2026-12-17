@@ -331,3 +331,19 @@ section { padding: 88px 0; }
   background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }
 .cover > * { position: relative; z-index: 1; }
 @media (max-width: 860px) { .cycle li:not(:last-child)::after { content: ""; margin: 0; } }
+
+/* Problem section: photo + pains (v3) */
+.problem-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 52px; align-items: center; max-width: 1040px; margin: 0 auto 44px; }
+.problem-photo { margin: 0; position: relative; }
+.problem-photo::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1.5px solid var(--gold); border-radius: 26px; opacity: .55; }
+.problem-photo img { position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; border-radius: 24px; box-shadow: var(--shadow); }
+.problem-grid .pain-list { margin: 0; gap: 16px; }
+.problem-grid .pain-list li { padding: 20px 22px 20px 56px; font-size: 17px; }
+.problem-grid .pain-list li::before { left: 22px; top: 27px; }
+@media (max-width: 860px) {
+  .problem-grid { grid-template-columns: 1fr; gap: 30px; margin-bottom: 32px; }
+  .problem-photo { max-width: 440px; margin: 0 auto; width: calc(100% - 18px); }
+  .problem-photo::before { inset: 12px -12px -12px 12px; }
+  .problem-grid .pain-list li { font-size: 16px; padding: 16px 18px 16px 50px; }
+  .problem-grid .pain-list li::before { left: 18px; top: 22px; }
+}
