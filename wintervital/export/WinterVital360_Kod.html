@@ -1,0 +1,1549 @@
+<!DOCTYPE html><html lang="bg"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WinterVital 360™ — пълен изходен код на фунията</title>
+<style>body{margin:0;font:16px/1.55 system-ui,sans-serif;color:#26332F;background:#F6F4EE}main{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font:600 32px Georgia,serif;color:#234B40}h2{font:600 20px Georgia,serif;color:#234B40;border-top:2px solid #C49A60;padding-top:18px;margin-top:40px}
+pre{background:#fff;border:1px solid #dfe5e0;border-radius:10px;padding:16px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}</style></head>
+<body><main><h1>WinterVital 360™ — пълен изходен код на продажбената фуния</h1>
+<p>Демонстрационна версия в тестов режим: без реални плащания и без изпращане на данни. Файловете са в реда, в който ги минава купувачът: Landing → Checkout (+Order Bump) → Upsell → при отказ Downsell → Благодарствена страница; отделно Lead Magnet. Изображението assets/hero-mockup.webp не е включено тук (то е в ZIP архива).</p>
+<ol><li><a href="#f0">README.md</a></li><li><a href="#f1">index.html</a></li><li><a href="#f2">checkout.html</a></li><li><a href="#f3">upsell.html</a></li><li><a href="#f4">downsell.html</a></li><li><a href="#f5">thank-you.html</a></li><li><a href="#f6">lead-magnet.html</a></li><li><a href="#f7">project.html</a></li><li><a href="#f8">legal.html</a></li><li><a href="#f9">styles.css</a></li><li><a href="#f10">app.js</a></li><li><a href="#f11">tools/build_cb.py</a></li></ol><section id="f0"><h2>README.md</h2><pre><code># WinterVital 360™ — демонстрационна продажбена фуния
+
+Статичен HTML/CSS/JS проект без build стъпка и без външни зависимости. **Тестов режим:** няма реални плащания, няма изпращане на данни, няма съхранение на лични данни.
+
+## Страници
+
+| Файл | Роля |
+|---|---|
+| `index.html` | Продажбена страница (Landing) |
+| `checkout.html` | Тестов checkout + Order Bump „Семеен зимен планер“ (9,90 €, по подразбиране немаркиран) |
+| `upsell.html` | WinterVital 360 Plus™ — 29,90 € |
+| `downsell.html` | WinterVital 360 Essential™ — 14,90 € (показва се само при отказ от Upsell) |
+| `thank-you.html` | Потвърждение, обобщение и демо лог на автоматизациите |
+| `lead-magnet.html` | „7 грешки в зимната грижа за здравето“ + потвърждение |
+| `project.html` | Вътрешен проектен изглед: схема, ценови комбинации, имейли, реклами, KPI (симулация), Club |
+| `legal.html` | Заместители: общи условия, поверителност, отказ, контакт |
+| `styles.css`, `app.js` | Общ стил и логика на фунията |
+| `assets/hero-mockup.webp` | Основен продуктов mockup |
+
+## Логика
+
+Landing → Checkout (+bump) → Upsell → (при отказ) Downsell → Thank-you. При приемане на Upsell Downsell се прескача; двете никога не се събират. Максимум 89,70 €; с Downsell — 74,70 €. Състоянието се пази в `sessionStorage` (`wv360_order`, `wv360_log`) без име и имейл. Директно отваряне на upsell/downsell без поръчка пренасочва към checkout.
+
+## Локално стартиране
+
+```bash
+cd wintervital &amp;&amp; python3 -m http.server 8080
+```
+
+След това отвори `http://localhost:8080`. Работи и с директно отваряне на `index.html`.
+
+## Публикуване
+
+Качи цялата папка на статичен хостинг (Netlify, Vercel, GitHub Pages, cPanel). За ConvertBuilder първо потвърди поддържания формат за импорт — не се приема, че произволен код се импортира автоматично.
+
+## ConvertBuilder
+
+`python3 tools/build_cb.py` генерира в `cb/` по един самостоятелен блок за всяка стъпка (`landing.html`, `checkout.html` …) и `cb/index.html`, страница с бутони „Копирай“ и инструкции. Всеки блок се поставя в елемент Custom HTML/JS. Адресите на стъпките в CB трябва да са `/`, `/checkout`, `/upsell`, `/downsell`, `/thank-you`, `/lead-magnet`, `/legal` (може да се сменят в `PAGES` в скрипта). Замени `https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp` с адреса на изображението от медийната библиотека на CB.
+
+## Смяна на изображенията
+
+Замени `assets/hero-mockup.webp` с файл със същото име (квадрат 1:1). Бонус кориците са CSS (`.cover` в `index.html`) — заглавията се сменят директно в HTML.
+
+## Липсващи интеграции (преди реално пускане)
+
+- Платежен доставчик (Stripe и др.) и реален one-click upsell
+- Имейл доставчик/CRM за lead magnet серията и следпродажбените имейли
+- Реален PDF за lead magnet и платформа за достъп до програмата
+- Абонамент за WinterVital 360 Club™ с изрично съгласие за подновяване
+- Реални фирмени данни, правни текстове, cookie банер и аналитика/Meta Pixel
+- Експертна проверка на съдържанието
+</code></pre></section><section id="f1"><h2>index.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;WinterVital 360™ — 30-дневна дигитална програма&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;Демонстрационна продажбена фуния на български за 30-дневна дигитална wellness програма за зимни навици. Посетителят минава през продажбена страница, тестов checkout с order bump, upsell, downsell и благодарствена страница, плюс lead magnet. Премиум дизайн в тъмнозелено, злато и топъл крем.&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;WinterVital 360™ — 30-дневна дигитална програма за здравословна зимна рутина с Метода 4×360™: хранене, движение, възстановяване и защитни навици.&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;landing&quot;&gt;
+
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Изпитна версия · Без реални плащания · &lt;a href=&quot;project.html&quot;&gt;Проектен изглед&lt;/a&gt;&lt;/div&gt;
+
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot; aria-label=&quot;WinterVital 360 начало&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17z&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M16 27c0-8-2-13-9-17 1 9 4 15 9 17z&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;path d=&quot;M16 27V14&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.4&quot;/&gt;&lt;/svg&gt;
+      WinterVital 360™
+    &lt;/a&gt;
+    &lt;a class=&quot;btn header-cta&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;header&quot;&gt;Поръчай · 49,90 €&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;!-- HERO --&gt;
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;div class=&quot;container hero-grid&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;pre-head&quot;&gt;Специално за работещи мъже и жени на възраст 30–55 години, които често боледуват през зимата и пропускат важни професионални и семейни моменти.&lt;/p&gt;
+      &lt;h1&gt;Изгради здравословна зимна рутина само за 30 дни с Метода 4×360™ – за повече енергия, жизненост и пълноценно ежедневие.&lt;/h1&gt;
+      &lt;ul class=&quot;no-list&quot;&gt;
+        &lt;li&gt;Без сложни режими!&lt;/li&gt;
+        &lt;li&gt;Без скъпи процедури!&lt;/li&gt;
+        &lt;li&gt;Без драстични промени в ежедневието!&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;hero-lead&quot;&gt;WinterVital 360™ е 30-дневна дигитална програма, която обединява хранене, движение, възстановяване и защитни навици в една практична система с ежедневни стъпки.&lt;/p&gt;
+      &lt;p class=&quot;tagline&quot;&gt;30 дни. 4 направления. 1 система за по-пълноценна зима.&lt;/p&gt;
+      &lt;a class=&quot;btn btn-lg&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;hero&quot;&gt;ЗАПОЧНИ СВОЯТА ПРОМЯНА ЗА 49,90 €&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;figure class=&quot;hero-media&quot;&gt;
+      &lt;img src=&quot;assets/hero-mockup.webp&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;WinterVital 360™ на таблет, „30-дневен план“ на смартфон и „Практически наръчник“ на електронен четец върху дървена маса със зимен фон&quot; fetchpriority=&quot;high&quot;&gt;
+      &lt;figcaption&gt;100% дигитален продукт • Достъп онлайн • Без разходи за доставка&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- PROBLEM --&gt;
+&lt;section class=&quot;section-white&quot;&gt;
+  &lt;div class=&quot;narrow reveal&quot;&gt;
+    &lt;div class=&quot;section-head&quot;&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Познат сценарий&lt;/span&gt;
+      &lt;h2&gt;Омръзна ли ти всяка зима да се повтаря един и същ сценарий?&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;ul class=&quot;pain-list&quot;&gt;
+      &lt;li&gt;Пропускаш ценни моменти със семейството заради поредното неразположение.&lt;/li&gt;
+      &lt;li&gt;Натрупват се служебни ангажименти, докато се възстановяваш.&lt;/li&gt;
+      &lt;li&gt;Чувстваш се изтощен и без енергия.&lt;/li&gt;
+      &lt;li&gt;Опитваш различни решения, но ти липсва последователна система за ежедневна грижа.&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class=&quot;statement&quot;&gt;Зимата не трябва да бъде сезон, който просто чакаш да отмине.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- SOLUTION --&gt;
+&lt;section&gt;
+  &lt;div class=&quot;container split reveal&quot;&gt;
+    &lt;div&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Решението&lt;/span&gt;
+      &lt;h2&gt;Запознай се с WinterVital 360™&lt;/h2&gt;
+      &lt;p&gt;Твоята 30-дневна дигитална програма за изграждане на здравословни зимни навици чрез Метода 4×360™.&lt;/p&gt;
+      &lt;p&gt;Вместо хаотични опити получаваш конкретен план, ежедневни практически задачи и инструменти за проследяване на напредъка. Всичко е съобразено с натовареното ежедневие на работещия човек.&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;10–15 минути дневно&lt;/strong&gt; за планиране, проследяване и кратки задачи.&lt;/p&gt;
+      &lt;a class=&quot;btn&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;solution&quot;&gt;ЗАПОЧНИ СВОЯТА ПРОМЯНА ЗА 49,90 €&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;include-grid&quot; style=&quot;grid-template-columns:1fr 1fr&quot;&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;01&lt;/div&gt;&lt;h3&gt;Практически PDF наръчник&lt;/h3&gt;&lt;p&gt;Ясни стъпки за всяко направление.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;02&lt;/div&gt;&lt;h3&gt;30-дневен календар&lt;/h3&gt;&lt;p&gt;Какво да правиш всеки ден.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;03&lt;/div&gt;&lt;h3&gt;4 седмични модула&lt;/h3&gt;&lt;p&gt;Поетапно изграждане на навиците.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;04&lt;/div&gt;&lt;h3&gt;Ежедневни микрозадачи&lt;/h3&gt;&lt;p&gt;Кратки, изпълними действия.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;05&lt;/div&gt;&lt;h3&gt;Седмична самооценка&lt;/h3&gt;&lt;p&gt;Виждаш напредъка си.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;include&quot;&gt;&lt;div class=&quot;ico&quot; aria-hidden=&quot;true&quot;&gt;06&lt;/div&gt;&lt;h3&gt;Персонален план&lt;/h3&gt;&lt;p&gt;За продължаване след 30-те дни.&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- METHOD --&gt;
+&lt;section class=&quot;section-mint&quot; id=&quot;metod&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Уникалният механизъм&lt;/span&gt;
+      &lt;h2&gt;Методът 4×360™&lt;/h2&gt;
+      &lt;p&gt;Четири направления, интегрирани чрез повтарящ се цикъл &lt;strong&gt;Изпълнение → Проследяване → Адаптиране → Затвърждаване&lt;/strong&gt;.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;method-grid reveal&quot;&gt;
+      &lt;svg class=&quot;method-svg&quot; viewBox=&quot;0 0 400 400&quot; role=&quot;img&quot; aria-labelledby=&quot;mtitle mdesc&quot;&gt;
+        &lt;title id=&quot;mtitle&quot;&gt;Методът 4×360™&lt;/title&gt;
+        &lt;desc id=&quot;mdesc&quot;&gt;Кръг от четири направления — хранене и хидратация, движение, сън и възстановяване, защитни навици — около цикъла Изпълнение, Проследяване, Адаптиране, Затвърждаване.&lt;/desc&gt;
+        &lt;defs&gt;
+          &lt;marker id=&quot;ah&quot; viewBox=&quot;0 0 10 10&quot; refX=&quot;5&quot; refY=&quot;5&quot; markerWidth=&quot;6&quot; markerHeight=&quot;6&quot; orient=&quot;auto-start-reverse&quot;&gt;&lt;path d=&quot;M0 0L10 5L0 10z&quot; fill=&quot;#C49A60&quot;/&gt;&lt;/marker&gt;
+        &lt;/defs&gt;
+        &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;190&quot; fill=&quot;#F6F4EE&quot;/&gt;
+        &lt;g fill=&quot;#234B40&quot; opacity=&quot;.95&quot;&gt;
+          &lt;path d=&quot;M200 200 L200 18 A182 182 0 0 1 382 200 Z&quot; opacity=&quot;.92&quot;/&gt;
+          &lt;path d=&quot;M200 200 L382 200 A182 182 0 0 1 200 382 Z&quot; opacity=&quot;.78&quot;/&gt;
+          &lt;path d=&quot;M200 200 L200 382 A182 182 0 0 1 18 200 Z&quot; opacity=&quot;.92&quot;/&gt;
+          &lt;path d=&quot;M200 200 L18 200 A182 182 0 0 1 200 18 Z&quot; opacity=&quot;.78&quot;/&gt;
+        &lt;/g&gt;
+        &lt;g stroke=&quot;#F6F4EE&quot; stroke-width=&quot;4&quot;&gt;&lt;line x1=&quot;200&quot; y1=&quot;14&quot; x2=&quot;200&quot; y2=&quot;386&quot;/&gt;&lt;line x1=&quot;14&quot; y1=&quot;200&quot; x2=&quot;386&quot; y2=&quot;200&quot;/&gt;&lt;/g&gt;
+        &lt;g fill=&quot;#fff&quot; font-family=&quot;Georgia, serif&quot; font-size=&quot;15&quot; text-anchor=&quot;middle&quot;&gt;
+          &lt;text x=&quot;290&quot; y=&quot;92&quot;&gt;1&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;112&quot;&gt;Хранене и&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;130&quot;&gt;хидратация&lt;/text&gt;
+          &lt;text x=&quot;290&quot; y=&quot;282&quot;&gt;2&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;302&quot;&gt;Движение и&lt;/text&gt;&lt;text x=&quot;290&quot; y=&quot;320&quot;&gt;активност&lt;/text&gt;
+          &lt;text x=&quot;110&quot; y=&quot;282&quot;&gt;3&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;302&quot;&gt;Сън и&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;320&quot;&gt;възстановяване&lt;/text&gt;
+          &lt;text x=&quot;110&quot; y=&quot;92&quot;&gt;4&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;112&quot;&gt;Защитни навици&lt;/text&gt;&lt;text x=&quot;110&quot; y=&quot;130&quot;&gt;и грижа&lt;/text&gt;
+        &lt;/g&gt;
+        &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;88&quot; fill=&quot;#F6F4EE&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;2&quot;/&gt;
+        &lt;circle cx=&quot;200&quot; cy=&quot;200&quot; r=&quot;66&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot; stroke-dasharray=&quot;78 26&quot; marker-end=&quot;url(#ah)&quot; transform=&quot;rotate(-70 200 200)&quot;/&gt;
+        &lt;text x=&quot;200&quot; y=&quot;208&quot; text-anchor=&quot;middle&quot; font-family=&quot;Georgia, serif&quot; font-size=&quot;24&quot; fill=&quot;#C49A60&quot; font-weight=&quot;700&quot;&gt;4×360™&lt;/text&gt;
+      &lt;/svg&gt;
+      &lt;div class=&quot;pillars&quot;&gt;
+        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;1&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Хранене и хидратация&lt;/h3&gt;&lt;p&gt;Балансирани избори и прием на течности.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Движение и физическа активност&lt;/h3&gt;&lt;p&gt;Достъпни активности в натовареното ежедневие.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;3&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Сън и възстановяване&lt;/h3&gt;&lt;p&gt;Последователни навици за почивка.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div class=&quot;pillar&quot;&gt;&lt;div class=&quot;num&quot;&gt;4&lt;/div&gt;&lt;div&gt;&lt;h3&gt;Защитни навици и ежедневна грижа&lt;/h3&gt;&lt;p&gt;Хигиена, проветряване, управление на натоварването и информирана грижа.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;ol class=&quot;cycle&quot; aria-label=&quot;Цикълът на метода&quot;&gt;&lt;li&gt;Изпълнение&lt;/li&gt;&lt;li&gt;Проследяване&lt;/li&gt;&lt;li&gt;Адаптиране&lt;/li&gt;&lt;li&gt;Затвърждаване&lt;/li&gt;&lt;/ol&gt;
+    &lt;p class=&quot;disclaimer-inline&quot;&gt;Методът 4×360™ е авторска организация на навици, а не клинично доказан метод.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- PATH --&gt;
+&lt;section&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Пътят на успеха&lt;/span&gt;
+      &lt;h2&gt;Твоите 30 дни — стъпка по стъпка&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;timeline reveal&quot;&gt;
+      &lt;div class=&quot;t-step&quot;&gt;&lt;div class=&quot;t-dot&quot;&gt;1–7&lt;/div&gt;&lt;div class=&quot;t-card&quot;&gt;&lt;strong&gt;Основи&lt;/strong&gt;&lt;p&gt;Начална самооценка, цели, хранене, вода и хигиена.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;t-step&quot;&gt;&lt;div class=&quot;t-dot&quot;&gt;8–14&lt;/div&gt;&lt;div class=&quot;t-card&quot;&gt;&lt;strong&gt;Движение&lt;/strong&gt;&lt;p&gt;Движение, работен график и преодоляване на пречки.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;t-step&quot;&gt;&lt;div class=&quot;t-dot&quot;&gt;15–21&lt;/div&gt;&lt;div class=&quot;t-card&quot;&gt;&lt;strong&gt;Възстановяване&lt;/strong&gt;&lt;p&gt;Сън, възстановяване и интеграция на четирите направления.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;t-step&quot;&gt;&lt;div class=&quot;t-dot&quot;&gt;22–28&lt;/div&gt;&lt;div class=&quot;t-card&quot;&gt;&lt;strong&gt;Затвърждаване&lt;/strong&gt;&lt;p&gt;Затвърждаване, адаптация и процент изпълнени задачи.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;div class=&quot;t-step&quot;&gt;&lt;div class=&quot;t-dot&quot;&gt;29–30&lt;/div&gt;&lt;div class=&quot;t-card&quot;&gt;&lt;strong&gt;Твоят план&lt;/strong&gt;&lt;p&gt;Финална самооценка и личен план за следващите 60 дни.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- BONUSES --&gt;
+&lt;section class=&quot;section-white&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Включени бонуси&lt;/span&gt;
+      &lt;h2&gt;Четири практични бонуса към програмата&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bonus-grid reveal&quot;&gt;
+      &lt;article class=&quot;bonus&quot;&gt;
+        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 1&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Зимно меню за заети хора&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
+        &lt;h3&gt;Зимно меню за заети хора&lt;/h3&gt;&lt;p&gt;14-дневно примерно меню, рецепти и списък за пазаруване.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 19,90 €&lt;/span&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;bonus&quot;&gt;
+        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 2&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Вечерен Reset&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
+        &lt;h3&gt;Вечерен Reset&lt;/h3&gt;&lt;p&gt;Наръчник и аудио за релаксация.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 14,90 €&lt;/span&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;bonus&quot;&gt;
+        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 3&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;WinterVital Tracker&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
+        &lt;h3&gt;WinterVital Tracker&lt;/h3&gt;&lt;p&gt;Интерактивен дигитален дневник за навици, сън, субективна енергия и задачи.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 14,90 €&lt;/span&gt;
+      &lt;/article&gt;
+      &lt;article class=&quot;bonus&quot;&gt;
+        &lt;div class=&quot;cover&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;c-tag&quot;&gt;Бонус 4&lt;/div&gt;&lt;div class=&quot;c-title&quot;&gt;Здравословен ритъм в офиса&lt;/div&gt;&lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;&lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;&lt;/div&gt;
+        &lt;h3&gt;Здравословен ритъм в офиса&lt;/h3&gt;&lt;p&gt;Хранене, движение, хидратация, хигиена и натоварване.&lt;/p&gt;&lt;span class=&quot;val&quot;&gt;Предложена стойност: 19,90 €&lt;/span&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- OFFER --&gt;
+&lt;section class=&quot;section-mint&quot; id=&quot;oferta&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Офертата&lt;/span&gt;
+      &lt;h2&gt;Всичко необходимо за твоята 30-дневна промяна на едно място!&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;offer-card reveal&quot;&gt;
+      &lt;table class=&quot;value-table&quot;&gt;
+        &lt;caption class=&quot;sr-only&quot;&gt;Съдържание на офертата и предложена стойност&lt;/caption&gt;
+        &lt;tbody&gt;
+          &lt;tr&gt;&lt;td&gt;&lt;strong&gt;WinterVital 360™&lt;/strong&gt; — 30-дневна дигитална програма (наръчник, календар, 4 модула, микрозадачи, самооценка, персонален план)&lt;/td&gt;&lt;td&gt;79,90 €&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Бонус 1: Зимно меню за заети хора&lt;/td&gt;&lt;td&gt;19,90 €&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Бонус 2: Вечерен Reset&lt;/td&gt;&lt;td&gt;14,90 €&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Бонус 3: WinterVital Tracker&lt;/td&gt;&lt;td&gt;14,90 €&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;td&gt;Бонус 4: Здравословен ритъм в офиса&lt;/td&gt;&lt;td&gt;19,90 €&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr class=&quot;total&quot;&gt;&lt;td&gt;Обща предложена стойност&lt;/td&gt;&lt;td&gt;149,50 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+      &lt;div class=&quot;price-box&quot;&gt;
+        &lt;div class=&quot;label&quot;&gt;Твоята цена днес&lt;/div&gt;
+        &lt;div class=&quot;price&quot;&gt;49,90 €&lt;/div&gt;
+        &lt;div class=&quot;diff&quot;&gt;Получаваш целия пакет с 99,60 € под общата предложена стойност.&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;a class=&quot;btn btn-lg btn-block&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;offer&quot;&gt;ПОРЪЧАЙ СЕГА И ЗАПОЧНИ СВОЯТА 30-ДНЕВНА ПРОМЯНА!&lt;/a&gt;
+      &lt;div class=&quot;trust-row&quot;&gt;&lt;span&gt;100% дигитален продукт&lt;/span&gt;&lt;span&gt;Достъп онлайн&lt;/span&gt;&lt;span&gt;Без разходи за доставка&lt;/span&gt;&lt;span&gt;30-дневна гаранция&lt;/span&gt;&lt;/div&gt;
+      &lt;p class=&quot;note-box&quot;&gt;Стойностите на компонентите са проектни оценки, а не предишни продажни цени.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- GUARANTEE --&gt;
+&lt;section class=&quot;section-green&quot;&gt;
+  &lt;div class=&quot;container guarantee reveal&quot;&gt;
+    &lt;div class=&quot;seal&quot;&gt;&lt;div&gt;&lt;b&gt;30&lt;/b&gt;дни&lt;br&gt;гаранция&lt;/div&gt;&lt;/div&gt;
+    &lt;div&gt;
+      &lt;h2&gt;30-дневна доброволна гаранция за удовлетвореност&lt;/h2&gt;
+      &lt;p&gt;Ако програмата не е за теб, заяви възстановяване в рамките на 30 дни и ще получиш обратно платената сума. Гаранцията не ограничава законовите ти права като потребител.&lt;/p&gt;
+      &lt;p class=&quot;small&quot; style=&quot;opacity:.8&quot;&gt;Гаранцията се отнася за удовлетвореността от продукта и не е гаранция за здравен резултат.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- FAQ --&gt;
+&lt;section&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;section-head reveal&quot;&gt;&lt;span class=&quot;eyebrow&quot;&gt;Въпроси&lt;/span&gt;&lt;h2&gt;Често задавани въпроси&lt;/h2&gt;&lt;/div&gt;
+    &lt;div class=&quot;faq reveal&quot;&gt;
+      &lt;details&gt;&lt;summary&gt;Какво получавам?&lt;/summary&gt;&lt;p&gt;Дигитална програма WinterVital 360™ и четири бонуса: Зимно меню за заети хора, Вечерен Reset, WinterVital Tracker и Здравословен ритъм в офиса.&lt;/p&gt;&lt;/details&gt;
+      &lt;details&gt;&lt;summary&gt;Колко време отнема?&lt;/summary&gt;&lt;p&gt;10–15 минути дневно за планиране, проследяване и кратки задачи.&lt;/p&gt;&lt;/details&gt;
+      &lt;details&gt;&lt;summary&gt;Има ли доставка?&lt;/summary&gt;&lt;p&gt;Не, всичко е дигитално. Достъпът е онлайн и няма разходи за доставка.&lt;/p&gt;&lt;/details&gt;
+      &lt;details&gt;&lt;summary&gt;Замества ли лекар?&lt;/summary&gt;&lt;p&gt;Не. При чести или продължителни заболявания потърси лекар. Съдържанието подлежи на експертна проверка преди реално пускане.&lt;/p&gt;&lt;/details&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+
+&lt;!-- FINAL CTA --&gt;
+&lt;section class=&quot;section-mint final-cta&quot;&gt;
+  &lt;div class=&quot;narrow reveal&quot;&gt;
+    &lt;h2&gt;30 дни. 4 направления. 1 система за по-пълноценна зима.&lt;/h2&gt;
+    &lt;p&gt;Започни още днес с ясен план и кратки ежедневни стъпки.&lt;/p&gt;
+    &lt;a class=&quot;btn btn-lg&quot; href=&quot;checkout.html&quot; data-cta=&quot;checkout&quot; data-cta-id=&quot;final&quot;&gt;ПОРЪЧАЙ СЕГА И ЗАПОЧНИ СВОЯТА 30-ДНЕВНА ПРОМЯНА!&lt;/a&gt;
+    &lt;p class=&quot;cta-note&quot;&gt;49,90 € · 100% дигитален продукт · 30-дневна гаранция за удовлетвореност&lt;/p&gt;
+    &lt;p class=&quot;small muted&quot; style=&quot;margin-top:28px&quot;&gt;Все още не си готов? &lt;a href=&quot;lead-magnet.html&quot;&gt;Вземи безплатния PDF „7 грешки в зимната грижа за здравето“&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;site-footer&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;nav class=&quot;footer-links&quot; aria-label=&quot;Правна информация&quot;&gt;
+      &lt;a href=&quot;legal.html#terms&quot;&gt;Общи условия&lt;/a&gt;&lt;a href=&quot;legal.html#privacy&quot;&gt;Поверителност&lt;/a&gt;&lt;a href=&quot;legal.html#refund&quot;&gt;Отказ и възстановяване&lt;/a&gt;&lt;a href=&quot;legal.html#contact&quot;&gt;Контакт&lt;/a&gt;&lt;a href=&quot;lead-magnet.html&quot;&gt;Безплатен PDF&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;p&gt;Информацията в програмата е с образователна цел и не замества консултация с лекар.&lt;/p&gt;
+    &lt;p&gt;© &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; WinterVital 360™ · Демонстрационна версия за изпит&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f2"><h2>checkout.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Поръчка — WinterVital 360™&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;checkout&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ТЕСТОВ CHECKOUT&lt;/strong&gt; · Не въвеждай картови данни · Няма реално плащане&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/a&gt;
+    &lt;div class=&quot;steps&quot; aria-label=&quot;Стъпки на поръчката&quot;&gt;&lt;span class=&quot;on&quot;&gt;1. Поръчка&lt;/span&gt;&lt;span&gt;2. Специална оферта&lt;/span&gt;&lt;span&gt;3. Потвърждение&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;page&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;h1 class=&quot;center&quot; style=&quot;font-size:32px&quot;&gt;Завърши поръчката си&lt;/h1&gt;
+    &lt;p class=&quot;center muted&quot;&gt;Само една стъпка до твоята 30-дневна програма.&lt;/p&gt;
+    &lt;hr class=&quot;gold-rule&quot;&gt;
+
+    &lt;div class=&quot;checkout-grid&quot;&gt;
+      &lt;form id=&quot;checkout-form&quot; class=&quot;card&quot; novalidate&gt;
+        &lt;h2&gt;1. Твоите данни&lt;/h2&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;name&quot;&gt;Име и фамилия&lt;/label&gt;
+          &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; autocomplete=&quot;name&quot; required aria-describedby=&quot;name-err&quot;&gt;
+          &lt;div class=&quot;err&quot; id=&quot;name-err&quot;&gt;Моля, въведи име (поне 2 символа).&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class=&quot;field&quot;&gt;
+          &lt;label for=&quot;email&quot;&gt;Имейл за достъп&lt;/label&gt;
+          &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot; inputmode=&quot;email&quot; required aria-describedby=&quot;email-err&quot;&gt;
+          &lt;div class=&quot;err&quot; id=&quot;email-err&quot;&gt;Моля, въведи валиден имейл адрес.&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;h2 style=&quot;margin-top:28px&quot;&gt;2. Плащане&lt;/h2&gt;
+        &lt;div class=&quot;test-pay&quot; role=&quot;note&quot;&gt;
+          &lt;strong&gt;Тестов режим на плащане.&lt;/strong&gt; Тази демонстрация не събира картови данни и не извършва реално плащане. При натискане на бутона поръчката се симулира локално в браузъра.
+        &lt;/div&gt;
+
+        &lt;!-- ORDER BUMP — по подразбиране НЕ е маркиран --&gt;
+        &lt;div class=&quot;bump&quot;&gt;
+          &lt;label class=&quot;bump-head&quot; for=&quot;bump&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;bump&quot; name=&quot;bump&quot;&gt;
+            &lt;span&gt;ДА! Искам да включа и семейството си само за още 9,90 €!&lt;/span&gt;
+          &lt;/label&gt;
+          &lt;p&gt;&lt;strong&gt;Семеен зимен планер&lt;/strong&gt; — организирай седмичното меню, пазаруването, общите активности и здравословните навици на едно място.&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;label class=&quot;check&quot; for=&quot;terms&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; id=&quot;terms&quot; required&gt;
+          &lt;span&gt;Прочетох и приемам &lt;a href=&quot;legal.html#terms&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Общите условия&lt;/a&gt; и &lt;a href=&quot;legal.html#privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Политиката за поверителност&lt;/a&gt;. Съгласен/на съм достъпът до дигиталното съдържание да започне веднага.&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;label class=&quot;check&quot; for=&quot;marketing&quot;&gt;
+          &lt;input type=&quot;checkbox&quot; id=&quot;marketing&quot;&gt;
+          &lt;span&gt;По желание: искам да получавам полезни съвети и предложения по имейл. Мога да се отпиша по всяко време.&lt;/span&gt;
+        &lt;/label&gt;
+
+        &lt;p class=&quot;summary-total&quot; style=&quot;margin:6px 0 14px&quot;&gt;&lt;span&gt;Общо за плащане (тестово)&lt;/span&gt;&lt;span id=&quot;inline-total&quot;&gt;49,90 €&lt;/span&gt;&lt;/p&gt;
+        &lt;button type=&quot;submit&quot; class=&quot;btn btn-lg btn-block&quot;&gt;ЗАВЪРШИ ТЕСТОВАТА ПОРЪЧКА&lt;/button&gt;
+        &lt;p class=&quot;cta-note center&quot;&gt;30-дневна доброволна гаранция за удовлетвореност · Без ограничаване на законовите права&lt;/p&gt;
+      &lt;/form&gt;
+
+      &lt;aside class=&quot;card sticky&quot; aria-labelledby=&quot;sum-h&quot;&gt;
+        &lt;img class=&quot;summary-mock&quot; src=&quot;assets/hero-mockup.webp&quot; width=&quot;1254&quot; height=&quot;1254&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;
+        &lt;h2 id=&quot;sum-h&quot;&gt;Твоята поръчка&lt;/h2&gt;
+        &lt;ul class=&quot;summary-list&quot; id=&quot;summary-list&quot; aria-live=&quot;polite&quot;&gt;&lt;/ul&gt;
+        &lt;div class=&quot;summary-total&quot;&gt;&lt;span&gt;Общо&lt;/span&gt;&lt;span id=&quot;summary-total&quot;&gt;49,90 €&lt;/span&gt;&lt;/div&gt;
+        &lt;p class=&quot;small muted&quot; style=&quot;margin-top:14px&quot;&gt;Включени бонуси: Зимно меню за заети хора, Вечерен Reset, WinterVital Tracker, Здравословен ритъм в офиса.&lt;/p&gt;
+        &lt;div class=&quot;trust-row&quot; style=&quot;justify-content:flex-start&quot;&gt;&lt;span&gt;100% дигитален продукт&lt;/span&gt;&lt;span&gt;Без доставка&lt;/span&gt;&lt;/div&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;site-footer&quot;&gt;&lt;div class=&quot;container&quot;&gt;
+  &lt;nav class=&quot;footer-links&quot; aria-label=&quot;Правна информация&quot;&gt;&lt;a href=&quot;legal.html#terms&quot;&gt;Общи условия&lt;/a&gt;&lt;a href=&quot;legal.html#privacy&quot;&gt;Поверителност&lt;/a&gt;&lt;a href=&quot;legal.html#refund&quot;&gt;Отказ и възстановяване&lt;/a&gt;&lt;a href=&quot;legal.html#contact&quot;&gt;Контакт&lt;/a&gt;&lt;/nav&gt;
+  &lt;p&gt;Демонстрационна версия за изпит · Няма реални плащания&lt;/p&gt;
+&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f3"><h2>upsell.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Специална оферта — WinterVital 360 Plus™&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;upsell&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Еднократна оферта след поръчка · Без реално плащане&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;span class=&quot;logo&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/span&gt;
+    &lt;div class=&quot;steps&quot;&gt;&lt;span class=&quot;done&quot;&gt;1. Поръчка ✓&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;2. Специална оферта&lt;/span&gt;&lt;span&gt;3. Потвърждение&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;page oto&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;progress&quot; aria-hidden=&quot;true&quot;&gt;&lt;span style=&quot;width:66%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;oto-badge&quot;&gt;Поръчката ти е приета · Още една стъпка&lt;/span&gt;
+    &lt;h1&gt;Продължи и след първите 30 дни&lt;/h1&gt;
+    &lt;p class=&quot;muted narrow&quot;&gt;Изградените навици се нуждаят от поддръжка. Добави 60-дневна поддържаща програма към поръчката си с едно натискане.&lt;/p&gt;
+    &lt;hr class=&quot;gold-rule&quot;&gt;
+
+    &lt;div class=&quot;card oto-card&quot;&gt;
+      &lt;h2 class=&quot;center&quot;&gt;WinterVital 360 Plus™&lt;/h2&gt;
+      &lt;p class=&quot;center muted&quot;&gt;60-дневна поддържаща програма&lt;/p&gt;
+      &lt;ul class=&quot;oto-feature&quot;&gt;
+        &lt;li&gt;Нови седмични предизвикателства&lt;/li&gt;
+        &lt;li&gt;Практически задачи за всеки ден&lt;/li&gt;
+        &lt;li&gt;Проследяване на напредъка&lt;/li&gt;
+        &lt;li&gt;Активиране след основните 30 дни — продължаваш без прекъсване&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;div class=&quot;oto-price&quot;&gt;29,90 €&lt;/div&gt;
+      &lt;p class=&quot;center small muted&quot;&gt;еднократно · добавя се към тестовата поръчка&lt;/p&gt;
+      &lt;div class=&quot;oto-actions&quot;&gt;
+        &lt;button class=&quot;btn btn-lg&quot; id=&quot;accept&quot; type=&quot;button&quot;&gt;ДА, ДОБАВИ WINTERVITAL 360 PLUS™ ЗА 29,90 €&lt;/button&gt;
+        &lt;button class=&quot;btn btn-ghost&quot; id=&quot;decline&quot; type=&quot;button&quot;&gt;Не, благодаря — продължавам само с основната програма&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;note-box&quot;&gt;Предложена 30-дневна гаранция за удовлетвореност от датата на активиране (подлежи на техническа реализация). Не е гаранция за здравен резултат.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f4"><h2>downsell.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;По-лек вариант — WinterVital 360 Essential™&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;downsell&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Алтернативна оферта · Без реално плащане&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;span class=&quot;logo&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/span&gt;
+    &lt;div class=&quot;steps&quot;&gt;&lt;span class=&quot;done&quot;&gt;1. Поръчка ✓&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;2. Специална оферта&lt;/span&gt;&lt;span&gt;3. Потвърждение&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;page oto&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;div class=&quot;progress&quot; aria-hidden=&quot;true&quot;&gt;&lt;span style=&quot;width:80%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;span class=&quot;oto-badge&quot;&gt;Разбираме · Ето по-лек вариант&lt;/span&gt;
+    &lt;h1&gt;Искаш по-кратко и по-просто продължение?&lt;/h1&gt;
+    &lt;p class=&quot;muted narrow&quot;&gt;Ако 60 дни ти се струват много, затвърди навиците си с кратък и фокусиран 30-дневен план.&lt;/p&gt;
+    &lt;hr class=&quot;gold-rule&quot;&gt;
+
+    &lt;div class=&quot;card oto-card&quot;&gt;
+      &lt;h2 class=&quot;center&quot;&gt;WinterVital 360 Essential™&lt;/h2&gt;
+      &lt;p class=&quot;center muted&quot;&gt;30-дневен план за затвърждаване на навиците&lt;/p&gt;
+      &lt;ul class=&quot;oto-feature&quot;&gt;
+        &lt;li&gt;Календар за 30 дни&lt;/li&gt;
+        &lt;li&gt;Четири седмични чеклиста&lt;/li&gt;
+        &lt;li&gt;Кратки задачи&lt;/li&gt;
+        &lt;li&gt;Финална самооценка&lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;p class=&quot;small muted&quot;&gt;Не включва разширените предизвикателства на WinterVital 360 Plus™.&lt;/p&gt;
+      &lt;div class=&quot;oto-price&quot;&gt;14,90 €&lt;/div&gt;
+      &lt;p class=&quot;center small muted&quot;&gt;еднократно · добавя се към тестовата поръчка&lt;/p&gt;
+      &lt;div class=&quot;oto-actions&quot;&gt;
+        &lt;button class=&quot;btn btn-lg&quot; id=&quot;accept&quot; type=&quot;button&quot;&gt;ДА, ДОБАВИ WINTERVITAL 360 ESSENTIAL™ ЗА 14,90 €&lt;/button&gt;
+        &lt;button class=&quot;btn btn-ghost&quot; id=&quot;decline&quot; type=&quot;button&quot;&gt;Не, благодаря — завърши поръчката ми&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;note-box&quot;&gt;Предложена 30-дневна гаранция за удовлетвореност от датата на активиране (подлежи на техническа реализация). Не е гаранция за здравен резултат.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f5"><h2>thank-you.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Благодарим ти! — WinterVital 360™&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;thankyou&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Тестова поръчка · Не е извършено реално плащане&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/a&gt;
+    &lt;div class=&quot;steps&quot;&gt;&lt;span class=&quot;done&quot;&gt;1. Поръчка ✓&lt;/span&gt;&lt;span class=&quot;done&quot;&gt;2. Специална оферта ✓&lt;/span&gt;&lt;span class=&quot;on&quot;&gt;3. Потвърждение&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;page&quot;&gt;
+  &lt;div class=&quot;narrow&quot; id=&quot;ty-content&quot;&gt;
+    &lt;div class=&quot;center&quot;&gt;
+      &lt;div class=&quot;ty-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg width=&quot;38&quot; height=&quot;38&quot; viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M5 12.5l4.2 4.2L19 7&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
+      &lt;h1&gt;Благодарим ти! Тестовата поръчка е потвърдена.&lt;/h1&gt;
+      &lt;p class=&quot;muted&quot;&gt;Номер на поръчката: &lt;strong id=&quot;order-id&quot;&gt;—&lt;/strong&gt;&lt;/p&gt;
+      &lt;hr class=&quot;gold-rule&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h2&gt;Обобщение на поръчката&lt;/h2&gt;
+      &lt;ul class=&quot;summary-list&quot; id=&quot;summary-list&quot;&gt;&lt;/ul&gt;
+      &lt;div class=&quot;summary-total&quot;&gt;&lt;span&gt;Общо (тестово)&lt;/span&gt;&lt;span id=&quot;summary-total&quot;&gt;0,00 €&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;card&quot; style=&quot;margin-top:22px&quot;&gt;
+      &lt;h2&gt;Какво следва&lt;/h2&gt;
+      &lt;p&gt;В реална версия тук ще получиш инструкции за достъп и имейл с потвърждение. &lt;strong&gt;В тази демонстрация достъпът до програмата все още не е реализиран&lt;/strong&gt; и не е изпратен имейл.&lt;/p&gt;
+      &lt;p class=&quot;small muted&quot;&gt;Съдържанието на програмата е с образователна цел и не замества консултация с лекар.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;card&quot; style=&quot;margin-top:22px&quot;&gt;
+      &lt;h2&gt;Демо: задействани автоматизации&lt;/h2&gt;
+      &lt;p class=&quot;small muted&quot;&gt;Симулирани събития — показват какво би изпратила реална CRM/имейл интеграция. Нищо не се изпраща.&lt;/p&gt;
+      &lt;ul class=&quot;log&quot; id=&quot;automation-log&quot;&gt;&lt;/ul&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;center&quot; style=&quot;margin-top:30px&quot;&gt;
+      &lt;button class=&quot;btn btn-outline&quot; id=&quot;restart&quot; type=&quot;button&quot;&gt;Изчисти демото и започни отначало&lt;/button&gt;
+      &lt;p class=&quot;small&quot; style=&quot;margin-top:14px&quot;&gt;&lt;a href=&quot;project.html&quot;&gt;Виж проектния изглед: имейли, реклами и KPI →&lt;/a&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;narrow center&quot; id=&quot;ty-empty&quot; hidden&gt;
+    &lt;h1&gt;Няма активна поръчка&lt;/h1&gt;
+    &lt;p class=&quot;muted&quot;&gt;Започни от продажбената страница, за да преминеш през демонстрационната фуния.&lt;/p&gt;
+    &lt;a class=&quot;btn&quot; href=&quot;index.html&quot;&gt;Към WinterVital 360™&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;site-footer&quot;&gt;&lt;div class=&quot;container&quot;&gt;
+  &lt;nav class=&quot;footer-links&quot; aria-label=&quot;Правна информация&quot;&gt;&lt;a href=&quot;legal.html#terms&quot;&gt;Общи условия&lt;/a&gt;&lt;a href=&quot;legal.html#privacy&quot;&gt;Поверителност&lt;/a&gt;&lt;a href=&quot;legal.html#refund&quot;&gt;Отказ и възстановяване&lt;/a&gt;&lt;a href=&quot;legal.html#contact&quot;&gt;Контакт&lt;/a&gt;&lt;/nav&gt;
+  &lt;p&gt;Демонстрационна версия за изпит&lt;/p&gt;
+&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f6"><h2>lead-magnet.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Безплатен PDF: 7 грешки в зимната грижа за здравето — WinterVital 360™&lt;/title&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;lead&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ДЕМО РЕЖИМ&lt;/strong&gt; · Формата не изпраща данни · Имейлите се симулират&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+&lt;section class=&quot;hero&quot;&gt;
+  &lt;div class=&quot;container lm-grid&quot;&gt;
+    &lt;div class=&quot;lm-cover&quot;&gt;
+      &lt;div class=&quot;cover&quot; role=&quot;img&quot; aria-label=&quot;Корица на PDF „7 грешки в зимната грижа за здравето“&quot;&gt;
+        &lt;svg class=&quot;c-leaf&quot; viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;/&gt;&lt;/svg&gt;
+        &lt;div class=&quot;c-tag&quot;&gt;Безплатен PDF&lt;/div&gt;
+        &lt;div class=&quot;c-title&quot;&gt;7 грешки в зимната грижа за здравето&lt;/div&gt;
+        &lt;div class=&quot;c-line&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;c-brand&quot;&gt;WinterVital 360™&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+      &lt;span class=&quot;eyebrow&quot;&gt;Безплатен наръчник&lt;/span&gt;
+      &lt;h1&gt;„7 грешки в зимната грижа за здравето“&lt;/h1&gt;
+      &lt;p class=&quot;hero-lead&quot;&gt;Кратък практичен PDF за работещи хора, които искат по-подредена зимна рутина. Въведи имейла си и ще ти изпратим наръчника.&lt;/p&gt;
+
+      &lt;div id=&quot;lm-form-wrap&quot;&gt;
+        &lt;form id=&quot;lead-form&quot; class=&quot;card&quot; novalidate&gt;
+          &lt;div class=&quot;field&quot;&gt;
+            &lt;label for=&quot;lm-email&quot;&gt;Имейл адрес&lt;/label&gt;
+            &lt;input type=&quot;email&quot; id=&quot;lm-email&quot; name=&quot;email&quot; autocomplete=&quot;email&quot; inputmode=&quot;email&quot; required aria-describedby=&quot;lm-email-err&quot;&gt;
+            &lt;div class=&quot;err&quot; id=&quot;lm-email-err&quot;&gt;Моля, въведи валиден имейл адрес.&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;label class=&quot;check&quot; for=&quot;lm-privacy&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;lm-privacy&quot; required&gt;
+            &lt;span&gt;Запознат/а съм с &lt;a href=&quot;legal.html#privacy&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Политиката за поверителност&lt;/a&gt; и искам да получа PDF наръчника.&lt;/span&gt;
+          &lt;/label&gt;
+          &lt;label class=&quot;check&quot; for=&quot;lm-marketing&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;lm-marketing&quot;&gt;
+            &lt;span&gt;По желание: съгласен/на съм да получавам кратка имейл серия със съвети и информация за WinterVital 360™. Мога да се отпиша по всяко време.&lt;/span&gt;
+          &lt;/label&gt;
+          &lt;button type=&quot;submit&quot; class=&quot;btn btn-lg btn-block&quot;&gt;ИЗПРАТИ МИ БЕЗПЛАТНИЯ PDF&lt;/button&gt;
+          &lt;p class=&quot;cta-note center&quot;&gt;Без спам. Данните не се изпращат в тази демонстрация.&lt;/p&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+
+      &lt;div id=&quot;lm-confirm&quot; class=&quot;card&quot; tabindex=&quot;-1&quot; hidden&gt;
+        &lt;h2&gt;Готово! Провери пощата си.&lt;/h2&gt;
+        &lt;p&gt;В реална версия на имейла ти ще пристигне писмо „Твоят зимен наръчник е тук“ с линк към PDF файла.&lt;/p&gt;
+        &lt;p class=&quot;note-box&quot;&gt;&lt;strong&gt;Демо:&lt;/strong&gt; PDF файлът е заместител и все още не е добавен. Имейл не е изпратен.&lt;/p&gt;
+        &lt;p id=&quot;lm-series&quot;&gt;Тъй като даде съгласие, ще получиш и кратка серия: &lt;strong&gt;Ден 1&lt;/strong&gt; „Защо зимната рутина се разпада?“, &lt;strong&gt;Ден 3&lt;/strong&gt; „Четири направления, една система“, &lt;strong&gt;Ден 5&lt;/strong&gt; „Започни своя 30-дневен план“.&lt;/p&gt;
+        &lt;p id=&quot;lm-no-series&quot; class=&quot;muted&quot; hidden&gt;Не избра маркетингово съгласие, затова ще получиш само наръчника.&lt;/p&gt;
+        &lt;a class=&quot;btn&quot; href=&quot;index.html&quot;&gt;Виж програмата WinterVital 360™&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;footer class=&quot;site-footer&quot;&gt;&lt;div class=&quot;container&quot;&gt;
+  &lt;nav class=&quot;footer-links&quot; aria-label=&quot;Правна информация&quot;&gt;&lt;a href=&quot;legal.html#terms&quot;&gt;Общи условия&lt;/a&gt;&lt;a href=&quot;legal.html#privacy&quot;&gt;Поверителност&lt;/a&gt;&lt;a href=&quot;legal.html#contact&quot;&gt;Контакт&lt;/a&gt;&lt;/nav&gt;
+  &lt;p&gt;© &lt;span id=&quot;year&quot;&gt;2026&lt;/span&gt; WinterVital 360™ · Демонстрационна версия за изпит&lt;/p&gt;
+&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f7"><h2>project.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Проектен изглед — WinterVital 360™ фуния&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;project&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ВЪТРЕШЕН ПРОЕКТЕН ИЗГЛЕД&lt;/strong&gt; · Не е част от клиентската страница · Всички данни са примерни&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™ · Проект&lt;/a&gt;
+    &lt;a class=&quot;btn header-cta&quot; href=&quot;index.html&quot;&gt;Към Landing&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main class=&quot;page&quot;&gt;
+&lt;div class=&quot;container&quot;&gt;
+
+  &lt;h1&gt;Архитектура на фунията&lt;/h1&gt;
+  &lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;Основен поток&lt;/h3&gt;
+    &lt;div class=&quot;flow&quot;&gt;
+      &lt;a class=&quot;node&quot; href=&quot;index.html&quot;&gt;Landing&lt;/a&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;
+      &lt;a class=&quot;node&quot; href=&quot;checkout.html&quot;&gt;Checkout + Order Bump 9,90 €&lt;/a&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;
+      &lt;a class=&quot;node&quot; href=&quot;upsell.html&quot;&gt;Upsell Plus 29,90 €&lt;/a&gt;&lt;span class=&quot;arr&quot;&gt;→ отказ →&lt;/span&gt;
+      &lt;a class=&quot;node alt&quot; href=&quot;downsell.html&quot;&gt;Downsell Essential 14,90 €&lt;/a&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;
+      &lt;a class=&quot;node&quot; href=&quot;thank-you.html&quot;&gt;Thank-you&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;small muted center&quot;&gt;При приемане на Upsell Downsell се прескача. Upsell и Downsell никога не се събират едновременно.&lt;/p&gt;
+    &lt;h3&gt;Lead поток&lt;/h3&gt;
+    &lt;div class=&quot;flow&quot;&gt;
+      &lt;a class=&quot;node&quot; href=&quot;lead-magnet.html&quot;&gt;Lead Magnet&lt;/a&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;node&quot;&gt;Потвърждение&lt;/span&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;&lt;span class=&quot;node&quot;&gt;Имейл серия (при съгласие)&lt;/span&gt;&lt;span class=&quot;arr&quot;&gt;→&lt;/span&gt;&lt;a class=&quot;node&quot; href=&quot;index.html&quot;&gt;Landing&lt;/a&gt;
+    &lt;/div&gt;
+    &lt;h3&gt;Ценови комбинации (тестов checkout)&lt;/h3&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;&lt;table class=&quot;table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Комбинация&lt;/th&gt;&lt;th&gt;Сума&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Основна програма&lt;/td&gt;&lt;td&gt;49,90 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Основна + Bump&lt;/td&gt;&lt;td&gt;59,80 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Основна + Upsell&lt;/td&gt;&lt;td&gt;79,80 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Основна + Downsell&lt;/td&gt;&lt;td&gt;64,80 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Основна + Bump + Downsell&lt;/td&gt;&lt;td&gt;74,70 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;&lt;strong&gt;Основна + Bump + Upsell (максимум)&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;89,70 €&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;card&quot; style=&quot;margin-top:22px&quot;&gt;
+    &lt;h2&gt;Демо лог на автоматизациите&lt;/h2&gt;
+    &lt;p class=&quot;small muted&quot;&gt;Събития от текущата сесия на браузъра (sessionStorage). Без лични данни.&lt;/p&gt;
+    &lt;ul class=&quot;log&quot; id=&quot;automation-log&quot;&gt;&lt;/ul&gt;
+    &lt;button class=&quot;btn btn-ghost&quot; id=&quot;clear-log&quot; type=&quot;button&quot;&gt;Изчисти лога&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;h2 style=&quot;margin-top:56px&quot;&gt;Имейл автоматизация &lt;span class=&quot;tag&quot;&gt;примерни текстове&lt;/span&gt;&lt;/h2&gt;
+  &lt;p class=&quot;muted&quot;&gt;Маркетинговите имейли се изпращат само при валидно съгласие и съдържат линк за отписване. Реалното изпращане изисква имейл доставчик.&lt;/p&gt;
+  &lt;div class=&quot;grid-2&quot;&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Lead 0 · веднага&lt;/div&gt;&lt;h3&gt;Твоят зимен наръчник е тук&lt;/h3&gt;&lt;p&gt;Здравей! Ето твоя безплатен PDF „7 грешки в зимната грижа за здравето“. Отдели 10 минути, прочети го и отбележи коя грешка разпознаваш в своето ежедневие.&lt;/p&gt;&lt;p&gt;[Линк към PDF] · [Отписване]&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ден 1&lt;/div&gt;&lt;h3&gt;Защо зимната рутина се разпада?&lt;/h3&gt;&lt;p&gt;Повечето добри намерения се разпадат, защото са твърде големи за натоварената седмица. Днес избери една малка стъпка — например чаша вода сутрин — и я повтори утре.&lt;/p&gt;&lt;p&gt;[Отписване]&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ден 3&lt;/div&gt;&lt;h3&gt;Четири направления, една система&lt;/h3&gt;&lt;p&gt;Хранене и хидратация, движение, сън и възстановяване, защитни навици. Методът 4×360™ ги свързва с цикъла Изпълнение → Проследяване → Адаптиране → Затвърждаване.&lt;/p&gt;&lt;p&gt;[Виж програмата] · [Отписване]&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ден 5&lt;/div&gt;&lt;h3&gt;Започни своя 30-дневен план&lt;/h3&gt;&lt;p&gt;WinterVital 360™ включва наръчник, календар, 4 седмични модула и 4 бонуса за 49,90 €, с 30-дневна доброволна гаранция за удовлетвореност.&lt;/p&gt;&lt;p&gt;[Започни сега] · [Отписване]&lt;/p&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;След покупка · веднага&lt;/div&gt;&lt;h3&gt;Потвърждение на поръчката&lt;/h3&gt;&lt;p&gt;Благодарим ти! Ето обобщението на поръчката и инструкциите за достъп до програмата.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Седмици 1–4&lt;/div&gt;&lt;h3&gt;Седмично напомняне&lt;/h3&gt;&lt;p&gt;Нов модул е отключен. Отдели 10–15 минути днес за плана и първата микрозадача.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;След края на закупените програми&lt;/div&gt;&lt;h3&gt;WinterVital 360 Club™ — 9,90 €/месец&lt;/h3&gt;&lt;p&gt;Нов сезонен календар, рецепти, месечно предизвикателство, практики за възстановяване и самооценка.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;+3 дни без абонамент&lt;/div&gt;&lt;h3&gt;Напомняне за Club&lt;/h3&gt;&lt;p&gt;Кратко напомняне за поканата за Club. Отказ по всяко време; достъпът остава до края на платения период.&lt;/p&gt;&lt;/div&gt;
+
+      &lt;form id=&quot;club-form&quot; class=&quot;card&quot; novalidate style=&quot;margin-top:18px&quot;&gt;
+        &lt;h3&gt;Демо: съгласие за Club&lt;/h3&gt;
+        &lt;label class=&quot;check&quot; for=&quot;club-consent&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;club-consent&quot; required&gt;&lt;span&gt;Съгласен/на съм с автоматично месечно подновяване на WinterVital 360 Club™ за 9,90 €/месец. Мога да откажа по всяко време; достъпът остава до края на платения период.&lt;/span&gt;&lt;/label&gt;
+        &lt;button class=&quot;btn&quot; type=&quot;submit&quot;&gt;Симулирай записване в Club&lt;/button&gt;
+        &lt;p id=&quot;club-ok&quot; class=&quot;note-box&quot; hidden&gt;Съгласието е отбелязано в демо лога. Реален абонамент НЕ е активиран — изисква платежна интеграция.&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;h2 style=&quot;margin-top:56px&quot;&gt;Рекламни послания · Meta Ads&lt;/h2&gt;
+  &lt;div class=&quot;grid-2&quot;&gt;
+    &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ъгъл: проблем&lt;/div&gt;&lt;h3&gt;„Когато зимата нарушава плановете ти, една ясна рутина може да помогне.“&lt;/h3&gt;&lt;p&gt;CTA: Виж програмата&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ъгъл: механизъм&lt;/div&gt;&lt;h3&gt;„30 дни. 4 направления. 1 система за ежедневна грижа.“&lt;/h3&gt;&lt;p&gt;CTA: Виж програмата&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Ъгъл: удобство&lt;/div&gt;&lt;h3&gt;„Здравословни навици и при натоварен график.“&lt;/h3&gt;&lt;p&gt;CTA: Виж програмата&lt;/p&gt;&lt;/div&gt;
+    &lt;div class=&quot;email&quot;&gt;&lt;div class=&quot;when&quot;&gt;Правила&lt;/div&gt;&lt;h3&gt;Без лични здравни внушения&lt;/h3&gt;&lt;p&gt;Без обещания за предотвратяване на заболяване и без внушения за лични здравни характеристики на зрителя. Основен канал: Meta Ads; допълващи: органично съдържание и имейл.&lt;/p&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;h2 style=&quot;margin-top:56px&quot;&gt;KPI &lt;span class=&quot;tag&quot;&gt;симулация, не реални резултати&lt;/span&gt;&lt;/h2&gt;
+  &lt;div class=&quot;grid-2&quot;&gt;
+    &lt;div class=&quot;table-wrap&quot;&gt;&lt;table class=&quot;table&quot;&gt;
+      &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Показател&lt;/th&gt;&lt;th&gt;Примерна стойност&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;&lt;td&gt;Тестов бюджет&lt;/td&gt;&lt;td&gt;20 €/ден × 5 дни = 100 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Импресии&lt;/td&gt;&lt;td&gt;10 000&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Кликове&lt;/td&gt;&lt;td&gt;200&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Поръчки&lt;/td&gt;&lt;td&gt;4 × 49,90 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Оборот&lt;/td&gt;&lt;td&gt;199,60 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CTR&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CPC&lt;/td&gt;&lt;td&gt;0,50 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CPM&lt;/td&gt;&lt;td&gt;10 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;Конверсия клик → покупка&lt;/td&gt;&lt;td&gt;2%&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;CPA&lt;/td&gt;&lt;td&gt;25 €&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;ROAS&lt;/td&gt;&lt;td&gt;2,00&lt;/td&gt;&lt;/tr&gt;
+        &lt;tr&gt;&lt;td&gt;AOV (без допълнителни оферти)&lt;/td&gt;&lt;td&gt;49,90 €&lt;/td&gt;&lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;&lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;h3&gt;Разход срещу оборот (симулация)&lt;/h3&gt;
+      &lt;div class=&quot;bars&quot; role=&quot;img&quot; aria-label=&quot;Симулация: разход 100 евро, оборот 199,60 евро&quot;&gt;
+        &lt;div class=&quot;bar&quot;&gt;&lt;span class=&quot;label&quot;&gt;Рекламен разход&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:50%;background:var(--gold)&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span&gt;100,00 €&lt;/span&gt;&lt;/div&gt;
+        &lt;div class=&quot;bar&quot;&gt;&lt;span class=&quot;label&quot;&gt;Оборот&lt;/span&gt;&lt;div class=&quot;track&quot;&gt;&lt;div class=&quot;fill&quot; style=&quot;width:100%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span&gt;199,60 €&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class=&quot;note-box&quot;&gt;ROAS не е печалба. Прагът на рентабилност зависи от такси, данъци, възстановявания и други разходи.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;
+&lt;/main&gt;
+&lt;footer class=&quot;site-footer&quot;&gt;&lt;div class=&quot;container&quot;&gt;&lt;p&gt;Проектен изглед · WinterVital 360™ · Демонстрация&lt;/p&gt;&lt;/div&gt;&lt;/footer&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f8"><h2>legal.html</h2><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Правна информация (демо) — WinterVital 360™&lt;/title&gt;
+&lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;styles.css&quot;&gt;
+&lt;/head&gt;
+&lt;body data-page=&quot;legal&quot;&gt;
+&lt;div class=&quot;demo-bar&quot;&gt;&lt;strong&gt;ЗАМЕСТИТЕЛИ&lt;/strong&gt; · Реалните фирмени данни и правни текстове трябва да бъдат предоставени преди публикуване&lt;/div&gt;
+&lt;header class=&quot;site-header&quot;&gt;
+  &lt;div class=&quot;container&quot;&gt;
+    &lt;a class=&quot;logo&quot; href=&quot;index.html&quot;&gt;&lt;svg viewBox=&quot;0 0 32 32&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M16 27c0-8 2-13 9-17-1 9-4 15-9 17zM16 27c0-8-2-13-9-17 1 9 4 15 9 17zM16 27V14&quot; fill=&quot;none&quot; stroke=&quot;#C49A60&quot; stroke-width=&quot;1.6&quot;/&gt;&lt;/svg&gt;WinterVital 360™&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+&lt;main class=&quot;page legal&quot;&gt;
+  &lt;div class=&quot;narrow&quot;&gt;
+    &lt;h1&gt;Правна информация&lt;/h1&gt;
+    &lt;p class=&quot;note-box&quot;&gt;Тази страница съдържа демонстрационни заместители. Тя не е валиден правен документ.&lt;/p&gt;
+    &lt;section id=&quot;terms&quot;&gt;&lt;h2&gt;Общи условия&lt;/h2&gt;&lt;p&gt;[ДЕМО] Тук ще бъдат публикувани Общите условия за продажба на дигитално съдържание: търговец, предмет, цени в евро, начин на плащане, достъп, отговорност.&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;privacy&quot;&gt;&lt;h2&gt;Политика за поверителност&lt;/h2&gt;&lt;p&gt;[ДЕМО] Тук ще бъде описано какви лични данни се обработват (напр. име и имейл), с каква цел, на какво основание, колко дълго се съхраняват и какви са правата на потребителя. Демонстрационната версия не изпраща и не съхранява лични данни.&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;refund&quot;&gt;&lt;h2&gt;Отказ и възстановяване&lt;/h2&gt;&lt;p&gt;[ДЕМО] 30-дневна доброволна гаранция за удовлетвореност: възстановяване на платената сума при заявка в срока. Гаранцията не ограничава законовите права на потребителя и не е гаранция за здравен резултат. Тук ще бъде описана процедурата по заявка и информацията за правото на отказ при дигитално съдържание.&lt;/p&gt;&lt;/section&gt;
+    &lt;section id=&quot;contact&quot;&gt;&lt;h2&gt;Контакт&lt;/h2&gt;&lt;p&gt;[ДЕМО] Фирма: ______ · ЕИК: ______ · Адрес: ______ · Имейл за поддръжка: ______&lt;/p&gt;&lt;/section&gt;
+    &lt;p style=&quot;margin-top:30px&quot;&gt;&lt;a href=&quot;index.html&quot;&gt;← Обратно към WinterVital 360™&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></section><section id="f9"><h2>styles.css</h2><pre><code>/* WinterVital 360™ — premium wellness funnel (demo) */
+:root {
+  --green: #234B40;
+  --green-dark: #1A3830;
+  --bg: #F6F4EE;
+  --mint: #DCE8DF;
+  --gold: #C49A60;
+  --gold-soft: #E9D9BF;
+  --text: #26332F;
+  --muted: #5C6B66;
+  --white: #FFFFFF;
+  --line: rgba(35, 75, 64, .14);
+  --radius: 18px;
+  --shadow: 0 18px 50px -24px rgba(26, 56, 48, .35);
+  --shadow-soft: 0 8px 24px -14px rgba(26, 56, 48, .28);
+  --serif: Georgia, &quot;Times New Roman&quot;, &quot;PT Serif&quot;, serif;
+  --sans: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, &quot;Helvetica Neue&quot;, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--green); }
+h1, h2, h3 { font-family: var(--serif); color: var(--green); line-height: 1.2; margin: 0 0 .6em; font-weight: 600; letter-spacing: -.01em; }
+h1 { font-size: 38px; }
+h2 { font-size: 32px; }
+h3 { font-size: 22px; }
+p { margin: 0 0 1em; }
+.container { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.narrow { width: min(760px, 100% - 40px); margin-inline: auto; }
+.center { text-align: center; }
+.muted { color: var(--muted); }
+.small { font-size: 15px; }
+.eyebrow { display: inline-block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 12px; }
+.gold-rule { width: 64px; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); border: 0; margin: 18px auto 26px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Demo bar */
+.demo-bar { background: var(--green-dark); color: #EAF1EC; font-size: 13px; text-align: center; padding: 7px 16px; letter-spacing: .02em; }
+.demo-bar strong { color: var(--gold-soft); }
+.demo-bar a { color: #EAF1EC; }
+
+/* Header */
+.site-header { background: rgba(246, 244, 238, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 21px; color: var(--green); font-weight: 600; }
+.logo svg { width: 30px; height: 30px; }
+.header-cta { font-size: 15px; padding: 10px 18px; }
+.steps { display: flex; gap: 6px; font-size: 13px; color: var(--muted); flex-wrap: wrap; justify-content: flex-end; }
+.steps span { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); }
+.steps .on { background: var(--green); color: #fff; border-color: var(--green); }
+.steps .done { background: var(--mint); color: var(--green); border-color: var(--mint); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  background: var(--green); color: #fff; text-decoration: none; border: 0; cursor: pointer;
+  font: 700 17px/1.3 var(--sans); letter-spacing: .02em;
+  padding: 18px 30px; border-radius: 999px; box-shadow: 0 14px 30px -14px rgba(35, 75, 64, .65);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+  text-align: center; max-width: 100%;
+}
+.btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+.btn:focus-visible, a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn-lg { font-size: 18px; padding: 21px 36px; }
+.btn-block { width: 100%; }
+.btn-ghost { background: transparent; color: var(--muted); box-shadow: none; font-weight: 500; font-size: 15px; text-decoration: underline; padding: 12px 16px; }
+.btn-ghost:hover { background: transparent; color: var(--text); transform: none; }
+.btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); box-shadow: none; }
+.btn-outline:hover { background: var(--green); color: #fff; }
+.cta-note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+/* Sections */
+section { padding: 88px 0; }
+.section-mint { background: var(--mint); }
+.section-green { background: var(--green); color: #EEF3EF; }
+.section-green h2, .section-green h3 { color: #fff; }
+.section-white { background: var(--white); }
+.section-head { text-align: center; max-width: 760px; margin: 0 auto 48px; }
+
+/* Hero */
+.hero { padding: 64px 0 80px; background:
+  radial-gradient(1200px 500px at 85% -10%, rgba(196, 154, 96, .16), transparent 60%),
+  radial-gradient(900px 500px at -10% 110%, rgba(220, 232, 223, .9), transparent 60%), var(--bg); }
+.hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.pre-head { font-size: 16px; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 14px; margin-bottom: 22px; }
+.hero h1 { margin-bottom: 18px; }
+.hero-lead { font-size: 19px; }
+.no-list { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 8px; }
+.no-list li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.no-list li::before { content: &quot;&quot;; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--mint) url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 20 20&#x27;%3E%3Cpath d=&#x27;M6 10.5l2.6 2.6L14 7.5&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23234B40&#x27; stroke-width=&#x27;2&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3C/svg%3E&quot;) center/16px no-repeat; }
+.tagline { font-family: var(--serif); font-size: 21px; color: var(--green); margin: 26px 0 22px; }
+.hero-media { position: relative; }
+.hero-media img { border-radius: 26px; box-shadow: var(--shadow); }
+.hero-media figcaption { text-align: center; font-size: 14px; color: var(--muted); margin-top: 16px; letter-spacing: .02em; }
+
+/* Problem */
+.pain-list { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+.pain-list li { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px 16px 52px; position: relative; box-shadow: var(--shadow-soft); }
+.pain-list li::before { content: &quot;&quot;; position: absolute; left: 20px; top: 24px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--gold); }
+.statement { font-family: var(--serif); font-size: 24px; color: var(--green); text-align: center; margin-top: 10px; }
+
+/* Solution */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+
+/* Method */
+.method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.pillars { display: grid; gap: 14px; }
+.pillar { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; background: rgba(255, 255, 255, .7); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.pillar .num { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-family: var(--serif); font-size: 22px; }
+.pillar h3 { font-size: 19px; margin: 4px 0 4px; }
+.pillar p { margin: 0; font-size: 16px; color: var(--muted); }
+.method-svg { width: 100%; max-width: 460px; margin: 0 auto; display: block; }
+.disclaimer-inline { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 18px; text-align: center; }
+
+/* Timeline */
+.timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
+.timeline::before { content: &quot;&quot;; position: absolute; top: 26px; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, var(--gold), var(--green)); opacity: .5; }
+.t-step { position: relative; text-align: center; }
+.t-dot { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; background: var(--bg); border: 2px solid var(--gold); font-family: var(--serif); color: var(--green); font-weight: 700; position: relative; z-index: 1; }
+.t-card { background: var(--white); border-radius: 16px; padding: 18px 16px; box-shadow: var(--shadow-soft); height: calc(100% - 66px); }
+.t-card strong { display: block; color: var(--green); font-family: var(--serif); font-size: 18px; margin-bottom: 6px; }
+.t-card p { font-size: 15px; margin: 0; color: var(--muted); }
+
+/* Includes */
+.include-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.include { background: var(--white); border-radius: 16px; padding: 22px; border: 1px solid var(--line); }
+.include .ico { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; margin-bottom: 12px; color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 15px; }
+.include h3 { font-size: 18px; margin-bottom: 6px; }
+.include p { font-size: 15px; margin: 0; color: var(--muted); }
+
+/* Bonus covers */
+.bonus-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.bonus { display: flex; flex-direction: column; gap: 14px; }
+.cover {
+  aspect-ratio: 3 / 4; border-radius: 14px; position: relative; overflow: hidden; padding: 22px 18px;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+  background: linear-gradient(180deg, #FBFAF6 0%, #F1EEE5 58%, var(--mint) 100%);
+  box-shadow: 0 22px 40px -22px rgba(26, 56, 48, .55), inset 0 0 0 1px rgba(196, 154, 96, .35);
+}
+.cover::after { content: &quot;&quot;; position: absolute; left: 0; right: 0; bottom: 0; height: 34%;
+  background:
+    linear-gradient(170deg, transparent 40%, rgba(35, 75, 64, .9) 41%),
+    linear-gradient(195deg, transparent 52%, rgba(35, 75, 64, .65) 53%); }
+.cover .c-leaf { width: 34px; height: 34px; color: var(--gold); margin-top: 6px; }
+.cover .c-tag { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin: 10px 0 6px; font-weight: 700; }
+.cover .c-title { font-family: var(--serif); color: var(--green); font-size: 19px; line-height: 1.2; font-weight: 600; }
+.cover .c-line { width: 50%; height: 1px; background: var(--gold); margin: 12px auto 0; }
+.cover .c-brand { position: absolute; bottom: 12px; left: 0; right: 0; z-index: 1; color: #fff; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+.bonus h3 { font-size: 18px; margin: 0; }
+.bonus p { font-size: 15px; color: var(--muted); margin: 0; }
+.bonus .val { font-size: 14px; color: var(--green); font-weight: 700; }
+
+/* Offer / price */
+.offer-card { background: var(--white); border-radius: 26px; box-shadow: var(--shadow); padding: 44px; max-width: 820px; margin: 0 auto; border: 1px solid rgba(196, 154, 96, .4); }
+.value-table { width: 100%; border-collapse: collapse; margin: 10px 0 24px; font-size: 16px; }
+.value-table td { padding: 13px 4px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+.value-table td:last-child { text-align: right; white-space: nowrap; font-weight: 600; color: var(--green); }
+.value-table tr.total td { border-bottom: 0; border-top: 2px solid var(--green); font-weight: 700; font-size: 17px; }
+.price-box { text-align: center; background: var(--mint); border-radius: 18px; padding: 26px 20px; margin-bottom: 24px; }
+.price-box .label { font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.price-box .price { font-family: var(--serif); font-size: 56px; color: var(--green); line-height: 1.1; margin: 6px 0; }
+.price-box .diff { font-size: 15px; color: var(--text); }
+.trust-row { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; font-size: 14px; color: var(--muted); margin-top: 18px; }
+.trust-row span::before { content: &quot;✓ &quot;; color: var(--gold); font-weight: 700; }
+.note-box { font-size: 14px; color: var(--muted); background: var(--bg); border-radius: 12px; padding: 14px 16px; margin-top: 20px; }
+
+/* Guarantee */
+.guarantee { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; max-width: 860px; margin: 0 auto; }
+.seal { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; text-align: center; font-family: var(--serif); color: var(--gold-soft); line-height: 1.1; }
+.seal b { display: block; font-size: 34px; color: #fff; }
+
+/* FAQ */
+.faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: var(--white); border-radius: 14px; border: 1px solid var(--line); padding: 4px 22px; }
+.faq summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; font-weight: 700; color: var(--green); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: &quot;+&quot;; position: absolute; right: 0; top: 12px; font-size: 24px; color: var(--gold); font-weight: 400; }
+.faq details[open] summary::after { content: &quot;–&quot;; }
+.faq details p { color: var(--muted); font-size: 16px; }
+
+/* Final CTA */
+.final-cta { text-align: center; }
+
+/* Footer */
+.site-footer { background: var(--green-dark); color: #BFD0C7; font-size: 14px; padding: 40px 0 34px; }
+.site-footer a { color: #E6EFEA; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: center; margin-bottom: 16px; }
+.site-footer p { text-align: center; margin: 6px 0; }
+
+/* Forms / checkout */
+.page { padding: 48px 0 80px; }
+.checkout-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; }
+.card { background: var(--white); border-radius: 20px; padding: 30px; box-shadow: var(--shadow-soft); border: 1px solid var(--line); }
+.card h2 { font-size: 24px; }
+.field { margin-bottom: 18px; }
+.field label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+.field input[type=text], .field input[type=email] {
+  width: 100%; font: 16px var(--sans); padding: 14px 16px; border-radius: 12px; border: 1.5px solid #CBD5CF; background: #FCFCFA; color: var(--text);
+}
+.field input:focus { border-color: var(--green); outline: none; box-shadow: 0 0 0 3px rgba(35, 75, 64, .14); }
+.field .err { color: #A1402E; font-size: 14px; margin-top: 6px; display: none; }
+.field.invalid input { border-color: #A1402E; }
+.field.invalid .err { display: block; }
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 15px; margin-bottom: 14px; }
+.check input { width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--green); }
+.check.invalid { color: #A1402E; }
+.test-pay { border: 1.5px dashed var(--gold); border-radius: 14px; padding: 16px 18px; background: #FBF7F0; font-size: 15px; margin: 8px 0 20px; }
+.test-pay strong { color: var(--green); }
+
+.bump { border: 2px dashed var(--gold); background: #FFFCF6; border-radius: 16px; padding: 20px; margin: 6px 0 22px; }
+.bump-head { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; background: var(--gold-soft); margin: -20px -20px 14px; padding: 14px 20px; border-radius: 14px 14px 0 0; cursor: pointer; }
+.bump-head input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--green); }
+.bump-head span { font-weight: 800; color: var(--green-dark); }
+.bump p { font-size: 15px; margin: 0; }
+
+.summary-list { list-style: none; margin: 0 0 14px; padding: 0; font-size: 16px; }
+.summary-list li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.summary-list li span:last-child { white-space: nowrap; font-weight: 600; }
+.summary-total { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; color: var(--green); padding-top: 8px; }
+.summary-mock { border-radius: 14px; margin-bottom: 16px; }
+.sticky { position: sticky; top: 90px; }
+
+/* OTO pages */
+.oto { text-align: center; }
+.oto-badge { display: inline-block; background: var(--gold-soft); color: var(--green-dark); padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 18px; }
+.oto-card { max-width: 820px; margin: 0 auto; text-align: left; }
+.oto-feature { list-style: none; padding: 0; margin: 20px 0; display: grid; gap: 10px; }
+.oto-feature li { padding-left: 32px; position: relative; }
+.oto-feature li::before { content: &quot;✓&quot;; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--mint); color: var(--green); font-size: 13px; display: grid; place-items: center; font-weight: 800; }
+.oto-price { font-family: var(--serif); font-size: 46px; color: var(--green); text-align: center; margin: 8px 0 4px; }
+.oto-actions { display: grid; gap: 6px; justify-items: center; margin-top: 18px; }
+.progress { height: 8px; background: var(--mint); border-radius: 99px; overflow: hidden; max-width: 420px; margin: 0 auto 26px; }
+.progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); border-radius: 99px; }
+
+/* Thank you */
+.ty-icon { width: 76px; height: 76px; border-radius: 50%; background: var(--mint); color: var(--green); display: grid; place-items: center; margin: 0 auto 18px; }
+.log { list-style: none; padding: 0; margin: 0; font-size: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.log li { padding: 9px 12px; border-left: 3px solid var(--gold); background: var(--bg); border-radius: 0 8px 8px 0; margin-bottom: 8px; }
+.log time { color: var(--muted); margin-right: 8px; }
+.empty { color: var(--muted); font-style: italic; }
+
+/* Lead magnet */
+.lm-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.lm-cover { max-width: 320px; margin: 0 auto; }
+.lm-cover .cover { padding: 30px 22px; }
+.lm-cover .c-title { font-size: 26px; }
+
+/* Project / docs view */
+.flow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 10px 0 20px; }
+.flow .node { background: var(--white); border: 1.5px solid var(--green); border-radius: 12px; padding: 10px 14px; font-size: 15px; font-weight: 600; color: var(--green); }
+.flow .node.alt { border-style: dashed; border-color: var(--gold); color: var(--text); }
+.flow .arr { color: var(--gold); font-weight: 700; }
+.table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--white); border-radius: 12px; overflow: hidden; }
+.table th, .table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
+.table th { background: var(--green); color: #fff; font-weight: 600; }
+.table-wrap { overflow-x: auto; }
+.email { background: var(--white); border-radius: 14px; border: 1px solid var(--line); padding: 20px 22px; margin-bottom: 14px; }
+.email .when { font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 700; }
+.email h3 { font-size: 19px; margin: 4px 0 8px; }
+.email p { font-size: 15px; margin: 0 0 8px; color: var(--muted); }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: 160px 1fr 90px; gap: 12px; align-items: center; font-size: 15px; }
+.bar .track { height: 14px; background: var(--mint); border-radius: 99px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--green); border-radius: 99px; }
+.tag { display: inline-block; font-size: 12px; padding: 3px 9px; border-radius: 99px; background: var(--gold-soft); color: var(--green-dark); font-weight: 700; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.legal section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } .btn { transition: none; } }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .bonus-grid { grid-template-columns: repeat(2, 1fr); }
+  .timeline { grid-template-columns: 1fr; }
+  .timeline::before { display: none; }
+  .t-step { display: grid; grid-template-columns: 52px 1fr; gap: 16px; text-align: left; }
+  .t-dot { margin: 0; }
+  .t-card { height: auto; }
+}
+@media (max-width: 860px) {
+  body { font-size: 16px; }
+  h1 { font-size: 27px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 19px; }
+  section { padding: 60px 0; }
+  .hero { padding: 36px 0 56px; }
+  .hero-grid, .split, .method-grid, .checkout-grid, .lm-grid, .grid-2 { grid-template-columns: 1fr; gap: 32px; }
+  .hero-media { order: -1; max-width: 520px; margin: 0 auto; }
+  .hero-lead { font-size: 17px; }
+  .tagline { font-size: 19px; }
+  .include-grid { grid-template-columns: 1fr; }
+  .offer-card { padding: 26px 20px; }
+  .price-box .price { font-size: 44px; }
+  .guarantee { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .btn-lg { font-size: 16px; padding: 18px 22px; width: 100%; }
+  .header-cta { display: none; }
+  .steps { display: none; }
+  .sticky { position: static; }
+  .card { padding: 22px 18px; }
+  .bar { grid-template-columns: 1fr 70px; }
+  .bar .label { grid-column: 1 / -1; }
+  .statement { font-size: 20px; }
+  .oto-price { font-size: 38px; }
+}
+@media (max-width: 480px) {
+  .bonus-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+  .container, .narrow { width: calc(100% - 32px); }
+}
+
+/* Cycle chips + cover decoration (v2) */
+.cycle { list-style: none; padding: 0; margin: 36px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; counter-reset: c; }
+.cycle li { counter-increment: c; background: var(--white); border: 1px solid rgba(196, 154, 96, .55); color: var(--green); font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 99px; display: flex; align-items: center; gap: 8px; }
+.cycle li::before { content: counter(c); width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: 12px; display: grid; place-items: center; }
+.cycle li:not(:last-child)::after { content: &quot;→&quot;; color: var(--gold); margin-left: 8px; }
+.cover { aspect-ratio: 4 / 5; }
+.cover::before { content: &quot;&quot;; position: absolute; left: 50%; bottom: 26%; width: 120px; height: 120px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(196, 154, 96, .55) 0%, rgba(233, 217, 191, .35) 45%, transparent 70%); }
+.cover &gt; * { position: relative; z-index: 1; }
+@media (max-width: 860px) { .cycle li:not(:last-child)::after { content: &quot;&quot;; margin: 0; } }
+</code></pre></section><section id="f10"><h2>app.js</h2><pre><code>/* WinterVital 360™ — демонстрационна логика на фунията.
+   ТЕСТОВ РЕЖИМ: няма реални плащания, няма изпращане на данни, няма съхранение на лични данни.
+   Състоянието на поръчката се пази само в sessionStorage на браузъра (без име/имейл). */
+(function () {
+  &#x27;use strict&#x27;;
+
+  var PRODUCTS = {
+    main:     { name: &#x27;WinterVital 360™ — 30-дневна дигитална програма + 4 бонуса&#x27;, price: 49.90 },
+    bump:     { name: &#x27;Семеен зимен планер&#x27;, price: 9.90 },
+    upsell:   { name: &#x27;WinterVital 360 Plus™ — 60-дневна поддържаща програма&#x27;, price: 29.90 },
+    downsell: { name: &#x27;WinterVital 360 Essential™ — 30-дневен план за затвърждаване&#x27;, price: 14.90 }
+  };
+  var ORDER_KEY = &#x27;wv360_order&#x27;;
+  var LOG_KEY = &#x27;wv360_log&#x27;;
+
+  // ---------- helpers ----------
+  function eur(n) { return n.toFixed(2).replace(&#x27;.&#x27;, &#x27;,&#x27;) + &#x27; €&#x27;; }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function read(key, fallback) {
+    try { var v = sessionStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+  }
+  function write(key, val) { try { sessionStorage.setItem(key, JSON.stringify(val)); } catch (e) { /* private mode */ } }
+  function getOrder() { return read(ORDER_KEY, null); }
+  function saveOrder(o) { write(ORDER_KEY, o); }
+  function go(url) { window.location.href = url; }
+
+  // Демонстрационен лог на автоматизациите (симулира CRM/имейл тригери)
+  function logEvent(event, detail) {
+    var log = read(LOG_KEY, []);
+    log.push({ t: new Date().toLocaleTimeString(&#x27;bg-BG&#x27;, { hour: &#x27;2-digit&#x27;, minute: &#x27;2-digit&#x27;, second: &#x27;2-digit&#x27; }), event: event, detail: detail || &#x27;&#x27; });
+    write(LOG_KEY, log);
+  }
+
+  function orderLines(o) {
+    var lines = [];
+    if (!o) return lines;
+    if (o.main) lines.push(PRODUCTS.main);
+    if (o.bump) lines.push(PRODUCTS.bump);
+    if (o.upsell === &#x27;accepted&#x27;) lines.push(PRODUCTS.upsell);
+    else if (o.downsell === &#x27;accepted&#x27;) lines.push(PRODUCTS.downsell); // никога и двете
+    return lines;
+  }
+  function total(lines) { return lines.reduce(function (s, l) { return s + l.price; }, 0); }
+
+  function renderSummary(listEl, totalEl, lines) {
+    if (!listEl) return;
+    listEl.innerHTML = &#x27;&#x27;;
+    lines.forEach(function (l) {
+      var li = document.createElement(&#x27;li&#x27;);
+      var a = document.createElement(&#x27;span&#x27;); a.textContent = l.name;
+      var b = document.createElement(&#x27;span&#x27;); b.textContent = eur(l.price);
+      li.appendChild(a); li.appendChild(b); listEl.appendChild(li);
+    });
+    if (totalEl) totalEl.textContent = eur(total(lines));
+  }
+
+  function renderLog(el) {
+    if (!el) return;
+    var log = read(LOG_KEY, []);
+    el.innerHTML = &#x27;&#x27;;
+    if (!log.length) { el.innerHTML = &#x27;&lt;li class=&quot;empty&quot;&gt;Все още няма събития. Премини през фунията, за да ги видиш.&lt;/li&gt;&#x27;; return; }
+    log.forEach(function (e) {
+      var li = document.createElement(&#x27;li&#x27;);
+      var t = document.createElement(&#x27;time&#x27;); t.textContent = e.t;
+      li.appendChild(t);
+      li.appendChild(document.createTextNode(e.event + (e.detail ? &#x27; — &#x27; + e.detail : &#x27;&#x27;)));
+      el.appendChild(li);
+    });
+  }
+
+  // ---------- form validation ----------
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function validateField(input) {
+    var wrap = input.closest(&#x27;.field, .check&#x27;);
+    var ok;
+    if (input.type === &#x27;checkbox&#x27;) ok = !input.required || input.checked;
+    else if (input.type === &#x27;email&#x27;) ok = EMAIL_RE.test(input.value.trim());
+    else ok = !input.required || input.value.trim().length &gt;= 2;
+    if (wrap) wrap.classList.toggle(&#x27;invalid&#x27;, !ok);
+    input.setAttribute(&#x27;aria-invalid&#x27;, ok ? &#x27;false&#x27; : &#x27;true&#x27;);
+    return ok;
+  }
+  function validateForm(form) {
+    var inputs = $all(&#x27;input[required]&#x27;, form);
+    var firstBad = null;
+    inputs.forEach(function (i) { if (!validateField(i) &amp;&amp; !firstBad) firstBad = i; });
+    if (firstBad) firstBad.focus();
+    return !firstBad;
+  }
+  function liveValidate(form) {
+    $all(&#x27;input[required]&#x27;, form).forEach(function (i) {
+      i.addEventListener(i.type === &#x27;checkbox&#x27; ? &#x27;change&#x27; : &#x27;blur&#x27;, function () { validateField(i); });
+    });
+  }
+
+  // ---------- pages ----------
+  var pages = {
+    landing: function () {
+      // Нова сесия от landing стартира чиста демо поръчка при клик на CTA
+      $all(&#x27;[data-cta=&quot;checkout&quot;]&#x27;).forEach(function (a) {
+        a.addEventListener(&#x27;click&#x27;, function () { logEvent(&#x27;CTA клик&#x27;, a.getAttribute(&#x27;data-cta-id&#x27;) || &#x27;landing&#x27;); });
+      });
+    },
+
+    checkout: function () {
+      var form = $(&#x27;#checkout-form&#x27;);
+      var bump = $(&#x27;#bump&#x27;);
+      var listEl = $(&#x27;#summary-list&#x27;);
+      var totalEl = $(&#x27;#summary-total&#x27;);
+      var o = getOrder();
+      if (!o || o.status === &#x27;paid&#x27;) o = { main: true, bump: false, upsell: null, downsell: null, status: &#x27;checkout&#x27; };
+      bump.checked = !!o.bump; // по подразбиране НЕ е маркиран
+      function refresh() { o.bump = bump.checked; renderSummary(listEl, totalEl, orderLines(o)); $(&#x27;#inline-total&#x27;).textContent = eur(total(orderLines(o))); }
+      bump.addEventListener(&#x27;change&#x27;, function () {
+        refresh();
+        logEvent(bump.checked ? &#x27;Order Bump добавен&#x27; : &#x27;Order Bump премахнат&#x27;, PRODUCTS.bump.name);
+      });
+      refresh();
+      liveValidate(form);
+      form.addEventListener(&#x27;submit&#x27;, function (e) {
+        e.preventDefault();
+        if (!validateForm(form)) return;
+        var btn = $(&#x27;button[type=submit]&#x27;, form);
+        btn.disabled = true; btn.textContent = &#x27;Обработка на тестово плащане…&#x27;;
+        o.status = &#x27;paid&#x27;;
+        o.orderId = &#x27;WV-DEMO-&#x27; + Date.now().toString().slice(-6);
+        o.marketing = $(&#x27;#marketing&#x27;).checked;
+        saveOrder(o);
+        logEvent(&#x27;Тестово плащане успешно&#x27;, o.orderId + &#x27; · &#x27; + eur(total(orderLines(o))));
+        logEvent(&#x27;Таг: Купувач WinterVital 360&#x27;, o.bump ? &#x27;+ Семеен зимен планер&#x27; : &#x27;без bump&#x27;);
+        logEvent(&#x27;Имейл (симулация): Потвърждение на поръчката&#x27;, &#x27;в опашка&#x27;);
+        // Личните данни от формата НЕ се записват никъде.
+        setTimeout(function () { go(&#x27;upsell.html&#x27;); }, 700);
+      });
+    },
+
+    upsell: function () {
+      var o = getOrder();
+      if (!o || o.status !== &#x27;paid&#x27;) return go(&#x27;checkout.html&#x27;);
+      if (o.upsell === &#x27;accepted&#x27; || o.downsell) return go(&#x27;thank-you.html&#x27;);
+      $(&#x27;#accept&#x27;).addEventListener(&#x27;click&#x27;, function () {
+        o.upsell = &#x27;accepted&#x27;; o.downsell = null; saveOrder(o);
+        logEvent(&#x27;Upsell приет&#x27;, PRODUCTS.upsell.name + &#x27; · &#x27; + eur(PRODUCTS.upsell.price));
+        go(&#x27;thank-you.html&#x27;); // при приемане Downsell се прескача
+      });
+      $(&#x27;#decline&#x27;).addEventListener(&#x27;click&#x27;, function () {
+        o.upsell = &#x27;declined&#x27;; saveOrder(o);
+        logEvent(&#x27;Upsell отказан&#x27;, &#x27;пренасочване към Downsell&#x27;);
+        go(&#x27;downsell.html&#x27;);
+      });
+    },
+
+    downsell: function () {
+      var o = getOrder();
+      if (!o || o.status !== &#x27;paid&#x27;) return go(&#x27;checkout.html&#x27;);
+      if (o.upsell !== &#x27;declined&#x27;) return go(o.upsell === &#x27;accepted&#x27; ? &#x27;thank-you.html&#x27; : &#x27;upsell.html&#x27;);
+      if (o.downsell) return go(&#x27;thank-you.html&#x27;);
+      $(&#x27;#accept&#x27;).addEventListener(&#x27;click&#x27;, function () {
+        o.downsell = &#x27;accepted&#x27;; saveOrder(o);
+        logEvent(&#x27;Downsell приет&#x27;, PRODUCTS.downsell.name + &#x27; · &#x27; + eur(PRODUCTS.downsell.price));
+        go(&#x27;thank-you.html&#x27;);
+      });
+      $(&#x27;#decline&#x27;).addEventListener(&#x27;click&#x27;, function () {
+        o.downsell = &#x27;declined&#x27;; saveOrder(o);
+        logEvent(&#x27;Downsell отказан&#x27;, &#x27;&#x27;);
+        go(&#x27;thank-you.html&#x27;);
+      });
+    },
+
+    thankyou: function () {
+      var o = getOrder();
+      if (!o || o.status !== &#x27;paid&#x27;) { $(&#x27;#ty-content&#x27;).hidden = true; $(&#x27;#ty-empty&#x27;).hidden = false; return; }
+      if (!o.finalLogged) {
+        o.finalLogged = true; saveOrder(o);
+        logEvent(&#x27;Поръчка финализирана&#x27;, o.orderId + &#x27; · общо &#x27; + eur(total(orderLines(o))));
+        logEvent(&#x27;Автоматизация (симулация): серия „Седмични напомняния“&#x27;, &#x27;старт след активиране&#x27;);
+        logEvent(&#x27;Автоматизация (симулация): Club оферта&#x27;, &#x27;насрочена след края на закупените програми&#x27;);
+      }
+      $(&#x27;#order-id&#x27;).textContent = o.orderId;
+      renderSummary($(&#x27;#summary-list&#x27;), $(&#x27;#summary-total&#x27;), orderLines(o));
+      renderLog($(&#x27;#automation-log&#x27;));
+      $(&#x27;#restart&#x27;).addEventListener(&#x27;click&#x27;, function () {
+        sessionStorage.removeItem(ORDER_KEY); sessionStorage.removeItem(LOG_KEY);
+        go(&#x27;index.html&#x27;);
+      });
+    },
+
+    lead: function () {
+      var form = $(&#x27;#lead-form&#x27;);
+      liveValidate(form);
+      form.addEventListener(&#x27;submit&#x27;, function (e) {
+        e.preventDefault();
+        if (!validateForm(form)) return;
+        var consent = $(&#x27;#lm-marketing&#x27;).checked;
+        logEvent(&#x27;Lead magnet заявка&#x27;, &#x27;„7 грешки в зимната грижа за здравето“&#x27;);
+        logEvent(&#x27;Имейл Lead 0 (симулация)&#x27;, &#x27;„Твоят зимен наръчник е тук“&#x27;);
+        if (consent) logEvent(&#x27;Имейл серия (симулация)&#x27;, &#x27;Ден 1, Ден 3, Ден 5 насрочени&#x27;);
+        else logEvent(&#x27;Без маркетингово съгласие&#x27;, &#x27;серията НЕ се стартира&#x27;);
+        $(&#x27;#lm-form-wrap&#x27;).hidden = true;
+        var ok = $(&#x27;#lm-confirm&#x27;);
+        ok.hidden = false;
+        $(&#x27;#lm-series&#x27;).hidden = !consent;
+        $(&#x27;#lm-no-series&#x27;).hidden = consent;
+        ok.focus();
+        form.reset(); // не пазим имейла
+      });
+    },
+
+    project: function () {
+      renderLog($(&#x27;#automation-log&#x27;));
+      var clear = $(&#x27;#clear-log&#x27;);
+      if (clear) clear.addEventListener(&#x27;click&#x27;, function () { sessionStorage.removeItem(LOG_KEY); renderLog($(&#x27;#automation-log&#x27;)); });
+      var club = $(&#x27;#club-form&#x27;);
+      if (club) {
+        club.addEventListener(&#x27;submit&#x27;, function (e) {
+          e.preventDefault();
+          if (!validateForm(club)) return;
+          logEvent(&#x27;Club (симулация)&#x27;, &#x27;съгласие за автоматично подновяване получено — реален абонамент НЕ е активиран&#x27;);
+          $(&#x27;#club-ok&#x27;).hidden = false;
+          renderLog($(&#x27;#automation-log&#x27;));
+        });
+      }
+    }
+  };
+
+  // ---------- reveal on scroll ----------
+  function reveal() {
+    var els = $all(&#x27;.reveal&#x27;);
+    if (!(&#x27;IntersectionObserver&#x27; in window)) { els.forEach(function (e) { e.classList.add(&#x27;in&#x27;); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add(&#x27;in&#x27;); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+
+  function init() {
+    var holder = document.querySelector(&#x27;[data-page]&#x27;); // body или обвивка в ConvertBuilder
+    var page = holder ? holder.getAttribute(&#x27;data-page&#x27;) : &#x27;&#x27;;
+    if (pages[page]) pages[page]();
+    reveal();
+    var y = $(&#x27;#year&#x27;); if (y) y.textContent = new Date().getFullYear();
+  }
+  // В ConvertBuilder скриптът може да се зареди след DOMContentLoaded
+  if (document.readyState === &#x27;loading&#x27;) document.addEventListener(&#x27;DOMContentLoaded&#x27;, init); else init();
+
+  window.WV360 = { eur: eur, PRODUCTS: PRODUCTS }; // за отстраняване на грешки в демото
+})();
+</code></pre></section><section id="f11"><h2>tools/build_cb.py</h2><pre><code>&quot;&quot;&quot;Генерира блокове за ConvertBuilder (Custom HTML/JS елемент) от страниците на фунията.
+
+Изход: cb/&lt;страница&gt;.html (за поставяне в CB) и cb/index.html (страница с бутони „Копирай“).
+Стартиране от папка wintervital:  python3 tools/build_cb.py
+&quot;&quot;&quot;
+import html
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / &quot;cb&quot;
+IMG_URL = &quot;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp&quot;
+
+# Страница -&gt; slug на стъпката в CB (страницата в CB трябва да има точно този адрес)
+PAGES = [
+    (&quot;index&quot;, &quot;Landing (продажбена страница)&quot;, &quot;/&quot;),
+    (&quot;checkout&quot;, &quot;Checkout + Order Bump&quot;, &quot;/checkout&quot;),
+    (&quot;upsell&quot;, &quot;Upsell — WinterVital 360 Plus™&quot;, &quot;/upsell&quot;),
+    (&quot;downsell&quot;, &quot;Downsell — WinterVital 360 Essential™&quot;, &quot;/downsell&quot;),
+    (&quot;thank-you&quot;, &quot;Благодарствена страница&quot;, &quot;/thank-you&quot;),
+    (&quot;lead-magnet&quot;, &quot;Lead Magnet&quot;, &quot;/lead-magnet&quot;),
+    (&quot;legal&quot;, &quot;Правна информация (заместители)&quot;, &quot;/legal&quot;),
+]
+SLUGS = {name: slug for name, _, slug in PAGES}
+SLUGS[&quot;project&quot;] = &quot;/project&quot;
+
+
+def fix_links(text: str) -&gt; str:
+    def repl(m):
+        return SLUGS.get(m.group(1), &quot;/&quot; + m.group(1))
+    text = re.sub(r&quot;\b(index|checkout|upsell|downsell|thank-you|lead-magnet|legal|project)\.html&quot;, repl, text)
+    text = text.replace(&#x27; · &lt;a href=&quot;/project&quot;&gt;Проектен изглед&lt;/a&gt;&#x27;, &#x27;&#x27;)  # вътрешен изглед, не е в CB
+    text = text.replace(&#x27;&lt;p class=&quot;small&quot; style=&quot;margin-top:14px&quot;&gt;&lt;a href=&quot;/project&quot;&gt;Виж проектния изглед: имейли, реклами и KPI →&lt;/a&gt;&lt;/p&gt;&#x27;, &#x27;&#x27;)
+    return text.replace(&quot;assets/hero-mockup.webp&quot;, IMG_URL)
+
+
+def scope_selector(sel: str) -&gt; str:
+    sel = sel.strip()
+    if not sel or sel.startswith((&quot;:root&quot;, &quot;html&quot;, &quot;from&quot;, &quot;to&quot;)) or re.match(r&quot;^\d+%$&quot;, sel):
+        return sel
+    if sel == &quot;body&quot;:
+        return &quot;.wv-root&quot;
+    if sel.startswith(&quot;body&quot;):
+        return &quot;.wv-root&quot; + sel[4:]
+    return &quot;.wv-root &quot; + sel
+
+
+def scope_css(css: str) -&gt; str:
+    css = re.sub(r&quot;/\*.*?\*/&quot;, &quot;&quot;, css, flags=re.S)
+    out = []
+    # Прост парсер: обхожда блоковете и добавя префикс към селекторите (вкл. в @media)
+    tokens = re.split(r&quot;([{}])&quot;, css)
+    depth_stack = []
+    for idx, tok in enumerate(tokens):
+        if tok == &quot;{&quot;:
+            sel = out.pop() if out else &quot;&quot;
+            if sel.strip().startswith(&quot;@&quot;):
+                out.append(sel + &quot;{&quot;)
+                depth_stack.append(&quot;at&quot;)
+            else:
+                out.append(&quot;,&quot;.join(scope_selector(s) for s in sel.split(&quot;,&quot;)) + &quot;{&quot;)
+                depth_stack.append(&quot;rule&quot;)
+        elif tok == &quot;}&quot;:
+            out.append(&quot;}&quot;)
+            if depth_stack:
+                depth_stack.pop()
+        else:
+            out.append(tok)  # декларации или следващ селектор
+    return &quot;&quot;.join(out)
+
+
+def body_inner(page_html: str) -&gt; str:
+    body = re.search(r&quot;&lt;body[^&gt;]*&gt;(.*)&lt;/body&gt;&quot;, page_html, re.S).group(1)
+    return re.sub(r&quot;&lt;script[^&gt;]*src=\&quot;app\.js\&quot;[^&gt;]*&gt;&lt;/script&gt;&quot;, &quot;&quot;, body).strip()
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    css = scope_css((ROOT / &quot;styles.css&quot;).read_text(encoding=&quot;utf-8&quot;))
+    js = (ROOT / &quot;app.js&quot;).read_text(encoding=&quot;utf-8&quot;)
+    blocks = []
+    for name, label, slug in PAGES:
+        src = (ROOT / f&quot;{name}.html&quot;).read_text(encoding=&quot;utf-8&quot;)
+        page = re.search(r&#x27;data-page=&quot;([^&quot;]+)&quot;&#x27;, src).group(1)
+        title = re.search(r&quot;&lt;title&gt;(.*?)&lt;/title&gt;&quot;, src).group(1)
+        snippet = (
+            f&quot;&lt;!-- WinterVital 360™ · CB блок: {label} · адрес на стъпката в CB: {slug} --&gt;\n&quot;
+            f&quot;&lt;!-- Постави в елемент Custom HTML/JS, в секция на цяла ширина без вътрешни отстъпи. --&gt;\n&quot;
+            f&quot;&lt;style&gt;{css}&lt;/style&gt;\n&quot;
+            f&#x27;&lt;div class=&quot;wv-root&quot; data-page=&quot;{page}&quot;&gt;\n{fix_links(body_inner(src))}\n&lt;/div&gt;\n&#x27;
+            f&quot;&lt;script&gt;{fix_links(js)}&lt;/script&gt;\n&quot;
+        )
+        (OUT / f&quot;{&#x27;landing&#x27; if name == &#x27;index&#x27; else name}.html&quot;).write_text(snippet, encoding=&quot;utf-8&quot;)
+        blocks.append((name, label, slug, title, snippet))
+    build_viewer(blocks)
+    print(&quot;OK:&quot;, &quot;, &quot;.join(b[0] for b in blocks))
+
+
+def build_viewer(blocks):
+    rows = []
+    for i, (name, label, slug, title, snippet) in enumerate(blocks, 1):
+        rows.append(f&quot;&quot;&quot;
+&lt;article class=&quot;blk&quot; id=&quot;b-{name}&quot;&gt;
+  &lt;header&gt;&lt;div&gt;&lt;h2&gt;{i}. {html.escape(label)}&lt;/h2&gt;
+  &lt;p&gt;Адрес на стъпката в CB: &lt;b&gt;{slug}&lt;/b&gt; · Заглавие на страницата: {html.escape(title)} · {len(snippet)//1024} KB&lt;/p&gt;&lt;/div&gt;
+  &lt;button type=&quot;button&quot; data-copy=&quot;c-{name}&quot;&gt;Копирай кода&lt;/button&gt;&lt;/header&gt;
+  &lt;textarea id=&quot;c-{name}&quot; readonly spellcheck=&quot;false&quot; aria-label=&quot;Код за {html.escape(label)}&quot;&gt;{html.escape(snippet)}&lt;/textarea&gt;
+&lt;/article&gt;&quot;&quot;&quot;)
+    nav = &quot;&quot;.join(f&#x27;&lt;a href=&quot;#b-{b[0]}&quot;&gt;{html.escape(b[1].split(&quot; &quot;)[0])}&lt;/a&gt;&#x27; for b in blocks)
+    page = f&quot;&quot;&quot;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bg&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;WinterVital 360™ — код за ConvertBuilder&lt;/title&gt;
+&lt;meta name=&quot;claude:search&quot; content=&quot;Страница с готови за копиране кодови блокове за всяка стъпка от продажбената фуния WinterVital 360 за ConvertBuilder. Всеки блок има бутон Копирай и адрес на стъпката. Тъмнозелен и златист дизайн с инструкции стъпка по стъпка.&quot;&gt;
+&lt;style&gt;
+:root{{color-scheme:light dark;--bg:light-dark(#F6F4EE,#12201b);--card:light-dark(#fff,#1a2b25);--ink:light-dark(#26332F,#e8efe9);--g:#234B40;--gold:#C49A60;--line:light-dark(#dfe5e0,#2c3f38)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif;overflow-x:clip}}
+.top{{background:var(--g);color:#eef3ef;padding:40px 16px 34px}}
+.wrap{{max-width:1100px;margin:0 auto;padding:0 16px}}
+h1{{font:600 clamp(28px,4vw,42px)/1.1 Georgia,serif;margin:0 0 10px;color:#fff}}
+h2{{font:600 20px/1.2 Georgia,serif;margin:0 0 4px}}
+.top p{{max-width:70ch;margin:0}}
+ol.how{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px 44px;margin:28px 0}}
+ol.how li{{margin:6px 0}}
+.warn{{border-left:4px solid var(--gold);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:0 0 24px}}
+nav{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}}
+nav a{{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;text-decoration:none;background:var(--card)}}
+.blk{{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 20px}}
+.blk header{{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:12px}}
+.blk p{{margin:0;font-size:14px;opacity:.8}}
+button{{background:var(--g);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:700 15px system-ui,sans-serif;min-height:44px;cursor:pointer}}
+button.ok{{background:var(--gold);color:#1a2b25}}
+button:focus-visible,a:focus-visible{{outline:3px solid var(--gold);outline-offset:2px}}
+textarea{{width:100%;height:180px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}}
+a{{color:inherit}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;top&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;h1&gt;WinterVital 360™: код за ConvertBuilder&lt;/h1&gt;
+&lt;p&gt;Седем блока, по един за всяка стъпка от фунията. Всеки съдържа стиловете, съдържанието и логиката на страницата. Плащанията остават в тестов режим.&lt;/p&gt;
+&lt;/div&gt;&lt;/div&gt;
+&lt;main class=&quot;wrap&quot;&gt;
+&lt;ol class=&quot;how&quot;&gt;
+&lt;li&gt;В CB създай фуния със стъпки, чиито адреси съвпадат с показаните тук: &lt;b&gt;/&lt;/b&gt;, &lt;b&gt;/checkout&lt;/b&gt;, &lt;b&gt;/upsell&lt;/b&gt;, &lt;b&gt;/downsell&lt;/b&gt;, &lt;b&gt;/thank-you&lt;/b&gt;, &lt;b&gt;/lead-magnet&lt;/b&gt;, &lt;b&gt;/legal&lt;/b&gt;. Всички трябва да са на един и същ домейн.&lt;/li&gt;
+&lt;li&gt;Качи изображението &lt;b&gt;hero-mockup.webp&lt;/b&gt; в медийната библиотека на CB и копирай адреса му.&lt;/li&gt;
+&lt;li&gt;Във всяка страница добави секция на цяла ширина без отстъпи, а в нея елемент &lt;b&gt;Custom HTML/JS&lt;/b&gt;.&lt;/li&gt;
+&lt;li&gt;Натисни „Копирай кода“ за съответната стъпка и го постави в елемента.&lt;/li&gt;
+&lt;li&gt;В кода на Landing и Checkout замени &lt;b&gt;https://ЗАМЕНИ-С-URL-ОТ-CB-MEDIA/hero-mockup.webp&lt;/b&gt; с адреса от стъпка 2.&lt;/li&gt;
+&lt;li&gt;Публикувай и мини през цялата фуния в режим Preview.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p class=&quot;warn&quot;&gt;Преди да започнеш, провери дали твоят CB план позволява Custom HTML/JS елемент със скриптове. Ако адресите на стъпките ти са различни, кажи ми ги и ще генерирам кода наново с тях.&lt;/p&gt;
+&lt;nav aria-label=&quot;Блокове&quot;&gt;{nav}&lt;/nav&gt;
+{&#x27;&#x27;.join(rows)}
+&lt;/main&gt;
+&lt;script&gt;
+{{
+  document.querySelectorAll(&#x27;[data-copy]&#x27;).forEach(b =&gt; b.addEventListener(&#x27;click&#x27;, async () =&gt; {{
+    const t = document.getElementById(b.dataset.copy);
+    try {{ await navigator.clipboard.writeText(t.value); }}
+    catch (e) {{ t.focus(); t.select(); try {{ document.execCommand(&#x27;copy&#x27;); }} catch (_) {{}} }}
+    const old = b.textContent; b.textContent = &#x27;Копирано ✓&#x27;; b.classList.add(&#x27;ok&#x27;);
+    setTimeout(() =&gt; {{ b.textContent = old; b.classList.remove(&#x27;ok&#x27;); }}, 1800);
+  }}));
+}}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;&quot;&quot;
+    (OUT / &quot;index.html&quot;).write_text(page, encoding=&quot;utf-8&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre></section></main></body></html>
