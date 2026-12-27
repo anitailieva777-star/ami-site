@@ -1,0 +1,12 @@
+{
+  "name": "po-blizo-src",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:cb": "node build-cb.mjs"
+  },
+  "devDependencies": {
+    "postcss": "8.4.49"
+  }
+}

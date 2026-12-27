@@ -1,0 +1,1683 @@
+<!-- ПО-БЛИЗО · лендинг за ConvertBuilder. Сглобено от po-blizo-src/build-cb.mjs — не редактирайте на ръка, освен настройките по-долу. -->
+<style>
+/* CB: връщаме елементите към стандартните стилове на браузъра, за да не ги пипат стиловете на CB.
+   Стои преди нашите стилове и е с по-ниска сила от тях, така че те винаги печелят. */
+#pb{position:relative;width:100%;max-width:none;text-align:left;margin:0;padding:0}
+#pb :is(p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,figure,figcaption,blockquote,a,img,picture,button,input,label,section,article,header,footer,nav,main,aside,details,summary,small,b,strong,em,i,table,tr,td,th){all:revert;box-sizing:border-box}
+/* ============================================================
+   ПО-БЛИЗО — лендинг
+   Mobile first (390px). Без външни зависимости освен GSAP (локално).
+   ============================================================ */
+
+/* ---------- Шрифтове (само кирилица + латиница) ---------- */
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/manrope-cyrillic-wght-normal.woff2) format("woff2-variations");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/fonts/manrope-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* ---------- Токени ---------- */
+:root{
+  --ivory:#F7F0E8;      /* основен светъл фон */
+  --nude:#D9C4B4;       /* втори фон, детайли, гръб „Първите моменти“ */
+  --navy:#142039;       /* основен текст на светлите секции */
+  --night:#141C2A;      /* фон на тъмните секции с главния бутон: hero, оферта, финал */
+  --btn-text:#FBF6F0;   /* текст върху черешовия бутон */
+  --navy-deep:#0E182C;
+  --cherry:#A3263A;     /* САМО действие и ключови думи, гръб „Какво искаме да запазим“ */
+  --cherry-hi:#B82E45;
+  --blush:#E8C4B8;      /* акцент върху синьо */
+  --star:#5D6E98;       /* съзвездия върху светло */
+
+  --f-display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
+  --f-text:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+
+  --gutter:16px;
+  --radius-card:6%;
+  --ease-out:cubic-bezier(.22,.8,.24,1);
+}
+
+/* ---------- База ---------- */
+#pb, #pb *,#pb, #pb *::before,#pb, #pb *::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#pb{margin:0;background:var(--ivory);color:var(--navy);font-family:var(--f-text);font-size-adjust:.54;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#pb img,#pb svg{display:block;max-width:100%}
+#pb a{color:inherit}
+#pb h1,#pb h2,#pb h3{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;line-height:1.08;margin:0;letter-spacing:-.005em}
+#pb p{margin:0}
+#pb .visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#pb .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ivory);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:600}
+#pb .skip-link:focus{top:12px}
+
+/* ---------- Бутони ---------- */
+#pb .btn{
+  --btn-h:52px;
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  min-height:var(--btn-h);padding:0 26px;border-radius:999px;
+  font-family:var(--f-text);font-size-adjust:.54;font-size:16px;font-weight:700;letter-spacing:.01em;text-decoration:none;
+  border:1px solid transparent;cursor:pointer;overflow:hidden;isolation:isolate;
+  transition:transform .18s var(--ease-out),background-color .25s,box-shadow .3s,border-color .25s,color .25s;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+#pb .btn:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+#pb .btn:active{transform:scale(.965)}
+#pb .btn--primary{
+  background:var(--cherry);color:var(--btn-text);
+  box-shadow:0 0 0 1px rgba(251,246,240,.14) inset,0 10px 28px -10px rgba(163,38,58,.7),0 3px 10px -4px rgba(120,60,30,.35);
+}
+#pb .btn--primary:hover{background:var(--cherry-hi);box-shadow:0 0 0 1px rgba(247,240,232,.22) inset,0 12px 34px -8px rgba(184,46,69,.85)}
+/* фин светлинен отблясък на всеки ~6 сек. */
+#pb .btn--primary::after{
+  content:"";position:absolute;inset:-2px auto -2px 0;width:42%;z-index:-1;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,236,226,.0) 20%,rgba(255,236,226,.38) 50%,rgba(255,236,226,0) 80%,transparent 100%);
+  transform:translateX(-140%) skewX(-18deg);
+}
+@media (prefers-reduced-motion:no-preference){#pb .btn--primary::after{animation:sheen 6s 3s 3 var(--ease-out)}}
+@keyframes sheen{0%{transform:translateX(-140%) skewX(-18deg)}16%,100%{transform:translateX(330%) skewX(-18deg)}}
+#pb .btn--ghost{background:transparent;color:var(--ivory);border-color:rgba(247,240,232,.42);--btn-h:48px}
+#pb .btn--ghost:hover{background:rgba(247,240,232,.08);border-color:rgba(247,240,232,.7)}
+/* вторичен бутон на светлите секции: само контур, без плътен цвят */
+#pb .btn--outline{background:transparent;color:var(--navy);border:1.5px solid rgba(20,32,57,.55);--btn-h:48px}
+#pb .btn--outline:hover{background:rgba(20,32,57,.05);border-color:var(--navy)}
+#pb .btn--outline:focus-visible{outline-color:var(--navy)}
+#pb .btn--sm{--btn-h:44px;padding:0 20px;font-size:15px}
+#pb .price-sep{opacity:.75;font-weight:500}
+
+/* ---------- Хедър ---------- */
+#pb .site-header{
+  position:absolute;inset:0 0 auto 0;z-index:20;height:48px;
+  display:flex;align-items:center;justify-content:center;padding:0 var(--gutter);
+  color:var(--ivory);
+}
+#pb .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+#pb .brand-mark{width:34px;height:auto;color:var(--blush)}
+#pb .brand-word{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:17px;letter-spacing:.24em;padding-left:.24em}
+#pb .hdr-cta{display:none}
+
+/* ============================================================
+   1 · HERO
+   ============================================================ */
+#pb .hero{
+  position:relative;min-height:100svh;overflow:hidden;
+  background:
+    radial-gradient(120% 60% at 50% 18%,rgba(93,110,152,.16) 0%,rgba(20,28,42,0) 60%),
+    radial-gradient(90% 50% at 50% 100%,rgba(163,38,58,.08) 0%,rgba(20,28,42,0) 70%);
+  padding-bottom:28px;
+}
+/* фина зърнеста текстура */
+#pb .hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+#pb .hero-inner{position:relative;max-width:1180px;margin:0 auto}
+
+/* --- визуалната част: продуктовата снимка + нощта на анимираното начало --- */
+/* телефон: снимката до 45vh, фокус върху кутията и трите тестета */
+#pb .hero-visual{position:relative;height:min(108vw,480px);max-height:45vh;margin-top:48px;overflow:hidden}
+/* кадрирането показва цялата кутия с въздух над нея и купчинките карти без рязане */
+#pb .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform-origin:50% 40%}
+#pb .hero-visual::before,#pb .hero-visual::after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+#pb .hero-visual::before{display:none}
+#pb .hero-visual::after{bottom:0;height:12%;background:linear-gradient(180deg,rgba(20,28,42,0) 0%,var(--night) 100%)}
+
+#pb .hero-night{
+  position:absolute;inset:0;z-index:1;opacity:0;visibility:hidden;
+  background:radial-gradient(120% 70% at 50% 40%,#1d2940 0%,var(--night) 55%,#0d131f 100%);
+}
+#pb.intro .hero-night{opacity:1;visibility:visible}
+#pb .hero-sky{position:absolute;left:0;top:7%;width:100%;overflow:visible}
+
+/* стилове на съзвездията */
+#pb .fs{fill:var(--ivory);opacity:.55}
+#pb .sp{fill:var(--ivory);opacity:.8}
+#pb .st{fill:var(--ivory)}
+#pb .st--b{fill:#fff7ef}
+#pb .ln{fill:none;stroke:var(--ivory);stroke-opacity:.55;stroke-width:.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+#pb .thread{fill:none;stroke:var(--blush);stroke-width:1.15;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;filter:drop-shadow(0 0 2px rgba(232,196,184,.8))}
+#pb .glow{fill:url(#coreGlow)}
+#pb .core-sp{fill:#fff6ee}
+#pb .core-dot{fill:#fff}
+#pb .core{transform-box:fill-box;transform-origin:center}
+#pb .hero-sky .st,#pb .hero-sky .fs,#pb .hero-sky .sp{transform-box:fill-box;transform-origin:center}
+
+/* ============================================================
+   КАРТА — гръб, 63×88 мм, по продуктовата снимка
+   ============================================================ */
+#pb .pb-card{
+  --cardw:120px;
+  position:relative;width:var(--cardw);aspect-ratio:63/88;border-radius:calc(var(--cardw) * .075);
+  overflow:hidden;color:var(--art);background:var(--bg);
+  box-shadow:0 1px 0 rgba(255,255,255,.14) inset,0 14px 26px -12px rgba(5,10,22,.6),0 2px 6px rgba(5,10,22,.22);
+}
+#pb .pb-card::after{ /* фина хартиена/сатенена светлина */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 40%,rgba(0,0,0,0) 65%,rgba(0,0,0,.10) 100%);
+}
+#pb .pb-card>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pb .pb-card .lbl{
+  position:absolute;left:0;right:0;bottom:11%;text-align:center;color:var(--lblc,var(--art));
+  font-family:var(--f-display);font-size-adjust:.386;font-weight:600;text-transform:uppercase;
+  font-size:calc(var(--cardw) * .056);letter-spacing:.1em;line-height:1.35;padding:0 6%;white-space:normal;text-wrap:balance;
+}
+#pb .pb-card--s1{--bg:#D9B59C;--art:#141C2A}
+#pb .pb-card--s2{--bg:#141C2A;--art:#E6CFA0;--lblc:#EADBBE}
+#pb .pb-card--s3{--bg:#5A1E27;--art:#E6CFA0;--lblc:#F0E2C8}
+#pb .pb-card--sp{--bg:#E9DCC6;--art:#B08D57;--lblc:#141C2A}
+#pb .pb-card--s2,#pb .pb-card--s3{box-shadow:0 0 0 1px rgba(230,207,160,.12) inset,0 14px 26px -12px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.25)}
+
+.pbs-dots{fill:currentColor;opacity:.75}
+.pbs-st{fill:currentColor}
+.pbs-ln{fill:none;stroke:currentColor;stroke-opacity:.6;stroke-width:.3;stroke-linejoin:round;stroke-linecap:round}
+.pbs-sp{fill:currentColor}
+.pbs-glow{filter:url(#goldGlow)}
+.pb-card--s2 .pbs-sp,.pb-card--s3 .pbs-sp{fill:#FFF1D6}
+.pbs-core{fill:#FFF8EA}
+.pbs-halo{fill:url(#threadHalo)}
+.pbs-thread{fill:none;stroke:#F6E7CB;stroke-width:.45;stroke-linecap:round;opacity:.9}
+.pb-card--sp .pbs-thread{stroke:currentColor;opacity:1}
+.pbs-frame{fill:none;stroke:currentColor;stroke-width:.45}
+.pbs-frame--thin{stroke-width:.22;opacity:.7}
+
+/* ============================================================
+   3D КУТИЯ (само CSS) — корицата е по продуктовата снимка
+   ============================================================ */
+#pb .box-stage{
+  --w:200px;
+  --d:calc(var(--w) * 1.267);
+  --h:calc(var(--w) * .3);
+  --hl:calc(var(--w) * .2);
+  position:relative;width:var(--w);height:var(--d);
+  perspective:900px;perspective-origin:50% -30%;
+}
+#pb .box3d{
+  --rx:50deg;--rz:-10deg;--lift:0px;--tilt:0deg;
+  position:absolute;inset:0;transform-style:preserve-3d;
+  transform:rotateX(var(--rx)) rotateZ(var(--rz));
+}
+#pb .cuboid{position:absolute;left:0;top:0;width:var(--cw);height:var(--cd);transform-style:preserve-3d}
+#pb .cuboid>.face{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#pb .f-front{width:var(--cw);height:var(--ch);top:calc(var(--cd) - var(--ch))!important;transform-origin:50% 100%;transform:rotateX(-90deg)}
+#pb .f-back{width:var(--cw);height:var(--ch);transform-origin:50% 0;transform:rotateX(90deg)}
+#pb .f-left{width:var(--ch);height:var(--cd);transform-origin:0 50%;transform:rotateY(-90deg)}
+#pb .f-right{width:var(--ch);height:var(--cd);left:calc(var(--cw) - var(--ch))!important;transform-origin:100% 50%;transform:rotateY(90deg)}
+#pb .f-top{width:var(--cw);height:var(--cd);transform:translateZ(var(--ch))}
+
+#pb .base{--cw:var(--w);--cd:var(--d);--ch:var(--h)}
+#pb .base .f-front{background:linear-gradient(180deg,#1a2436,#0f1520)}
+#pb .base .f-left,#pb .base .f-back{background:#0b1019}
+#pb .base .f-right{background:#0e141f}
+#pb .base .f-top{transform:translateZ(calc(var(--ch) - 3px));background:#0b1019;display:grid;place-items:center}
+#pb .base .f-top .pb-card{--cardw:calc(var(--w) * .82);box-shadow:none}
+
+#pb .lid{
+  --cw:calc(var(--w) + 4px);--cd:calc(var(--d) + 4px);--ch:var(--hl);
+  left:-2px;top:-2px;transform-origin:50% 0;
+  transform:translateZ(calc(var(--h) - var(--hl) + 1px + var(--lift))) rotateX(var(--tilt));
+}
+#pb .lid .f-front{background:linear-gradient(180deg,#1d2638 0%,#141c2a 100%)}
+#pb .lid .f-left{background:linear-gradient(90deg,#0d131e,#131a28)}
+#pb .lid .f-right{background:linear-gradient(90deg,#1a2233,#121927)}
+#pb .lid .f-back{background:#10161f}
+#pb .lid .f-top{background:#141C2A url(https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/cover-600.webp) center/cover no-repeat;box-shadow:0 0 0 1px rgba(230,207,160,.08) inset}
+
+#pb .box-shadow{
+  position:absolute;left:-12%;top:-4%;width:124%;height:112%;
+  background:radial-gradient(closest-side,rgba(3,7,16,.55),rgba(3,7,16,0));
+  transform:translateZ(-1px);filter:blur(8px);
+}
+
+/* --- текстът в hero --- */
+#pb .hero-copy{position:relative;z-index:3;text-align:center;padding:0 var(--gutter);margin-top:0!important;max-width:620px;margin:0 auto}
+#pb .eyebrow{font-family:var(--f-text);font-size-adjust:.54;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blush)}
+#pb .hero h1{font-size:clamp(32px,8.2vw,60px);margin-top:8px;color:var(--ivory);text-wrap:balance}
+#pb .hero h1 em{font-style:italic;font-weight:500;color:var(--blush)}
+#pb .hero-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.84);text-wrap:balance}
+#pb .hero-ctas{display:flex;flex-direction:row;align-items:stretch;gap:10px;margin:16px auto 0;max-width:420px}
+#pb .hero-ctas .btn{padding:0 16px;font-size:15.5px;white-space:nowrap}
+#pb .hero-ctas .btn--primary{flex:1.35}
+#pb .hero-ctas .btn--ghost{flex:1;--btn-h:52px}
+#pb .hero-buy{display:flex;flex-direction:column;align-items:center}
+#pb .hero-guar{margin-top:14px;font-size:13.5px;line-height:1.5;color:rgba(247,240,232,.9);text-align:center;text-wrap:balance}
+#pb .hero-guar .i{width:18px;height:18px;color:var(--blush);margin-right:6px;vertical-align:-4px}
+#pb .hero-buy .buy-gifts{text-wrap:balance}
+#pb .hero-buy .buy-gifts{margin-top:8px;font-size:14px}
+/* един ред с три кратки етикета под бутоните */
+#pb .hero-tags{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:0;row-gap:0;font-size:12px;letter-spacing:-.005em;color:rgba(247,240,232,.88)}
+#pb .hero-tags li{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+#pb .hero-tags li+li::before{content:"·";margin:0 6px;color:var(--blush)}
+#pb .hero-tags .i{width:14px;height:14px;color:var(--blush)}
+#pb .hero-tags a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ivory);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,240,232,.5)}
+#pb .hero-buy .trust{margin-top:6px}
+#pb .trust{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12.5px;color:rgba(247,240,232,.8);letter-spacing:.01em}
+#pb .trust li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* всяка точка има своя звездичка — при пренасяне ред никога не започва с разделител */
+#pb .trust li::before{content:"";width:7px;height:7px;flex:none;background:var(--blush);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+@media (prefers-reduced-motion:no-preference){#pb.js .hero-copy{animation:copyIn .35s ease-out both}}
+@keyframes copyIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* --- начално състояние на анимираното начало (само с JS и без reduced motion) --- */
+#pb.intro .hero-sky .st,#pb.intro .hero-sky .fs,#pb.intro .hero-sky .sp{opacity:0}
+#pb.intro .hero-sky .ln,#pb.intro .hero-sky .thread{stroke-dashoffset:1}
+#pb.intro .hero-sky .core{opacity:0}
+
+/* тихо блещукане на централната звезда след началото */
+#pb .core-sp{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){#pb.intro .core-sp{animation:twinkle 4.5s ease-in-out infinite}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.8}}
+
+/* ============================================================
+   Ритъм на секциите: тъмни (с главния бутон) и светли.
+   Смяната светло ↔ тъмно става в преливаща лента в началото на секцията,
+   в която няма текст — така контрастът на текста е винаги ≥ 4.5:1.
+   ============================================================ */
+#pb [data-theme="dark"]{background-color:var(--night);color:var(--ivory)}
+#pb [data-theme="light"]{background-color:var(--ivory);color:var(--navy)}
+:root{--band:clamp(96px,14vh,150px)}
+#pb [data-theme="dark"]+[data-theme="light"],#pb [data-theme="light"]+[data-theme="dark"]{padding-top:calc(var(--band) + 56px)}
+#pb [data-theme="dark"]+[data-theme="light"]::before,#pb [data-theme="light"]+[data-theme="dark"]::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:var(--band);pointer-events:none;
+}
+#pb [data-theme="dark"]+[data-theme="light"]::before{
+  background:linear-gradient(180deg,var(--night) 0%,#5e5c63 45%,#cfc4ba 80%,var(--ivory) 100%);
+  background:linear-gradient(in oklab 180deg,var(--night) 0%,#3d3a4a 30%,#9c8a86 62%,#e3d3c6 86%,var(--ivory) 100%);
+}
+#pb [data-theme="light"]+[data-theme="dark"]::before{
+  background:linear-gradient(180deg,var(--ivory) 0%,#cfc4ba 20%,#5e5c63 55%,var(--night) 100%);
+  background:linear-gradient(in oklab 180deg,var(--ivory) 0%,#e3d3c6 14%,#9c8a86 38%,#3d3a4a 70%,var(--night) 100%);
+}
+
+#pb .sec{position:relative;padding:96px var(--gutter)}
+#pb .sec-title{font-size:clamp(34px,9vw,56px);text-align:center}
+
+/* ============================================================
+   2 · „Познато ли ти е?“
+   ============================================================ */
+#pb .pains{padding-left:0;padding-right:0}
+#pb .pains .sec-title{padding:0 var(--gutter);margin-bottom:28px}
+#pb .pain-list{list-style:none;margin:0 auto;padding:0;display:grid;gap:22px;max-width:1180px}
+#pb .pain-fig{position:relative;margin:0}
+#pb .pain-media{position:relative;overflow:hidden;aspect-ratio:4/5;background:#e9d9c9}
+#pb .pain-img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+/* текстът е в празната горна лява трета на снимката */
+#pb .pain-cap{position:absolute;left:0;top:0;width:66%;padding:18px var(--gutter) 0;color:var(--navy)}
+/* сцена 4: главата на мъжа започва по-рано — по-тесен текст */
+#pb .pain:nth-child(4) .pain-cap{width:47%}
+#pb .pain-n{display:block;font-family:var(--f-text);font-size-adjust:.54;font-weight:700;font-size:11.5px;letter-spacing:.2em;color:rgba(20,32,57,.62)}
+#pb .pain-title{font-size:clamp(24px,6.3vw,34px);margin-top:6px;text-wrap:balance}
+#pb .pain-text{margin-top:8px;font-size:14.5px;line-height:1.45;color:#2a3450;max-width:24ch}
+
+#pb .pain-close{text-align:center;padding:64px var(--gutter) 8px}
+#pb .pain-close p{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(30px,8vw,48px);line-height:1.12}
+#pb .pain-close em{font-style:italic;font-weight:500}
+#pb .close-thread,#pb .final-thread{width:200px;height:auto;margin:18px auto 0;overflow:visible}
+#pb .ct-line{fill:none;stroke:var(--star);stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+#pb .ct-dot{fill:var(--star)}
+#pb .ct-star{fill:var(--navy);transform-box:fill-box;transform-origin:center}
+
+/* ============================================================
+   3 · „Отвори кутията“
+   ============================================================ */
+#pb .unbox{padding:0}
+#pb .unbox-pin{
+  min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  padding:48px var(--gutter) calc(84px + env(safe-area-inset-bottom));
+}
+#pb .unbox .sec-title{flex:none}
+/* място под заглавието, където кутията се появява и отваря — никога върху него */
+#pb .unbox-stage{--cardw:clamp(84px,25vw,150px);width:100%;max-width:760px;padding-top:clamp(84px,13vh,120px);position:relative}
+#pb .piles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+#pb .pile{display:flex;flex-direction:column;align-items:center;min-width:0}
+#pb .pile-cards{position:relative;width:var(--cardw);height:calc(var(--cardw) * 88 / 63)}
+#pb .fly{position:absolute;inset:0;translate:var(--dx) var(--dy);rotate:var(--r);will-change:transform}
+#pb .fly .pb-card{--cardw:inherit;width:100%;box-shadow:0 10px 18px -10px rgba(20,28,42,.5),0 1px 3px rgba(20,28,42,.18)}
+#pb .unbox .pb-card .lbl{display:none}
+#pb .pile-lbl{margin-top:24px;text-align:center;font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(15px,4.1vw,20px);line-height:1.2;color:var(--navy);text-wrap:balance}
+#pb .unbox-box{display:none;position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:0;pointer-events:none}
+#pb.motion .unbox-box{display:block}
+#pb .unbox .box-stage{--w:clamp(132px,40vw,220px)}
+#pb .unbox .box3d{--rx:48deg;--rz:-10deg}
+#pb .fly{z-index:1}
+#pb .unbox-sum{flex:none;text-align:center;margin-top:32px;max-width:520px}
+#pb .us-big{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(26px,7vw,36px);line-height:1.15;color:var(--navy)}
+#pb .us-small{margin-top:8px;font-size:14px;line-height:1.5;color:#46506a;text-wrap:balance}
+#pb .unbox-sum .btn{margin-top:18px}
+
+/* ============================================================
+   4 · „Пътеката на спомена“
+   ============================================================ */
+#pb .pateka{padding-bottom:32px}
+#pb .pateka-head{text-align:center;max-width:620px;margin:0 auto}
+#pb .pateka-sub{margin-top:10px;font-family:var(--f-display);font-size-adjust:.386;font-style:italic;font-weight:500;font-size:clamp(20px,5.4vw,26px);color:var(--navy)}
+#pb .pateka-lead{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
+/* трите карти, свързани с нишката: карта отляво, текст отдясно */
+#pb .path{--cw:64px;position:relative;max-width:560px;margin:32px auto 0}
+#pb .path-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#pb .path-future{fill:none;stroke:rgba(93,110,152,.35);stroke-width:1.5;stroke-dasharray:3 6;vector-effect:non-scaling-stroke}
+#pb .path-thread{fill:none;stroke:var(--star);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke}
+#pb .stops{list-style:none;margin:0;padding:0;display:grid;gap:34px;position:relative}
+#pb .stop{display:grid;grid-template-columns:var(--cw) 1fr;gap:18px;align-items:start}
+#pb .stop:nth-child(2){padding-left:22px}
+#pb .stop-card{--cardw:var(--cw);box-shadow:0 10px 18px -10px rgba(20,28,42,.5),0 1px 3px rgba(20,28,42,.18)}
+#pb .stop-card .lbl{display:none}
+#pb .sp-t{font-size:clamp(22px,6vw,28px)}
+#pb .sp-d{font-size:14.5px;line-height:1.58;color:#2a3450;margin-top:6px}
+#pb .pateka-sum{max-width:520px;margin:34px auto 0;text-align:center;font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(21px,5.6vw,26px);line-height:1.3;color:var(--navy);text-wrap:balance}
+/* без JS: пунктир между картите */
+#pb .path:not(.is-drawn) .path-svg{display:none}
+#pb .pateka-end{text-align:center;margin-top:36px}
+#pb .pateka-end .btn{white-space:nowrap;padding:0 22px;max-width:100%}
+
+/* ============================================================
+   7 · „Опитай 3 карти“ — мини вечер
+   ============================================================ */
+#pb .try{text-align:center;padding-top:48px;padding-bottom:72px}
+#pb .try-rule{max-width:440px;margin:14px auto 0;padding:14px 16px;border:1px solid #eadcce;border-radius:14px;background:#FBF7F2;font-size:14.5px;line-height:1.5;color:#2a3450;text-wrap:pretty}
+#pb .deck{--fw:min(300px,78vw);margin:24px auto 0;max-width:420px}
+#pb .deck-step{margin-top:16px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--star)}
+#pb .deck-step .ds-n{font-size:15px}
+#pb .deck-dots{display:flex;justify-content:center;gap:8px;margin-top:8px}
+#pb .deck-dots i{width:22px;height:3px;border-radius:3px;background:#e2d3c5;transition:background-color .3s}
+#pb .deck-dots i.on{background:var(--navy)}
+#pb .deck-cards{list-style:none;margin:12px auto 0;padding:0;position:relative;width:var(--fw);height:calc(var(--fw) * 88 / 63)}
+#pb .flip{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out),visibility 0s linear .45s}
+#pb .flip.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .45s var(--ease-out),transform .45s var(--ease-out)}
+#pb .flip.is-past{transform:translateX(-24px)}
+#pb .flip-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;perspective:1200px;-webkit-tap-highlight-color:transparent;border-radius:calc(var(--fw) * .075)}
+#pb .flip-btn:focus-visible{outline:2px solid var(--navy);outline-offset:4px}
+#pb .flip-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+#pb .flip.is-flipped .flip-inner{transform:rotateY(180deg)}
+#pb .fc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:calc(var(--fw) * .075)}
+#pb .fc-back{--cardw:var(--fw);width:100%;box-shadow:0 22px 40px -22px rgba(20,28,42,.6),0 2px 6px rgba(20,28,42,.18)}
+#pb .fc-front{
+  transform:rotateY(180deg);display:flex;flex-direction:column;text-align:center;
+  background:#FBF6F0;border:1px solid var(--fcc);padding:22px 20px 18px;color:var(--navy);
+  box-shadow:0 22px 40px -22px rgba(20,28,42,.6),0 2px 6px rgba(20,28,42,.18),inset 0 0 0 5px #FBF6F0,inset 0 0 0 6px color-mix(in srgb,var(--fcc) 35%,transparent);
+}
+#pb .fc--s1{--fcc:#A87F5E}#pb .fc--s2{--fcc:#141C2A}#pb .fc--s3{--fcc:#5A1E27}
+#pb .fc-stage{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;color:var(--fcc)}
+#pb .fc-stage::after{content:"";display:block;width:9px;height:9px;margin:10px auto 0;background:var(--fcc);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#pb .fc-q{flex:1;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(23px,6.6vw,28px);line-height:1.2;text-wrap:balance;padding:8px 2px}
+#pb .fc-act{display:block;border-top:1px solid color-mix(in srgb,var(--fcc) 30%,transparent);padding-top:10px;font-size:12.5px;line-height:1.45;color:#2a3450}
+#pb .fc-act b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--fcc);margin-bottom:3px}
+#pb .deck-hint{font-size:13px;color:#46506a}
+#pb .deck-nav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px;min-height:48px}
+#pb .deck-prev{min-height:44px;padding:0 10px;border:0;background:none;font:600 14px/1 var(--f-text);font-size-adjust:.54;color:var(--navy);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#pb .deck-prev:disabled{display:none}
+#pb .deck-next[hidden]{display:none}
+#pb .deck-next{border-color:var(--navy);color:var(--navy)}
+#pb .try-end{margin-top:28px}
+#pb .try-end[hidden]{display:none}
+#pb .te-big{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(24px,6.6vw,32px);line-height:1.2;margin-bottom:18px}
+/* без JS: трите карти една под друга, с лицето нагоре */
+#pb.no-js .deck-cards{height:auto;display:grid;gap:18px}
+#pb.no-js .flip{position:relative;opacity:1;visibility:visible;transform:none;height:calc(var(--fw) * 88 / 63)}
+#pb.no-js .flip-inner{transform:rotateY(180deg)}
+#pb.no-js .deck-step,#pb.no-js .deck-dots,#pb.no-js .deck-hint,#pb.no-js .deck-nav{display:none}
+@media (prefers-reduced-motion:reduce){
+  #pb .flip-inner{transform:none!important}
+  #pb .fc-front{transform:none;opacity:0;transition:opacity .2s}
+  #pb .flip.is-flipped .fc-front{opacity:1}
+  #pb .flip.is-flipped .fc-back{opacity:0}
+}
+
+/* ============================================================
+   Ценови блок (hero и след „Пътеката“) + карта „30 дни гаранция“
+   ============================================================ */
+#pb .i{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
+#pb .btn .i{width:18px;height:18px}
+#pb .btn--wide{width:100%;max-width:420px;padding:0 16px;font-size:15.5px;white-space:nowrap;gap:10px}
+#pb .buy{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px auto 0;max-width:420px;text-align:center}
+#pb .buy-price{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(40px,11vw,52px);line-height:1;letter-spacing:.01em;font-variant-numeric:lining-nums}
+#pb .buy .btn--primary{margin-top:12px}
+#pb .buy-gifts{margin-top:12px;font-weight:700;font-size:14.5px;color:var(--cherry);text-wrap:balance}
+#pb .buy-link{margin-top:2px;display:inline-flex;align-items:center;gap:7px;min-height:44px;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#pb .buy-link .i{width:18px;height:18px}
+#pb .buy-see{margin-top:6px;width:100%;max-width:420px}
+#pb .guarantee-card{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:16px;width:100%;
+  background:#FBF6F0;color:var(--navy);border:1px solid #e2d3c5;border-radius:14px;padding:14px 16px;
+  font-size:13.5px;line-height:1.5;box-shadow:0 14px 30px -22px rgba(20,28,42,.5);
+}
+#pb .guarantee-card b{font-weight:700}
+#pb .gc-ico{width:28px;height:28px;color:var(--navy);margin-top:1px}
+#pb .buy .trust{margin-top:14px}
+/* на тъмен фон: черешовото е изсветлено, за да има контраст ≥ 4.5:1 */
+#pb [data-theme="dark"] .buy-price{color:var(--ivory)}
+#pb [data-theme="dark"] .buy-gifts{color:#F2A9B4}
+#pb [data-theme="dark"] .buy-link{color:var(--ivory);text-decoration-color:rgba(247,240,232,.5)}
+#pb [data-theme="light"] .buy-price{color:var(--navy)}
+#pb [data-theme="light"] .buy-link{color:var(--navy);text-decoration-color:rgba(20,32,57,.45)}
+#pb .buy--mid{margin-top:28px}
+#pb [data-theme="light"] .buy-gifts{color:var(--night)}
+#pb .buy-gifts .gv{color:var(--cherry);font-weight:800}
+
+/* ============================================================
+   Бонуси
+   ============================================================ */
+#pb .bonusi{background:linear-gradient(180deg,var(--ivory) 0,#EFE4D8 140px,#EFE4D8 calc(100% - 140px),var(--ivory) 100%)!important;padding-bottom:88px}
+#pb .bonusi-head{text-align:center;max-width:620px;margin:0 auto}
+#pb .bonusi-kicker{display:block;text-wrap:balance;max-width:300px;margin:0 auto;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cherry)}
+#pb .bonusi-kicker .i{width:17px;height:17px;margin-right:6px;vertical-align:-3px}
+#pb .bonusi .sec-title{margin-top:10px}
+#pb .bonusi-sub{margin-top:10px;font-size:15px;color:#2a3450;text-wrap:balance}
+#pb .bonus-list{display:grid;gap:22px;max-width:1100px;margin:28px auto 0}
+#pb .bonus{background:#fff;border-radius:22px;padding:16px 16px 18px;box-shadow:0 26px 50px -30px rgba(20,28,42,.45),0 2px 8px rgba(20,28,42,.06);display:flex;flex-direction:column}
+#pb .bn-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#pb .bn-pill{display:inline-flex;align-items:center;gap:6px;background:#E9DCC6;color:var(--navy);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700}
+#pb .bn-pill .i{width:15px;height:15px}
+#pb .bn-kind{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5a6481;text-align:right}
+#pb .bn-media{margin:14px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:#EFE4D8}
+#pb .bn-media img{width:100%;height:100%;object-fit:cover}
+#pb .bn-title{margin-top:16px;font-size:clamp(26px,7vw,30px)}
+#pb .bn-sub{margin-top:2px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5a6481}
+#pb .bn-text{margin-top:8px;font-size:14.5px;line-height:1.55;color:#2a3450}
+#pb .bn-who{margin-top:10px;font-family:var(--f-display);font-size-adjust:.386;font-style:italic;font-weight:500;font-size:18px;line-height:1.35;color:var(--navy)}
+#pb .bn-who b{font-weight:600}
+#pb .bn-value{margin-top:auto;padding-top:14px;border-top:1px dashed #e2d3c5;font-size:14px;color:#5a6481}
+#pb .bn-text+.bn-who+.bn-value{margin-top:14px}
+#pb .bn-value s{color:#5a6481}
+#pb .bn-value b{color:var(--cherry);font-weight:700}
+#pb .bonusi-total{text-align:center;margin-top:24px;font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(20px,5.4vw,24px);color:var(--navy);text-wrap:balance}
+
+/* ============================================================
+   9 · Офертата
+   ============================================================ */
+#pb .offer{padding-bottom:88px}
+#pb .offer-head{text-align:center;max-width:640px;margin:0 auto}
+#pb .offer-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.85);text-wrap:balance}
+#pb .offer-grid{display:grid;gap:18px;max-width:900px;margin:28px auto 0}
+#pb .plan{position:relative;background:rgba(247,240,232,.045);border:1px solid rgba(247,240,232,.16);border-radius:22px;padding:22px 20px 20px;display:flex;flex-direction:column}
+#pb .plan--gift{order:-1;border:1.5px solid var(--blush);background:rgba(232,196,184,.07)}
+#pb .plan-tag{align-self:flex-start;background:var(--blush);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+#pb .plan-name{font-size:26px}
+#pb .plan-price{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:44px;line-height:1.05;margin-top:6px;font-variant-numeric:lining-nums}
+#pb .plan-list{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:9px;font-size:14.5px;color:rgba(247,240,232,.9)}
+#pb .plan-list li{display:flex;gap:10px;align-items:flex-start}
+#pb .plan-list li::before{content:"";width:9px;height:9px;flex:none;margin-top:6px;background:var(--blush);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#pb .plan .btn{margin-top:auto;max-width:none}
+#pb .offer-trust{margin-top:24px}
+#pb .guarantee-card--offer{max-width:560px;margin:18px auto 0}
+
+/* ============================================================
+   11 · ЧЗВ — акордеон
+   ============================================================ */
+/* преходът от офертата към ЧЗВ: чиста рязка граница, без сив градиент */
+#pb .faq{background:linear-gradient(180deg,#EFE4D8 0,#EFE4D8 calc(100% - 110px),var(--ivory) 100%)!important;padding-bottom:88px}
+#pb [data-theme="dark"]+.faq{padding-top:72px}
+#pb [data-theme="dark"]+.faq::before{display:none}
+#pb .faq .sec-title{text-align:center;max-width:620px;margin:0 auto}
+#pb .faq-list{max-width:720px;margin:24px auto 0;border-top:1px solid rgba(20,32,57,.14)}
+#pb .faq-item{border-bottom:1px solid rgba(20,32,57,.14)}
+#pb .faq-q{margin:0;font:inherit}
+#pb .faq-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;
+  min-height:60px;padding:14px 2px;background:none;border:0;cursor:pointer;color:var(--navy);
+  font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:clamp(20px,5.4vw,24px);line-height:1.25;
+  -webkit-tap-highlight-color:transparent;
+}
+#pb .faq-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:6px}
+#pb .faq-btn span:first-child{min-width:0;overflow-wrap:anywhere}
+/* иконка + / – вдясно */
+#pb .faq-ico{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(20,32,57,.45)}
+#pb .faq-ico::before,#pb .faq-ico::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--navy);translate:-50% -50%;transition:rotate .3s var(--ease-out),opacity .3s}
+#pb .faq-ico::after{rotate:90deg}
+#pb .faq-item.is-open .faq-ico::after{rotate:0deg;opacity:0}
+#pb .faq-item.is-open .faq-ico{border-color:var(--navy)}
+#pb .faq-a-in{overflow:hidden}
+#pb .faq-a p{padding:0 2px 18px;font-family:var(--f-text);font-size-adjust:.54;font-size:15px;line-height:1.6;color:#2a3450;max-width:62ch}
+/* отварянето: кратко плавно появяване (затворените са с hidden="until-found", за да се намират с „Търси в страницата“) */
+@media (prefers-reduced-motion:no-preference){
+  #pb .faq-a:not([hidden]) .faq-a-in{animation:faqIn .3s var(--ease-out)}
+  @keyframes faqIn{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+}
+#pb .faq-cta{text-align:center;margin-top:32px}
+
+/* ============================================================
+   12 · Финален призив
+   ============================================================ */
+#pb .final{padding-left:0;padding-right:0;padding-bottom:110px}
+#pb .final-inner{max-width:1100px;margin:0 auto}
+#pb .final-photo{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden}
+#pb .final-photo img{width:100%;height:100%;object-fit:cover}
+#pb .final-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(20,28,42,0),var(--night))}
+#pb .final-copy{position:relative;text-align:center;padding:4px var(--gutter) 0}
+#pb .final-thread .ct-line{stroke:var(--blush)}
+#pb .final-thread .ct-dot{fill:var(--blush)}
+#pb .final-thread .ct-star{fill:#fff6ee}
+#pb .final-title{font-size:clamp(30px,8vw,52px);margin-top:14px;text-wrap:balance}
+#pb .final-list{list-style:none;padding:0;margin:20px auto 0;display:grid;gap:8px;justify-content:center;text-align:left;font-size:15.5px;color:rgba(247,240,232,.9)}
+#pb .final-list li{display:flex;align-items:center;gap:10px}
+#pb .final-list li::before{content:"";width:9px;height:9px;flex:none;background:var(--blush);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+#pb .final-warn{margin-top:22px;font-family:var(--f-display);font-size-adjust:.386;font-style:italic;font-weight:500;font-size:20px;color:var(--blush);text-wrap:balance}
+#pb .final-ctas{display:flex;flex-direction:column;gap:10px;max-width:360px;margin:22px auto 0}
+#pb .final-ctas .btn{white-space:nowrap}
+#pb .final{padding-top:var(--band)!important}
+#pb .final-ship{margin-top:10px;font-size:12.5px;color:rgba(247,240,232,.72)}
+#pb .final-guarantee{margin:14px auto 0;max-width:440px;font-size:12.5px;line-height:1.5;color:rgba(247,240,232,.8)}
+#pb .final-guarantee b{color:var(--ivory)}
+
+/* временно съдържание, докато секциите бъдат изградени */
+#pb .sec-stub{text-align:center;padding-bottom:72px}
+#pb .sec-stub p{margin-top:12px;opacity:.75}
+#pb .sec-stub .btn{margin-top:22px}
+
+/* ============================================================
+   Футър
+   ============================================================ */
+#pb .site-footer{padding:36px var(--gutter) calc(96px + env(safe-area-inset-bottom));border-top:1px solid rgba(247,240,232,.08)}
+#pb .sf-inner{max-width:1100px;margin:0 auto;display:grid;gap:14px;text-align:center}
+#pb .sf-brand{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;letter-spacing:.24em;font-size:16px}
+#pb .sf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;font-size:13px}
+#pb .sf-links a,#pb .sf-cookie{color:rgba(247,240,232,.78);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,240,232,.3);min-height:44px;display:inline-flex;align-items:center}
+#pb .sf-cookie{background:none;border:0;padding:0;font:inherit;cursor:pointer}
+#pb .sf-co{font-size:12px;color:rgba(247,240,232,.55)}
+
+/* ============================================================
+   Банер за бисквитки — малък, долу, над лентата „Поръчай“
+   ============================================================ */
+#pb .cookie{
+  position:fixed;z-index:60;left:10px;right:10px;
+  bottom:calc(var(--bar-h,0px) + 8px + env(safe-area-inset-bottom));
+  background:var(--ivory);color:var(--navy);border:1px solid #e2d3c5;border-radius:14px;
+  box-shadow:0 18px 40px -18px rgba(20,28,42,.55);
+  padding:9px 12px;font-size:12.5px;line-height:1.4;
+  transition:bottom .35s var(--ease-out),opacity .3s,transform .3s;
+}
+#pb .cookie[hidden]{display:none}
+#pb .ck-text a{color:var(--navy);text-underline-offset:2px}
+#pb .ck-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+#pb .ck-btn{min-height:44px;padding:0 15px;border-radius:999px;font:600 14px/1 var(--f-text);font-size-adjust:.54;cursor:pointer;border:1.5px solid var(--navy);-webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,transform .15s}
+#pb .ck-btn:active{transform:scale(.97)}
+#pb .ck-btn:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#pb .ck-btn--solid{background:var(--navy);color:var(--ivory)}
+#pb .ck-btn--solid:hover{background:#22305a}
+#pb .ck-btn--line{background:transparent;color:var(--navy)}
+#pb .ck-btn--line:hover{background:rgba(20,32,57,.06)}
+#pb .ck-btn--text{border-color:transparent;background:transparent;color:var(--navy);text-decoration:underline;text-underline-offset:3px;padding:0 6px}
+#pb .ck-prefs{border-top:1px solid #e2d3c5;margin-top:10px;padding-top:10px;display:grid;gap:8px}
+#pb .ck-prefs[hidden]{display:none}
+#pb .ck-row{display:flex;gap:10px;align-items:flex-start;min-height:44px;cursor:pointer}
+#pb .ck-row input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy);flex:none}
+#pb .ck-prefs .ck-btn{justify-self:start}
+
+/* ============================================================
+   Лепкава лента „Поръчай“ (само телефон)
+   ============================================================ */
+#pb .sticky-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+  background:rgba(247,240,232,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-top:1px solid rgba(217,196,180,.9);
+  box-shadow:0 -12px 30px -18px rgba(20,32,57,.45);
+  transform:translateY(110%);transition:transform .45s var(--ease-out);
+}
+#pb .sticky-cta.is-on{transform:none}
+#pb .sticky-cta .sc-name{font-family:var(--f-display);font-size-adjust:.386;font-weight:600;font-size:18px;letter-spacing:.14em;line-height:1.1}
+#pb .sticky-cta .sc-meta{font-size:12.5px;color:#46506a;line-height:1.3}
+#pb .sticky-cta .sc-meta b{color:var(--navy);font-weight:700}
+
+/* таблет: снимката не става широка и ниска — пази формата, за да се вижда цялата кутия */
+@media (min-width:500px) and (max-width:899px){
+  #pb .hero-visual{width:min(100%,calc(min(108vw,480px) * .86));margin:52px auto 0;border-radius:16px}
+}
+
+/* ============================================================
+   Десктоп
+   ============================================================ */
+@media (min-width:900px){
+  #pb .site-header{justify-content:space-between;height:76px;padding:0 40px}
+  #pb .hdr-cta{display:inline-flex}
+  #pb .hero{display:flex;align-items:center}
+  #pb .hero-inner{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:48px;padding:84px 40px 28px;width:100%;max-width:1440px}
+  /* снимката заема почти цялата дясна половина */
+  /* ширината следва височината (до 0.86:1), за да не се реже кутията отгоре и картите отдолу */
+  #pb .hero-visual{order:2;margin-top:0;max-height:none;height:clamp(560px,calc(100vh - 112px),920px);width:min(100%,calc(clamp(560px,calc(100vh - 112px),920px) * .86));aspect-ratio:auto;justify-self:end;max-width:none;border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(230,207,160,.08)}
+  #pb .hero-visual::before{display:none}
+  #pb .hero-photo{object-position:50% 50%}
+  #pb .hero-visual::after{height:18%;background:linear-gradient(180deg,rgba(20,28,42,0),rgba(20,28,42,.35))}
+  #pb .hero-copy{order:1;text-align:left;padding:0;margin:0!important}
+  #pb .hero-ctas{flex-direction:row;justify-content:flex-start;margin-left:0;max-width:none}
+  #pb .hero-sub{font-size:18px}
+  #pb .trust{justify-content:flex-start;font-size:13.5px;gap:8px 20px}
+  #pb .sticky-cta{display:none}
+  #pb .hero-buy{align-items:flex-start;text-align:left}
+  #pb .hero-tags{justify-content:flex-start;font-size:13.5px}
+  #pb .hero-ctas .btn{flex:none;padding:0 26px}
+  #pb .bonus-list{grid-template-columns:repeat(3,1fr);padding:0 40px}
+  #pb .offer-grid{grid-template-columns:1fr 1fr;padding:0 40px}
+  #pb .plan--gift{order:0}
+  #pb .cookie{left:24px;right:auto;max-width:440px;bottom:24px}
+  #pb .sf-inner{grid-template-columns:auto 1fr;align-items:center;text-align:left}
+  #pb .sf-links{justify-content:flex-end}
+  #pb .sf-co{grid-column:1/-1}
+  #pb .pains .sec-title{margin-bottom:44px}
+  #pb .pain-list{grid-template-columns:1fr 1fr;gap:32px;padding:0 40px}
+  #pb .pain-media{border-radius:16px}
+  #pb .pain-cap{padding:30px 30px 0;width:62%}
+  #pb .final{padding-top:calc(var(--band) + 72px)!important}
+  #pb .final-inner{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:64px;align-items:center;padding:0 40px}
+  #pb .final-photo{border-radius:18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+  #pb .final-photo::after{display:none}
+  #pb .final-copy{text-align:left;padding:0}
+  #pb .final-thread{margin-left:0}
+  #pb .final-list{justify-content:start}
+  #pb .final-ctas{flex-direction:row;max-width:none;margin-left:0}
+  #pb .final .trust{justify-content:flex-start}
+}
+
+/* ============================================================
+   prefers-reduced-motion: без анимации, всичко е видимо
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  /* само движенията се изключват; смените на цвят и прозрачност остават */
+  #pb .btn:active{transform:none}
+  #pb .float{animation:none}
+  #pb .flip{transform:none!important}
+  #pb .faq-ico::before,#pb .faq-ico::after{transition:opacity .2s}
+  #pb .cookie{transition:opacity .3s}
+  /* лентата „Поръчай“ се появява и изчезва с прозрачност вместо с плъзгане */
+  #pb .sticky-cta{transform:none;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s linear .25s}
+  #pb .sticky-cta.is-on{opacity:1;visibility:visible;transition:opacity .25s}
+}
+#pb .offer .offer-trust{justify-content:center}
+
+</style>
+<div id="pb" class="no-js">
+<script>
+(function(){var c=document.getElementById("pb");c.className=c.className.replace("no-js","js");
+if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){c.classList.add("intro");
+setTimeout(function(){c.classList.remove("intro")},4000);}})();
+</script>
+<a class="skip-link" href="#main">Към съдържанието</a>
+
+<!-- Графични символи (логото, гърбът на картите, разделителят) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="coreGlow">
+      <stop offset="0" stop-color="#FFF3EA" stop-opacity=".95"/>
+      <stop offset=".25" stop-color="#E8C4B8" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#E8C4B8" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Малкото лого за хедъра -->
+    <symbol id="mark-mini" viewBox="0 0 40 20">
+      <polyline points="3,7 7,3 11,5" fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".7"/>
+      <polyline points="29,5 33,3 37,7" fill="none" stroke="currentColor" stroke-width=".8" stroke-opacity=".7"/>
+      <circle cx="3" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="3" r="1" fill="currentColor"/><circle cx="11" cy="5" r="1" fill="currentColor"/>
+      <circle cx="29" cy="5" r="1" fill="currentColor"/><circle cx="33" cy="3" r="1" fill="currentColor"/><circle cx="37" cy="7" r="1" fill="currentColor"/>
+      <path d="M4 13C10 19 14 9 20 10C26 11 30 19 36 13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M20 6.5Q20.5 9.5 23.5 10Q20.5 10.5 20 13.5Q19.5 10.5 16.5 10Q19.5 9.5 20 6.5Z" fill="#fff6ee"/>
+    </symbol>
+    <!-- Филтър за златно сияние -->
+    <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation=".7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="threadHalo"><stop offset="0" stop-color="#FFF1D6" stop-opacity=".55"/><stop offset="1" stop-color="#FFF1D6" stop-opacity="0"/></radialGradient>
+    <!-- Гърбове на картите (63×88 мм): I, II, III и специалните -->
+    <symbol id="pbs-s1" viewBox="0 0 63 88">
+<g class="pbs-dots"><circle cx="6" cy="32.81" r="0.25"/><circle cx="8.3" cy="57.63" r="0.28"/><circle cx="32.39" cy="34.05" r="0.29"/><circle cx="20.36" cy="19.11" r="0.35"/><circle cx="13.17" cy="28.82" r="0.32"/><circle cx="48.16" cy="28.96" r="0.2"/><circle cx="17.1" cy="50.12" r="0.32"/><circle cx="34.28" cy="34.72" r="0.24"/><circle cx="21.7" cy="53.77" r="0.18"/><circle cx="15.85" cy="40.56" r="0.35"/><circle cx="6.69" cy="29.05" r="0.39"/><circle cx="32.63" cy="11.81" r="0.33"/><circle cx="54.91" cy="25.23" r="0.4"/><circle cx="6.95" cy="49.05" r="0.37"/><circle cx="54.41" cy="23.21" r="0.22"/><circle cx="46.78" cy="62.88" r="0.36"/><circle cx="56.99" cy="54.03" r="0.28"/><circle cx="19.01" cy="42.93" r="0.19"/><circle cx="54.55" cy="55.89" r="0.26"/><circle cx="50.59" cy="6.08" r="0.34"/><circle cx="54.51" cy="38.99" r="0.34"/><circle cx="31.98" cy="57.18" r="0.28"/></g>
+<polyline class="pbs-ln" points="15,47 21,44 26,42 31,37 37,33 41,28"/><polyline class="pbs-ln" points="37,33 41,35"/>
+<g class="pbs-st"><circle cx="15" cy="47" r="0.75"/><circle cx="21" cy="44" r="0.75"/><circle cx="26" cy="42" r="0.75"/><circle cx="31" cy="37" r="0.75"/><circle cx="37" cy="33" r="0.75"/><circle cx="41" cy="28" r="0.75"/><circle cx="41" cy="35" r=".55"/></g>
+<path class="pbs-sp" d="M13 14.4Q13.34 16.66 15.6 17Q13.34 17.34 13 19.6Q12.66 17.34 10.4 17Q12.66 16.66 13 14.4Z"/><path class="pbs-sp" d="M46 41.6Q46.44 44.56 49.4 45Q46.44 45.44 46 48.4Q45.56 45.44 42.6 45Q45.56 44.56 46 41.6Z"/><path class="pbs-sp" d="M52 11.7Q52.17 12.83 53.3 13Q52.17 13.17 52 14.3Q51.83 13.17 50.7 13Q51.83 12.83 52 11.7Z"/><path class="pbs-sp" d="M9 56.9Q9.14 57.86 10.1 58Q9.14 58.14 9 59.1Q8.86 58.14 7.9 58Q8.86 57.86 9 56.9Z"/>
+</symbol>
+<symbol id="pbs-s2" viewBox="0 0 63 88">
+<g class="pbs-dots"><circle cx="55.02" cy="65.88" r="0.25"/><circle cx="48.62" cy="35.48" r="0.19"/><circle cx="6.63" cy="7.22" r="0.37"/><circle cx="9.99" cy="25.75" r="0.29"/><circle cx="24.72" cy="33.28" r="0.15"/><circle cx="24.85" cy="14.82" r="0.29"/><circle cx="34.29" cy="61.35" r="0.15"/><circle cx="57.87" cy="65.63" r="0.35"/><circle cx="35.08" cy="26.91" r="0.38"/><circle cx="39.53" cy="35.14" r="0.21"/><circle cx="33.31" cy="19.91" r="0.41"/><circle cx="35.31" cy="60.44" r="0.16"/><circle cx="12.76" cy="63.62" r="0.33"/><circle cx="19.85" cy="55.24" r="0.23"/><circle cx="52.34" cy="33.96" r="0.27"/><circle cx="16.72" cy="10.23" r="0.36"/><circle cx="52.03" cy="20.27" r="0.35"/><circle cx="22.71" cy="57.43" r="0.25"/><circle cx="4.05" cy="5.27" r="0.13"/><circle cx="34.65" cy="22.33" r="0.36"/><circle cx="21.43" cy="43.62" r="0.42"/><circle cx="31.11" cy="50.93" r="0.17"/><circle cx="39.95" cy="34.68" r="0.19"/><circle cx="18.57" cy="34.82" r="0.31"/><circle cx="29.25" cy="22.68" r="0.27"/><circle cx="32.02" cy="11.29" r="0.31"/><circle cx="48.9" cy="34.78" r="0.29"/><circle cx="15.76" cy="51.95" r="0.23"/><circle cx="9.74" cy="39.47" r="0.24"/><circle cx="14.85" cy="35.73" r="0.4"/><circle cx="25.66" cy="14.16" r="0.37"/><circle cx="49.86" cy="49.03" r="0.19"/><circle cx="19.54" cy="18.62" r="0.21"/><circle cx="54.51" cy="46.87" r="0.29"/><circle cx="27.23" cy="35.83" r="0.25"/><circle cx="44.82" cy="4.86" r="0.36"/><circle cx="46.99" cy="5.16" r="0.36"/><circle cx="30.74" cy="42.11" r="0.12"/><circle cx="50.46" cy="64.47" r="0.39"/><circle cx="17.66" cy="14.42" r="0.23"/><circle cx="30.15" cy="65.88" r="0.35"/><circle cx="29.82" cy="15.4" r="0.29"/><circle cx="37.24" cy="65.58" r="0.21"/><circle cx="8.66" cy="32.83" r="0.41"/><circle cx="49.79" cy="8.44" r="0.29"/><circle cx="43.84" cy="57.23" r="0.27"/><circle cx="24.02" cy="15.31" r="0.39"/><circle cx="40.23" cy="12.54" r="0.29"/><circle cx="22.91" cy="43.82" r="0.37"/><circle cx="5.5" cy="38.84" r="0.38"/><circle cx="48.44" cy="51.86" r="0.17"/><circle cx="15.55" cy="50.27" r="0.35"/><circle cx="9.31" cy="48.46" r="0.37"/><circle cx="24.81" cy="25.36" r="0.27"/><circle cx="14.73" cy="9.14" r="0.28"/><circle cx="47.46" cy="64.97" r="0.28"/><circle cx="56.46" cy="58.75" r="0.23"/><circle cx="53.84" cy="33.33" r="0.32"/><circle cx="42.31" cy="55.89" r="0.16"/><circle cx="52.02" cy="5.04" r="0.22"/><circle cx="58.47" cy="46.76" r="0.4"/><circle cx="46.89" cy="4.41" r="0.12"/><circle cx="31.88" cy="4.04" r="0.27"/><circle cx="36.72" cy="35.46" r="0.27"/><circle cx="18.18" cy="16.44" r="0.36"/><circle cx="10.37" cy="6.48" r="0.39"/><circle cx="26.22" cy="61.37" r="0.23"/><circle cx="23.2" cy="59.28" r="0.2"/><circle cx="30.06" cy="30.23" r="0.21"/><circle cx="56.87" cy="42.06" r="0.16"/></g>
+<polyline class="pbs-ln" points="11,26 17,20 24,27 29,21 34,25"/><polyline class="pbs-ln" points="24,27 22,35 30,38 36,33 34,25"/><polyline class="pbs-ln" points="30,38 42,40 48,35"/><polyline class="pbs-ln" points="42,40 52,45 45,51 37,47 30,38"/><polyline class="pbs-ln" points="37,47 28,49 18,44 22,35"/>
+<g class="pbs-st"><circle cx="11" cy="26" r="0.55"/><circle cx="17" cy="20" r="0.55"/><circle cx="24" cy="27" r="0.55"/><circle cx="29" cy="21" r="0.55"/><circle cx="34" cy="25" r="0.55"/><circle cx="22" cy="35" r="0.55"/><circle cx="30" cy="38" r="0.55"/><circle cx="36" cy="33" r="0.55"/><circle cx="42" cy="40" r="0.55"/><circle cx="48" cy="35" r="0.55"/><circle cx="52" cy="45" r="0.55"/><circle cx="45" cy="51" r="0.55"/><circle cx="37" cy="47" r="0.55"/><circle cx="28" cy="49" r="0.55"/><circle cx="18" cy="44" r="0.55"/></g>
+<g class="pbs-glow"><path class="pbs-sp" d="M17 17.6Q17.31 19.69 19.4 20Q17.31 20.31 17 22.4Q16.69 20.31 14.6 20Q16.69 19.69 17 17.6Z"/><path class="pbs-sp" d="M30 35.2Q30.36 37.64 32.8 38Q30.36 38.36 30 40.8Q29.64 38.36 27.2 38Q29.64 37.64 30 35.2Z"/><path class="pbs-sp" d="M42 37.8Q42.29 39.71 44.2 40Q42.29 40.29 42 42.2Q41.71 40.29 39.8 40Q41.71 39.71 42 37.8Z"/><path class="pbs-sp" d="M52 42.4Q52.34 44.66 54.6 45Q52.34 45.34 52 47.6Q51.66 45.34 49.4 45Q51.66 44.66 52 42.4Z"/><path class="pbs-sp" d="M24 25.4Q24.21 26.79 25.6 27Q24.21 27.21 24 28.6Q23.79 27.21 22.4 27Q23.79 26.79 24 25.4Z"/><path class="pbs-sp" d="M45 11.2Q45.23 12.77 46.8 13Q45.23 13.23 45 14.8Q44.77 13.23 43.2 13Q44.77 12.77 45 11.2Z"/><path class="pbs-sp" d="M9 48.6Q9.18 49.82 10.4 50Q9.18 50.18 9 51.4Q8.82 50.18 7.6 50Q8.82 49.82 9 48.6Z"/><path class="pbs-sp" d="M56 22.7Q56.17 23.83 57.3 24Q56.17 24.17 56 25.3Q55.83 24.17 54.7 24Q55.83 23.83 56 22.7Z"/></g>
+</symbol>
+<symbol id="pbs-s3" viewBox="0 0 63 88">
+<g class="pbs-dots"><circle cx="34" cy="42.6" r="0.3"/><circle cx="9.7" cy="12.29" r="0.15"/><circle cx="10.05" cy="54.57" r="0.31"/><circle cx="4.93" cy="35.06" r="0.23"/><circle cx="37.61" cy="62.63" r="0.15"/><circle cx="44.43" cy="57.77" r="0.35"/><circle cx="35.33" cy="11.32" r="0.24"/><circle cx="58" cy="44.68" r="0.33"/><circle cx="40.23" cy="21.51" r="0.22"/><circle cx="57.23" cy="42.49" r="0.28"/><circle cx="31.34" cy="35.41" r="0.32"/><circle cx="20.05" cy="28.07" r="0.34"/><circle cx="9.12" cy="33.01" r="0.3"/><circle cx="44.31" cy="39.56" r="0.34"/><circle cx="22.62" cy="32.67" r="0.38"/><circle cx="10.89" cy="12" r="0.25"/><circle cx="30.88" cy="54.47" r="0.24"/><circle cx="29.81" cy="47.33" r="0.33"/><circle cx="50.6" cy="8.49" r="0.21"/><circle cx="54.35" cy="18.56" r="0.19"/><circle cx="7.97" cy="57.38" r="0.14"/><circle cx="47.62" cy="28.16" r="0.24"/><circle cx="39.93" cy="4.91" r="0.38"/><circle cx="25.58" cy="8.2" r="0.22"/><circle cx="33.54" cy="8.02" r="0.31"/><circle cx="19.12" cy="30.05" r="0.31"/><circle cx="50.83" cy="44.57" r="0.22"/><circle cx="47.01" cy="63.45" r="0.33"/><circle cx="10.69" cy="14.2" r="0.12"/><circle cx="8" cy="4.47" r="0.15"/><circle cx="55.3" cy="45.6" r="0.32"/><circle cx="19.61" cy="43.32" r="0.12"/><circle cx="58.35" cy="19.06" r="0.34"/><circle cx="46.7" cy="52.74" r="0.34"/><circle cx="26.36" cy="20.67" r="0.37"/><circle cx="39.89" cy="8.63" r="0.2"/><circle cx="52.56" cy="6.9" r="0.25"/><circle cx="52.35" cy="53.22" r="0.38"/><circle cx="37.71" cy="17.24" r="0.34"/><circle cx="7.84" cy="30.82" r="0.32"/><circle cx="44.44" cy="65.02" r="0.2"/><circle cx="24.57" cy="19.09" r="0.37"/><circle cx="17.73" cy="53.76" r="0.38"/><circle cx="8.57" cy="64.47" r="0.15"/><circle cx="34.09" cy="29.54" r="0.15"/><circle cx="11.8" cy="49.29" r="0.27"/><circle cx="27.51" cy="41.7" r="0.34"/><circle cx="45.97" cy="63.61" r="0.19"/><circle cx="34.61" cy="19.86" r="0.13"/><circle cx="43.59" cy="60.51" r="0.3"/><circle cx="12" cy="14.57" r="0.3"/><circle cx="23.55" cy="34.55" r="0.3"/><circle cx="38.77" cy="57.05" r="0.39"/><circle cx="5" cy="29.92" r="0.21"/><circle cx="12.42" cy="27.94" r="0.21"/></g>
+<polyline class="pbs-ln" points="8,22 13,18 19,23 16,30 23,34 28,29"/><polyline class="pbs-ln" points="19,23 24,18"/><polyline class="pbs-ln" points="40,50 46,47 52,52 49,58 56,60 43,57"/><polyline class="pbs-ln" points="46,47 47,41"/>
+<g class="pbs-st"><circle cx="8" cy="22" r="0.55"/><circle cx="13" cy="18" r="0.55"/><circle cx="19" cy="23" r="0.55"/><circle cx="16" cy="30" r="0.55"/><circle cx="23" cy="34" r="0.55"/><circle cx="28" cy="29" r="0.55"/><circle cx="40" cy="50" r="0.55"/><circle cx="46" cy="47" r="0.55"/><circle cx="52" cy="52" r="0.55"/><circle cx="49" cy="58" r="0.55"/><circle cx="56" cy="60" r="0.55"/><circle cx="43" cy="57" r="0.55"/><circle cx="24" cy="18" r=".45"/><circle cx="47" cy="41" r=".45"/></g>
+<path class="pbs-thread" d="M40 3C34 12 45 21 38 31C34.5 36 34 40 36 42.5C39.5 46 46 52 43.5 66"/>
+<circle class="pbs-halo" cx="36" cy="42.5" r="7"/>
+<g class="pbs-glow"><path class="pbs-sp pbs-core" d="M36 38.9Q36.47 42.03 39.6 42.5Q36.47 42.97 36 46.1Q35.53 42.97 32.4 42.5Q35.53 42.03 36 38.9Z"/><path class="pbs-sp" d="M14 59.8Q14.29 61.71 16.2 62Q14.29 62.29 14 64.2Q13.71 62.29 11.8 62Q13.71 61.71 14 59.8Z"/><path class="pbs-sp" d="M52 28.4Q52.21 29.79 53.6 30Q52.21 30.21 52 31.6Q51.79 30.21 50.4 30Q51.79 29.79 52 28.4Z"/><path class="pbs-sp" d="M10 38.8Q10.16 39.84 11.2 40Q10.16 40.16 10 41.2Q9.84 40.16 8.8 40Q9.84 39.84 10 38.8Z"/><path class="pbs-sp" d="M56 8.6Q56.18 9.82 57.4 10Q56.18 10.18 56 11.4Q55.82 10.18 54.6 10Q55.82 9.82 56 8.6Z"/></g>
+</symbol>
+<symbol id="pbs-sp" viewBox="0 0 63 88">
+<rect class="pbs-frame" x="4" y="4" width="55" height="80" rx="3"/>
+<rect class="pbs-frame pbs-frame--thin" x="6" y="6" width="51" height="76" rx="2.2"/>
+<path class="pbs-thread" d="M17 40C23 40 27 32 31.5 32C36 32 40 40 46 40"/>
+<g class="pbs-st"><circle cx="17" cy="40" r=".7"/><circle cx="46" cy="40" r=".7"/></g>
+<path class="pbs-sp" d="M31.5 29Q31.89 31.61 34.5 32Q31.89 32.39 31.5 35Q31.11 32.39 28.5 32Q31.11 31.61 31.5 29Z"/><path class="pbs-sp" d="M11 9.7Q11.17 10.83 12.3 11Q11.17 11.17 11 12.3Q10.83 11.17 9.7 11Q10.83 10.83 11 9.7Z"/><path class="pbs-sp" d="M52 9.7Q52.17 10.83 53.3 11Q52.17 11.17 52 12.3Q51.83 11.17 50.7 11Q51.83 10.83 52 9.7Z"/>
+</symbol>
+    <!-- Иконки -->
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5"/><path d="M12 9c-1.5-3.5-5.5-4.5-6-2s3 2 6 2c3 0 6.5.5 6-2s-4.5-1.5-6 2z"/></g></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.4 7.5 9.9 4.4-1.5 7.5-5.3 7.5-9.9V5.6z"/><path d="m8.6 12.2 2.4 2.4 4.6-4.8"/></g></symbol>
+    <symbol id="i-parcel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.2 20.5 7M12 11.2v10M7.8 4.9l8.4 4.2"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <!-- Разделител: линия със звезда -->
+    <symbol id="rule" viewBox="0 0 100 10">
+      <path d="M0 5H43M57 5H100" stroke="currentColor" stroke-width=".6"/>
+      <path d="M50 1Q50.5 4.5 54 5Q50.5 5.5 50 9Q49.5 5.5 46 5Q49.5 4.5 50 1Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <a class="brand" href="#main" aria-label="ПО-БЛИЗО — към началото">
+    <svg class="brand-mark" viewBox="0 0 40 20" aria-hidden="true"><use href="#mark-mini"/></svg>
+    <span class="brand-word">ПО-БЛИЗО</span>
+  </a>
+  <a class="btn btn--primary btn--sm hdr-cta" href="#oferta" data-checkout="basic">Поръчай</a>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1 · HERO ============ -->
+  <section class="hero" id="nachalo" data-theme="dark" aria-labelledby="hero-title">
+    <div class="hero-inner">
+
+      <div class="hero-visual">
+        <img class="hero-photo"
+             src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/box-hero-800.webp"
+             srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/box-hero-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/box-hero-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/box-hero-1122.webp 1122w"
+             sizes="(min-width: 900px) 44vw, 100vw"
+             width="1122" height="1402" fetchpriority="high" decoding="async"
+             alt="Кутията ПО-БЛИЗО с два профила от съзвездия, свързани със светла нишка, и трите тестета карти — I · Първите моменти, II · Какво се промени, III · Какво искаме да запазим — на мраморна маса във вечерна светлина">
+        <!-- анимираното начало: нощта, в която съзвездията се свързват и „кацат“ върху кутията -->
+        <div class="hero-night" aria-hidden="true">
+          <svg class="hero-sky" viewBox="0 14 360 196"><g class="field"><circle class="fs" cx="8" cy="190.2" r="0.76"/><circle class="fs" cx="121.3" cy="156.4" r="0.99"/><circle class="fs" cx="243.5" cy="133.2" r="0.72"/><circle class="fs" cx="26.5" cy="142.8" r="0.92"/><circle class="fs" cx="184.5" cy="190.6" r="1.12"/><circle class="fs" cx="229.5" cy="121.5" r="1.32"/><circle class="fs" cx="136.1" cy="73.1" r="0.8"/><circle class="fs" cx="153" cy="44.6" r="1.32"/><circle class="fs" cx="26.9" cy="79.1" r="0.81"/><circle class="fs" cx="190.9" cy="128.8" r="0.71"/><circle class="fs" cx="319.8" cy="97.6" r="1.07"/><circle class="fs" cx="60.8" cy="21.6" r="0.7"/><circle class="fs" cx="212" cy="33.6" r="1.3"/><circle class="fs" cx="314.4" cy="183" r="1.19"/><circle class="fs" cx="102.7" cy="8.1" r="0.72"/><circle class="fs" cx="34.2" cy="6.3" r="1.06"/><circle class="fs" cx="244.5" cy="53.6" r="0.71"/><circle class="fs" cx="176.3" cy="6.6" r="1.32"/><circle class="fs" cx="317.6" cy="43.6" r="1.01"/><circle class="fs" cx="179.4" cy="12.5" r="0.6"/><circle class="fs" cx="315.2" cy="13.4" r="1.29"/><circle class="fs" cx="304.3" cy="204.5" r="1.36"/><circle class="fs" cx="88.8" cy="87" r="1"/><circle class="fs" cx="76.3" cy="68.3" r="1.39"/><circle class="fs" cx="225.5" cy="180.4" r="0.68"/><circle class="fs" cx="199.7" cy="160.3" r="1.35"/><circle class="fs" cx="173.8" cy="43.4" r="0.9"/><circle class="fs" cx="201.2" cy="107.3" r="1.18"/><circle class="fs" cx="273.9" cy="170.6" r="1.32"/><circle class="fs" cx="242.2" cy="197.8" r="0.52"/><circle class="fs" cx="317" cy="13.4" r="0.62"/><circle class="fs" cx="35.6" cy="27.6" r="0.58"/><circle class="fs" cx="11.3" cy="127" r="1.35"/><circle class="fs" cx="349.9" cy="90.5" r="1.11"/><path class="sp" d="M36 25Q36.6 29.4 41 30Q36.6 30.6 36 35Q35.4 30.6 31 30Q35.4 29.4 36 25Z"/><path class="sp" d="M338 146Q338.48 149.52 342 150Q338.48 150.48 338 154Q337.52 150.48 334 150Q337.52 149.52 338 146Z"/><path class="sp" d="M18 156.5Q18.42 159.58 21.5 160Q18.42 160.42 18 163.5Q17.58 160.42 14.5 160Q17.58 159.58 18 156.5Z"/><path class="sp" d="M300 13Q300.36 15.64 303 16Q300.36 16.36 300 19Q299.64 16.36 297 16Q299.64 15.64 300 13Z"/></g><g class="sky-l"><g class="lns"><polyline class="ln" pathLength="1" points="64,40 92,26 122,34 138,56 141,74 139,82 143,88 154,102 145,108 149,115 144,120 148,126 143,138 127,147 122,162 120,186"/></g><g class="sts"><circle class="st" cx="64" cy="40" r="1.35"/><circle class="st st--b" cx="92" cy="26" r="2.1"/><circle class="st" cx="122" cy="34" r="1.35"/><circle class="st" cx="138" cy="56" r="1.35"/><circle class="st" cx="141" cy="74" r="1.35"/><circle class="st" cx="139" cy="82" r="1.35"/><circle class="st" cx="143" cy="88" r="1.35"/><circle class="st st--b" cx="154" cy="102" r="2.1"/><circle class="st" cx="145" cy="108" r="1.35"/><circle class="st" cx="149" cy="115" r="1.35"/><circle class="st" cx="144" cy="120" r="1.35"/><circle class="st" cx="148" cy="126" r="1.35"/><circle class="st" cx="143" cy="138" r="1.35"/><circle class="st" cx="127" cy="147" r="1.35"/><circle class="st" cx="122" cy="162" r="1.35"/><circle class="st" cx="120" cy="186" r="1.35"/><circle class="st" cx="54" cy="66" r="1.35"/><circle class="st" cx="58" cy="96" r="1.35"/><circle class="st" cx="70" cy="120" r="1.35"/><circle class="st" cx="84" cy="140" r="1.35"/><circle class="st" cx="82" cy="186" r="1.35"/><circle class="st" cx="90" cy="96" r="1.35"/><circle class="st" cx="120" cy="100" r="1.35"/><circle class="st st--b" cx="128" cy="82" r="2.1"/><circle class="st" cx="104" cy="132" r="1.35"/></g></g><g class="sky-r"><g class="lns"><polyline class="ln" pathLength="1" points="268,24 240,32 223,54 219,72 221,82 217,89 208,101 215,107 212,114 216,119 212,125 217,136 232,146 238,162 240,186"/><polyline class="ln" pathLength="1" points="268,24 296,36 312,58 318,88 326,118 320,148 332,176 322,204"/><polyline class="ln" pathLength="1" points="300,70 306,110 298,150 306,192"/></g><g class="sts"><circle class="st" cx="268" cy="24" r="1.35"/><circle class="st" cx="240" cy="32" r="1.35"/><circle class="st" cx="223" cy="54" r="1.35"/><circle class="st" cx="219" cy="72" r="1.35"/><circle class="st" cx="221" cy="82" r="1.35"/><circle class="st" cx="217" cy="89" r="1.35"/><circle class="st st--b" cx="208" cy="101" r="2.1"/><circle class="st" cx="215" cy="107" r="1.35"/><circle class="st" cx="212" cy="114" r="1.35"/><circle class="st" cx="216" cy="119" r="1.35"/><circle class="st" cx="212" cy="125" r="1.35"/><circle class="st" cx="217" cy="136" r="1.35"/><circle class="st" cx="232" cy="146" r="1.35"/><circle class="st" cx="238" cy="162" r="1.35"/><circle class="st" cx="240" cy="186" r="1.35"/><circle class="st" cx="296" cy="36" r="1.35"/><circle class="st st--b" cx="312" cy="58" r="2.1"/><circle class="st" cx="318" cy="88" r="1.35"/><circle class="st st--b" cx="326" cy="118" r="2.1"/><circle class="st" cx="320" cy="148" r="1.35"/><circle class="st" cx="332" cy="176" r="1.35"/><circle class="st" cx="322" cy="204" r="1.35"/><circle class="st" cx="300" cy="70" r="1.35"/><circle class="st" cx="306" cy="110" r="1.35"/><circle class="st" cx="298" cy="150" r="1.35"/><circle class="st" cx="306" cy="192" r="1.35"/><circle class="st st--b" cx="232" cy="82" r="2.1"/><circle class="st" cx="242" cy="100" r="1.35"/><circle class="st" cx="270" cy="96" r="1.35"/></g></g><path class="thread" pathLength="1" d="M126 170C150 170 164 140 180 140C196 140 212 176 238 178"/><g class="core"><circle class="glow" cx="180" cy="140" r="22"/><path class="sp core-sp" d="M180 131Q181.08 138.92 189 140Q181.08 141.08 180 149Q178.92 141.08 171 140Q178.92 138.92 180 131Z"/><circle class="core-dot" cx="180" cy="140" r="2.6"/></g><circle class="st st--b" cx="126" cy="170" r="2.1"/><circle class="st st--b" cx="238" cy="178" r="2.1"/></svg>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Карти за двойки · 3 нива на близост</p>
+        <h1 id="hero-title">Една вечер седмично, в която отново <em>наистина</em> си говорите.</h1>
+        <p class="hero-sub">От леко начало до разговор, който ви сближава.</p>
+        <div class="hero-buy" data-hide-sticky>
+          <div class="hero-ctas">
+            <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+            <a class="btn btn--ghost" href="#opitai">Виж картите</a>
+          </div>
+          <ul class="hero-tags" aria-label="Гаранция, плащане и подаръци">
+            <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>30 дни гаранция</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-parcel"/></svg>Наложен платеж</li>
+            <li><a href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>3 подаръка ↓</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Временни секции: показват ритъма светло/тъмно. Съдържанието идва в следващите стъпки. -->
+  <!-- ============ 2 · „Познато ли ти е?“ ============ -->
+  <section class="sec pains" id="poznato" data-theme="light" aria-labelledby="poznato-title">
+    <h2 class="sec-title" id="poznato-title">Познато ли ти е?</h2>
+    <ol class="pain-list">
+      <li class="pain">
+        <figure class="pain-fig">
+          <div class="pain-media"><img class="pain-img" src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-1-sofa-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-1-sofa-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-1-sofa-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-1-sofa-1122.webp 1122w" sizes="(min-width: 900px) 540px, 100vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Жена и мъж седят в двата края на светъл диван вечер и всеки гледа в своя телефон"></div>
+          <figcaption class="pain-cap">
+            <span class="pain-n" aria-hidden="true">01</span>
+            <h3 class="pain-title">Вечерта е в телефоните.</h3>
+            <p class="pain-text">Седите заедно, но всеки е в своя екран.</p>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pain">
+        <figure class="pain-fig">
+          <div class="pain-media"><img class="pain-img" src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-2-kitchen-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-2-kitchen-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-2-kitchen-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-2-kitchen-1122.webp 1122w" sizes="(min-width: 900px) 540px, 100vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Мъж работи на лаптоп на кухненската маса, а жена стои до плота с чаша в ръка и го гледа"></div>
+          <figcaption class="pain-cap">
+            <span class="pain-n" aria-hidden="true">02</span>
+            <h3 class="pain-title">„Как мина денят?“ — „Добре.“</h3>
+            <p class="pain-text">И разговорът свършва дотук.</p>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pain">
+        <figure class="pain-fig">
+          <div class="pain-media"><img class="pain-img" src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-3-dinner-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-3-dinner-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-3-dinner-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-3-dinner-1050.webp 1050w" sizes="(min-width: 900px) 540px, 100vw" width="1050" height="1312" loading="lazy" decoding="async" alt="Жена и мъж вечерят мълчаливо на кръгла дървена маса — тя гледа в чинията, той гледа встрани"></div>
+          <figcaption class="pain-cap">
+            <span class="pain-n" aria-hidden="true">03</span>
+            <h3 class="pain-title">Вечеря в тишина.</h3>
+            <p class="pain-text">На една маса, но всеки е в мислите си.</p>
+          </figcaption>
+        </figure>
+      </li>
+      <li class="pain">
+        <figure class="pain-fig">
+          <div class="pain-media"><img class="pain-img" src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-4-window-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-4-window-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-4-window-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-4-window-1122.webp 1122w" sizes="(min-width: 900px) 540px, 100vw" width="1122" height="1402" loading="lazy" decoding="async" alt="Мъж и жена стоят един до друг до прозореца с нощния град, но гледат в различни посоки"></div>
+          <figcaption class="pain-cap">
+            <span class="pain-n" aria-hidden="true">04</span>
+            <h3 class="pain-title">Един до друг, но далеч.</h3>
+            <p class="pain-text">Кога за последно говорихте за мечти?</p>
+          </figcaption>
+        </figure>
+      </li>
+    </ol>
+    <div class="pain-close">
+      <p>Не ви трябва още време.<br><em>Трябва ви повод.</em></p>
+      <svg class="close-thread" viewBox="0 0 240 40" aria-hidden="true">
+        <path class="ct-line" pathLength="1" d="M8 32C60 32 92 10 120 10C148 10 180 32 232 32"/>
+        <circle class="ct-dot" cx="8" cy="32" r="2"/><circle class="ct-dot" cx="232" cy="32" r="2"/>
+        <path class="ct-star" d="M120 3Q121 9 127 10Q121 11 120 17Q119 11 113 10Q119 9 120 3Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ 3 · „Отвори кутията“ ============ -->
+  <section class="sec unbox" id="kutiyata" data-theme="light" aria-labelledby="kutiyata-title">
+    <div class="unbox-pin">
+      <h2 class="sec-title" id="kutiyata-title">Отвори кутията</h2>
+      <div class="unbox-stage">
+        <div class="piles">
+          <div class="pile">
+            <div class="pile-cards"><div class="fly" style="--dx:-3px;--dy:4px;--r:-3deg"><div class="pb-card pb-card--s1"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div></div><div class="fly" style="--dx:3px;--dy:2px;--r:2deg"><div class="pb-card pb-card--s1"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div></div><div class="fly" style="--dx:-1px;--dy:-1px;--r:-1deg"><div class="pb-card pb-card--s1"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div></div><div class="fly" style="--dx:0px;--dy:-4px;--r:0.5deg"><div class="pb-card pb-card--s1"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div></div></div>
+            <p class="pile-lbl">I · Първите моменти</p>
+          </div>
+          <div class="pile">
+            <div class="pile-cards"><div class="unbox-box" aria-hidden="true"><div class="box-stage"><div class="box3d"><div class="box-shadow"></div>
+              <div class="cuboid base"><div class="face f-back"></div><div class="face f-left"></div><div class="face f-right"></div><div class="face f-front"></div>
+                <div class="face f-top"><div class="pb-card pb-card--s1"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div></div></div>
+              <div class="cuboid lid"><div class="face f-back"></div><div class="face f-left"></div><div class="face f-right"></div><div class="face f-front"></div><div class="face f-top"></div></div>
+            </div></div></div><div class="fly" style="--dx:-3px;--dy:4px;--r:-3deg"><div class="pb-card pb-card--s2"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg></div></div><div class="fly" style="--dx:3px;--dy:2px;--r:2deg"><div class="pb-card pb-card--s2"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg></div></div><div class="fly" style="--dx:-1px;--dy:-1px;--r:-1deg"><div class="pb-card pb-card--s2"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg></div></div><div class="fly" style="--dx:0px;--dy:-4px;--r:0.5deg"><div class="pb-card pb-card--s2"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg></div></div></div>
+            <p class="pile-lbl">II · Какво се промени</p>
+          </div>
+          <div class="pile">
+            <div class="pile-cards"><div class="fly" style="--dx:-3px;--dy:4px;--r:-3deg"><div class="pb-card pb-card--s3"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg></div></div><div class="fly" style="--dx:3px;--dy:2px;--r:2deg"><div class="pb-card pb-card--s3"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg></div></div><div class="fly" style="--dx:-1px;--dy:-1px;--r:-1deg"><div class="pb-card pb-card--s3"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg></div></div><div class="fly" style="--dx:0px;--dy:-4px;--r:0.5deg"><div class="pb-card pb-card--s3"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg></div></div></div>
+            <p class="pile-lbl">III · Какво искаме да запазим</p>
+          </div>
+        </div>
+      </div>
+      <div class="unbox-sum">
+        <p class="us-big">52 карти · 15 вечери</p>
+        <p class="us-small">Плюс 7 специални карти: карти-спомен за писане, „Пропускам“ и ритуал за начало на вечерта.</p>
+        <a class="btn btn--outline" href="#opitai">Виж картите</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · „Пътеката на спомена“ ============ -->
+  <section class="sec pateka" id="pateka" data-theme="light" aria-labelledby="pateka-title">
+    <div class="pateka-head">
+      <h2 class="sec-title" id="pateka-title">Пътеката на спомена</h2>
+      <p class="pateka-sub">Една вечер. Една пътека. Три стъпки.</p>
+      <p class="pateka-lead">Изтеглете по една карта от всяка купчинка — първо спомен, после какво се промени, накрая какво искате да запазите.</p>
+    </div>
+    <div class="path">
+      <svg class="path-svg" aria-hidden="true" preserveAspectRatio="none"><path class="path-future"/><path class="path-thread" pathLength="1"/></svg>
+      <ol class="stops">
+        <li class="stop">
+          <div class="stop-card pb-card pb-card--s1" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg></div>
+          <div class="stop-text">
+            <h3 class="sp-t">I · Първите моменти</h3>
+            <p class="sp-d">Започвате от онова, което ви е събрало. Не от проблем, не от „трябва да поговорим“, а от спомен, на който и двамата се усмихвате. Още в първите минути се връща усещането, че сте „ние“ и разговорът тръгва сам.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="stop-card pb-card pb-card--s2" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg></div>
+          <div class="stop-text">
+            <h3 class="sp-t">II · Какво се промени</h3>
+            <p class="sp-d">После поглеждате как сте се променили с годините. Картите ви дават думи за рутината, умората и нуждите, без обвинения и без спор. Казвате неща, които отдавна носите, така че другият да може наистина да ги чуе.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <div class="stop-card pb-card pb-card--s3" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg></div>
+          <div class="stop-text">
+            <h3 class="sp-t">III · Какво искаме да запазим</h3>
+            <p class="sp-d">Накрая избирате какво искате да остане. Разговорът спира да бъде само споделяне и става общо решение. Вечерта завършва с едно малко действие и с усещането, че отново вървите в една посока.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <p class="pateka-sum">Три стъпки. Около 40 минути. Повтаряте ги всяка седмица, докато близостта отново стане навик.</p>
+    <div class="buy buy--mid" data-hide-sticky>
+      <p class="buy-price">29,90&nbsp;€</p>
+      <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="buy-gifts">+ 3 подаръка на стойност <span class="gv">18&nbsp;€</span> — включени в&nbsp;първото издание</p>
+      <a class="buy-link" href="#bonusi"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Виж 3-те подаръка ↓</a>
+      <div class="guarantee-card">
+        <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p><b>30 дни гаранция — изпробвайте ги вкъщи.</b> Ако до 30 дни картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · „Опитай 3 карти“ — мини вечер ============ -->
+  <section class="sec try" id="opitai" data-theme="light" aria-labelledby="opitai-title">
+    <h2 class="sec-title" id="opitai-title">Опитай 3 карти</h2>
+    <p class="try-rule">Единият чете въпроса, другият отговаря. Който е чел, казва със свои думи какво е чул. После сменяте ролите. Накрая правите действието заедно.</p>
+    <div class="deck" aria-roledescription="тесте">
+      <p class="deck-hint">Докосни картата, за да я обърнеш.</p>
+      <div class="deck-nav">
+        <button type="button" class="deck-prev" disabled>← Предишна</button>
+        <button type="button" class="btn btn--outline deck-next">Следваща карта →</button>
+      </div>
+      <ol class="deck-cards">
+        <li class="flip is-active" data-i="0">
+          <button class="flip-btn" type="button" aria-pressed="false" aria-label="Карта 1 от 3, I · Първите моменти. Докосни, за да я обърнеш.">
+            <span class="flip-inner">
+              <span class="fc fc-back pb-card pb-card--s1" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s1"/></svg><span class="lbl">I · Първите моменти</span></span>
+              <span class="fc fc-front fc--s1">
+                <span class="fc-stage">I · Първите моменти</span>
+                <span class="fc-q">Какво забеляза първо в&nbsp;мен — и&nbsp;какво още забелязваш днес?</span>
+                <span class="fc-act"><b>Действие</b>Всеки казва по едно нещо, което другият прави и което още го трогва.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="flip" data-i="1">
+          <button class="flip-btn" type="button" aria-pressed="false" aria-label="Карта 2 от 3, II · Какво се промени. Докосни, за да я обърнеш.">
+            <span class="flip-inner">
+              <span class="fc fc-back pb-card pb-card--s2" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s2"/></svg><span class="lbl">II · Какво се промени</span></span>
+              <span class="fc fc-front fc--s2">
+                <span class="fc-stage">II · Какво се промени</span>
+                <span class="fc-q">Кое в мен се е променило за добро, откакто сме заедно?</span>
+                <span class="fc-act"><b>Действие</b>Напишете си по една дума за промяната и си ги разменете.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+        <li class="flip" data-i="2">
+          <button class="flip-btn" type="button" aria-pressed="false" aria-label="Карта 3 от 3, III · Какво искаме да запазим. Докосни, за да я обърнеш.">
+            <span class="flip-inner">
+              <span class="fc fc-back pb-card pb-card--s3" aria-hidden="true"><svg viewBox="0 0 63 88"><use href="#pbs-s3"/></svg><span class="lbl">III · Какво искаме да запазим</span></span>
+              <span class="fc fc-front fc--s3">
+                <span class="fc-stage">III · Какво искаме да запазим</span>
+                <span class="fc-q">Ако след 10 години си спомним тази вечер, какво искаш да сме запазили?</span>
+                <span class="fc-act"><b>Действие</b>Запишете го на карта-спомен и я сложете в кутията.</span>
+              </span>
+            </span>
+          </button>
+        </li>
+      </ol>
+      <p class="deck-step" aria-live="polite"><span class="ds-n">1</span> от 3</p>
+      <div class="deck-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+    <div class="try-end" data-hide-sticky hidden>
+      <p class="te-big">Това беше една вечер.<br>В кутията ви чакат още 14.</p>
+      <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+    </div>
+  </section>
+
+  <!-- ============ Бонуси ============ -->
+  <section class="sec bonusi" id="bonusi" data-theme="light" aria-labelledby="bonusi-title">
+    <div class="bonusi-head">
+      <p class="bonusi-kicker"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Бонусите са включени в&nbsp;първото издание</p>
+      <h2 class="sec-title" id="bonusi-title">Твоето тесте идва с&nbsp;3&nbsp;подаръка</h2>
+      <p class="bonusi-sub">Един физически подарък в кутията и два PDF-а, които правят първата крачка лесна — без допълнително заплащане.</p>
+    </div>
+    <div class="bonus-list">
+      <article class="bonus" aria-labelledby="bn1-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">Физически подарък</span></div>
+        <figure class="bn-media"><img src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/bonus-1-pokana-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/bonus-1-pokana-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/bonus-1-pokana-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/bonus-1-pokana-1122.webp 1122w" sizes="(min-width: 900px) 360px, 92vw" loading="lazy" decoding="async" alt="Картичката „Покана за нашата вечер“ в бежов плик със сатенена лента, пред кутията ПО-БЛИЗО"></figure>
+        <h3 class="bn-title" id="bn1-t">Покана за нашата вечер</h3>
+        <p class="bn-text">Красива картичка в кутията, с която да поканиш партньора си на първата вечер по пътеката. Ако ви е по-лесно с няколко думи на телефона, вътре има и 5 готови съобщения — избираш едно и го изпращаш.</p>
+        <p class="bn-who"><b>За теб, ако</b> …се притесняваш, че той няма да иска.</p>
+        <p class="bn-value">Стойност: <s>4&nbsp;€</s> · <b>Подарък</b></p>
+      </article>
+      <article class="bonus" aria-labelledby="bn2-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF наръчник</span></div>
+        <figure class="bn-media"><img src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-2-ujutna-vecher-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-2-ujutna-vecher-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-2-ujutna-vecher-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-2-ujutna-vecher-1122.webp 1122w" sizes="(min-width: 900px) 360px, 92vw" width="1122" height="841" loading="lazy" decoding="async" alt="Таблет с PDF наръчника „Уютна вечер, не терапия“ до кутията с карти ПО-БЛИЗО"></figure>
+        <h3 class="bn-title" id="bn2-t">Уютна вечер, не терапия</h3>
+        <p class="bn-text">Всичко, за да започне първата вечер с усмивка: малко светлина, телефоните настрани, три лесни начала и спокоен изход, ако темата натежи.</p>
+        <p class="bn-who"><b>За теб, ако</b> …партньорът ти не обича „сериозни разговори“.</p>
+        <p class="bn-value">Стойност: <s>9&nbsp;€</s> · <b>Подарък</b></p>
+      </article>
+      <article class="bonus" aria-labelledby="bn3-t">
+        <div class="bn-top"><span class="bn-pill"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Подарък</span><span class="bn-kind">PDF за печат</span></div>
+        <figure class="bn-media"><img src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-3-kalendar-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-3-kalendar-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-3-kalendar-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/assets/img/bonus-3-kalendar-1122.webp 1122w" sizes="(min-width: 900px) 360px, 92vw" width="1122" height="842" loading="lazy" decoding="async" alt="Лист „Нашите 15 вечери“ на вратата на хладилника, с отметнати шест вечери и думи до тях"></figure>
+        <h3 class="bn-title" id="bn3-t">Нашите 15 вечери</h3>
+        <p class="bn-sub">лист за хладилника</p>
+        <p class="bn-text">Разпечатвате го и го закачате на хладилника. След всяка вечер отмятате полето и записвате с една дума какво сте решили да запазите — така тестето не остава в шкафа, а става ваш седмичен навик.</p>
+        <p class="bn-who"><b>За теб, ако</b> …се страхуваш, че ще го ползвате веднъж и ще го забравите.</p>
+        <p class="bn-value">Стойност: <s>5&nbsp;€</s> · <b>Подарък</b></p>
+      </article>
+    </div>
+    <p class="bonusi-total">Общо 18&nbsp;€ в подаръци — включени безплатно с всяко тесте.</p>
+  </section>
+
+  <!-- ============ 9 · Офертата ============ -->
+  <section class="sec offer" id="oferta" data-theme="dark" data-hide-sticky aria-labelledby="oferta-title">
+    <div class="offer-head">
+      <h2 class="sec-title" id="oferta-title">Изберете как да започне вашата пътека</h2>
+      <p class="offer-sub">Едно тесте. 15 вечери. Една година спомени, които сами ще напишете.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="plan plan--basic" aria-labelledby="plan-basic-t">
+        <h3 class="plan-name" id="plan-basic-t">Основно издание</h3>
+        <p class="plan-price">29,90&nbsp;€</p>
+        <ul class="plan-list">
+          <li>Тестето „По-близо“ — 52 карти в твърда кутия</li>
+          <li>3 подаръка на стойност 18&nbsp;€: „Покана за нашата вечер“ · „Уютна вечер, не терапия“ · „Нашите 15 вечери“</li>
+          <li>Доставка по тарифа на куриера</li>
+        </ul>
+        <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+      </article>
+      <article class="plan plan--gift" aria-labelledby="plan-gift-t">
+        <p class="plan-tag">Подходящо за подарък</p>
+        <h3 class="plan-name" id="plan-gift-t">Подаръчно издание</h3>
+        <p class="plan-price">39,90&nbsp;€</p>
+        <ul class="plan-list">
+          <li>Всичко от основното издание</li>
+          <li>Магнитна подаръчна кутия със сатенена лента</li>
+          <li>Плик за картите-спомен</li>
+          <li>Картичка за лично послание</li>
+          <li>Безплатна доставка</li>
+        </ul>
+        <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="gift">Поръчай подаръчно <span class="price-sep">—</span> 39,90&nbsp;€</a>
+      </article>
+    </div>
+    <ul class="trust offer-trust" aria-label="Плащане, доставка и гаранция">
+      <li>Наложен платеж</li>
+      <li>Преглед преди плащане</li>
+      <li>Доставка 1–3 работни дни</li>
+      <li>30 дни гаранция</li>
+    </ul>
+    <div class="guarantee-card guarantee-card--offer">
+      <svg class="i gc-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+      <p><b>30 дни гаранция.</b> Ако до 30 дни от получаването картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p>
+    </div>
+  </section>
+
+  <!-- ============ 11 · ЧЗВ ============ -->
+  <section class="sec faq" id="faq" data-theme="light" aria-labelledby="faq-title">
+    <h2 class="sec-title" id="faq-title">Въпроси, които си задавате</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a1" id="faq-q1"><span>За кого са картите?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a1"><div class="faq-a-in"><p>За двойки, които искат една вечер седмично да си говорят истински, а не само „как мина денят“. Подходящи са и ако сте заедно от няколко месеца, и ако сте заедно от много години.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span>Заедно сме от скоро. Ще ни свършат ли работа?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a2"><div class="faq-a-in"><p>Да. Въпросите са написани така, че да имат отговор на всеки етап от връзката — и в началото, и след години заедно. Колкото по-скоро е било началото, толкова по-ярко го помните.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span>Партньорът ми не обича „сериозни разговори“.</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a3"><div class="faq-a-in"><p>Затова картите не са терапия. Всяка карта е малка игра: ще се смеете, ще се закачате и ще си прошепнете неща, които иначе не казвате на глас. А с картичката-покана в кутията и 5-те готови съобщения първата стъпка е лесна — дори с едно съобщение.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span>Колко време отнема една вечер?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a4"><div class="faq-a-in"><p>Около 40 минути: три карти, по една от всеки етап. Няма часовник — ако разговорът потръгне, продължавате.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span>Какво ако разговорът натежи?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a5"><div class="faq-a-in"><p>Всеки може да пропусне карта без обяснение — затова в тестето има две карти „Пропускам“. Правилата са прости: без телефони, без осъждане, едно малко действие накрая. А в „Уютна вечер, не терапия“ ще намерите как спокойно да смените темата.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span>Какво става след 15-те вечери?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a6"><div class="faq-a-in"><p>Можете да минете пътеката отново след няколко месеца. Отговорите ще са различни, защото и вие ще сте различни. А картите-спомен, които сте написали, остават в кутията.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span>Как плащам и кога пристига?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a7"><div class="faq-a-in"><p>С наложен платеж, с преглед преди плащане. Доставка с Еконт или Спиди до офис или адрес, за 1–3 работни дни.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span>Как работи гаранцията?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a8"><div class="faq-a-in"><p>Ако до 30 дни от получаването картите не ви сближат, върнете ги и ви възстановяваме цената на продукта.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q"><button type="button" class="faq-btn" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span>Подходящи ли са за подарък?</span><span class="faq-ico" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="faq-a9"><div class="faq-a-in"><p>Да — за годишнина, Свети Валентин, сватба или просто без повод. Подарявате не предмет, а 15 вечери, които внасят нещо ново във връзката.</p></div></div>
+      </div>
+    </div>
+    <div class="faq-cta" data-hide-sticky>
+      <a class="btn btn--primary btn--wide" href="#oferta" data-checkout="basic">Поръчай своето тесте <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ 12 · Финален призив ============ -->
+  <section class="sec final" id="final" data-theme="dark" data-hide-sticky aria-labelledby="final-title">
+    <div class="final-inner">
+      <figure class="final-photo">
+        <img src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-5-evening-800.webp" srcset="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-5-evening-480.webp 480w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-5-evening-800.webp 800w, https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/img/scene-5-evening-1122.webp 1122w"
+             sizes="(min-width: 900px) 480px, 100vw" width="1122" height="1402" loading="lazy" decoding="async"
+             alt="Две ръце върху мраморна маса до кутията ПО-БЛИЗО и карти от трите етапа, до тях свещ и две чаши вино">
+      </figure>
+      <div class="final-copy">
+        <svg class="final-thread" viewBox="0 0 240 40" aria-hidden="true">
+          <path class="ct-line" pathLength="1" d="M8 32C60 32 92 10 120 10C148 10 180 32 232 32"/>
+          <circle class="ct-dot" cx="8" cy="32" r="2"/><circle class="ct-dot" cx="232" cy="32" r="2"/>
+          <path class="ct-star" d="M120 3Q121 9 127 10Q121 11 120 17Q119 11 113 10Q119 9 120 3Z"/>
+        </svg>
+        <h2 class="final-title" id="final-title">Първата вечер по пътеката може да е тази седмица.</h2>
+        <ul class="final-list">
+          <li>52 карти в 3 етапа</li>
+          <li>15 вечери по пътеката</li>
+          <li>3 бонуса</li>
+          <li>30 дни гаранция</li>
+        </ul>
+        <p class="final-warn">Още една вечер в телефоните или първата вечер по пътеката.</p>
+        <div class="final-ctas">
+          <a class="btn btn--primary" href="#oferta" data-checkout="basic">Поръчай <span class="price-sep">—</span> 29,90&nbsp;€</a>
+          <a class="btn btn--ghost" href="#oferta" data-checkout="gift">Подаръчно издание <span class="price-sep">—</span> 39,90&nbsp;€</a>
+        </div>
+        <ul class="trust" aria-label="Плащане, доставка и гаранция">
+          <li>Наложен платеж</li>
+          <li>Преглед преди плащане</li>
+          <li>Доставка 1–3 работни дни</li>
+          <li>30 дни гаранция</li>
+        </ul>
+        <p class="final-ship">Основно издание: доставка по тарифа на куриера. Подаръчно издание: безплатна доставка.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" data-theme="dark">
+  <div class="sf-inner">
+    <span class="sf-brand">ПО-БЛИЗО</span>
+    <nav class="sf-links" aria-label="Правна информация">
+      <a href="#">Общи условия [ЧЕРНОВА]</a>
+      <a href="#">Политика за поверителност [ЧЕРНОВА]</a>
+      <a href="[ЛИНК — ПОЛИТИКА ЗА БИСКВИТКИ]">Политика за бисквитки [ЧЕРНОВА]</a>
+      <a href="#">Право на отказ [ЧЕРНОВА]</a>
+      <button type="button" class="sf-cookie" data-cookie-settings>Настройки за бисквитки</button>
+    </nav>
+    <p class="sf-co">[ИМЕ НА ФИРМАТА] · ЕИК [ПЛЕЙСХОЛДЪР] · [АДРЕС]</p>
+  </div>
+</footer>
+
+<!-- Банер за бисквитки: Pixel се зарежда само след „Приемам“ -->
+<section class="cookie" id="cookie" role="region" aria-label="Бисквитки" hidden>
+  <div class="ck-main">
+    <p class="ck-text"><b>Бисквитки:</b> Meta Pixel за измерване на рекламите. <a href="[ЛИНК — ПОЛИТИКА ЗА БИСКВИТКИ]">Политика за бисквитки</a></p>
+    <div class="ck-actions">
+      <button type="button" class="ck-btn ck-btn--solid" data-consent="granted">Приемам</button>
+      <button type="button" class="ck-btn ck-btn--line" data-consent="denied">Отказвам</button>
+      <button type="button" class="ck-btn ck-btn--text" aria-expanded="false" aria-controls="ck-prefs" data-cookie-toggle>Настройки</button>
+    </div>
+  </div>
+  <div class="ck-prefs" id="ck-prefs" hidden>
+    <label class="ck-row"><input type="checkbox" checked disabled> <span><b>Необходими</b> — запомнят избора ви. Винаги включени.</span></label>
+    <label class="ck-row"><input type="checkbox" id="ck-marketing"> <span><b>Маркетинг</b> — Meta Pixel: измерване на рекламите.</span></label>
+    <button type="button" class="ck-btn ck-btn--solid" data-consent-save>Запази избора</button>
+  </div>
+</section>
+
+<div class="sticky-cta" aria-hidden="true">
+  <div>
+    <div class="sc-name">ПО-БЛИЗО</div>
+    <div class="sc-meta"><b>29,90&nbsp;€</b> · наложен платеж</div>
+  </div>
+  <a class="btn btn--primary btn--sm" href="#oferta" data-checkout="basic" tabindex="-1">Поръчай</a>
+</div>
+</div>
+<script>
+/* ============================================================
+   НАСТРОЙКИ — попълнете тук, без да пипате останалия код.
+   ============================================================ */
+window.PB_CONFIG = {
+  // Линкове към чекаута в ConvertBuilder (с https://).
+  // Докато са плейсхолдъри, бутоните водят към офертата на страницата.
+  checkout: {
+    basic: "[ЛИНК — ОСНОВНО]",
+    gift:  "[ЛИНК — ПОДАРЪЧНО]"
+  },
+
+  // Meta Pixel ID (само цифри). Пикселът се зарежда едва след съгласие за бисквитки.
+  pixelId: "[META PIXEL ID]",
+
+  // Данни за събитията ViewContent / InitiateCheckout
+  currency: "EUR",
+  products: {
+    basic: { id: "po-blizo-osnovno",   name: "ПО-БЛИЗО — основно тесте",     value: 29.90 },
+    gift:  { id: "po-blizo-podarachno", name: "ПО-БЛИЗО — подаръчно издание", value: 39.90 }
+  },
+
+  // Параметри от адреса на лендинга, които се пренасят към чекаута
+  forwardParams: ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "fbclid"]
+};
+</script>
+<script src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/js/vendor/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/anitailieva777-star/ami-site@34b0a7dca628b785dbba3733fc346b051f455b06/po-blizo/js/vendor/ScrollTrigger.min.js"></script>
+<script>
+/* ПО-БЛИЗО — основен скрипт (зарежда се с defer) */
+(function () {
+  "use strict";
+
+  var cfg = window.PB_CONFIG || {};
+  var root = document.getElementById("pb") || document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ----------------------------------------------------------
+     1. Линкове към чекаута + пренасяне на UTM параметрите
+     ---------------------------------------------------------- */
+  function isUrl(s) { return /^https?:\/\//i.test(s || ""); }
+
+  function checkoutUrl(kind) {
+    var base = (cfg.checkout || {})[kind];
+    if (!isUrl(base)) return null;
+    var url = new URL(base);
+    var here = new URLSearchParams(window.location.search);
+    (cfg.forwardParams || []).forEach(function (k) {
+      if (here.has(k) && !url.searchParams.has(k)) url.searchParams.set(k, here.get(k));
+    });
+    return url.toString();
+  }
+
+  document.querySelectorAll("[data-checkout]").forEach(function (a) {
+    var href = checkoutUrl(a.getAttribute("data-checkout"));
+    if (href) a.href = href;
+    else a.setAttribute("data-checkout-missing", "");
+  });
+
+  /* ----------------------------------------------------------
+     2. Meta Pixel — само след съгласие.
+        PageView + ViewContent при зареждане, InitiateCheckout при клик.
+        Purchase се отчита в ConvertBuilder.
+     ---------------------------------------------------------- */
+  var CONSENT_KEY = "pb_consent";
+  function hasConsent() {
+    try { return localStorage.getItem(CONSENT_KEY) === "granted"; } catch (e) { return false; }
+  }
+  function pixelReady() { return typeof window.fbq === "function" && /^\d+$/.test(cfg.pixelId || ""); }
+
+  function loadPixel() {
+    if (!/^\d+$/.test(cfg.pixelId || "") || window.fbq) return;
+    /* стандартният код на Meta */
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    var p = cfg.products.basic;
+    window.fbq("init", cfg.pixelId);
+    window.fbq("track", "PageView");
+    window.fbq("track", "ViewContent", { content_ids: [p.id], content_name: "ПО-БЛИЗО", content_type: "product", value: p.value, currency: cfg.currency });
+  }
+  /* Банер за бисквитки: Приемам / Отказвам / Настройки. Изборът се пази 180 дни. */
+  var CONSENT_VERSION = 1, CONSENT_DAYS = 180;
+  function readConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(CONSENT_KEY + "_v") || "null");
+      if (!c || c.v !== CONSENT_VERSION || Date.now() - c.t > CONSENT_DAYS * 864e5) return null;
+      return c.s;
+    } catch (e) { return null; }
+  }
+  function dropMetaCookies() {
+    ["_fbp", "_fbc"].forEach(function (n) {
+      document.cookie = n + "=; Max-Age=0; path=/";
+      document.cookie = n + "=; Max-Age=0; path=/; domain=." + location.hostname.replace(/^www\./, "");
+    });
+  }
+  var banner = document.getElementById("cookie");
+  var prefs = document.getElementById("ck-prefs");
+  var mk = document.getElementById("ck-marketing");
+  var toggle = banner && banner.querySelector("[data-cookie-toggle]");
+  function showBanner(open) {
+    if (!banner) return;
+    banner.hidden = false;
+    if (mk) mk.checked = readConsent() === "granted";
+    if (open && prefs) { prefs.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
+    if (window.__pbSync) window.__pbSync();
+  }
+  function hideBanner() {
+    if (!banner) return;
+    banner.hidden = true;
+    if (prefs) { prefs.hidden = true; toggle.setAttribute("aria-expanded", "false"); }
+    if (window.__pbSync) window.__pbSync();
+  }
+  window.pbConsent = function (state) {
+    var before = readConsent();
+    try {
+      localStorage.setItem(CONSENT_KEY + "_v", JSON.stringify({ s: state, v: CONSENT_VERSION, t: Date.now() }));
+      localStorage.setItem(CONSENT_KEY, state);
+    } catch (e) {}
+    if (state === "granted") loadPixel();
+    else { dropMetaCookies(); if (before === "granted" && window.fbq) location.reload(); }
+    hideBanner();
+  };
+  hasConsent = function () { return readConsent() === "granted"; };
+  if (banner) {
+    banner.addEventListener("click", function (e) {
+      var t = e.target.closest("button"); if (!t) return;
+      if (t.hasAttribute("data-consent")) window.pbConsent(t.getAttribute("data-consent"));
+      else if (t.hasAttribute("data-consent-save")) window.pbConsent(mk && mk.checked ? "granted" : "denied");
+      else if (t.hasAttribute("data-cookie-toggle")) {
+        var open = prefs.hidden; prefs.hidden = !open; t.setAttribute("aria-expanded", String(open));
+        if (window.__pbSync) window.__pbSync();
+        if (open && mk) mk.focus();
+      }
+    });
+  }
+  document.querySelectorAll("[data-cookie-settings]").forEach(function (b) { b.addEventListener("click", function () { showBanner(true); }); });
+  if (readConsent() === null) showBanner(false);
+  if (hasConsent()) loadPixel();
+
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("[data-checkout]");
+    if (!a) return;
+    var kind = a.getAttribute("data-checkout");
+    var p = (cfg.products || {})[kind];
+    if (pixelReady() && p) {
+      window.fbq("track", "InitiateCheckout", { content_ids: [p.id], content_name: p.name, content_type: "product", num_items: 1, value: p.value, currency: cfg.currency });
+      // кратка пауза, за да тръгне събитието преди да напуснем страницата
+      if (!a.hasAttribute("data-checkout-missing") && !e.metaKey && !e.ctrlKey && !e.shiftKey && a.target !== "_blank") {
+        e.preventDefault();
+        var href = a.href;
+        setTimeout(function () { window.location.href = href; }, 250);
+      }
+    }
+  });
+
+  /* ----------------------------------------------------------
+     3. Лепкава лента „Поръчай“ — скрива се (плавно, надолу), докато на екрана се вижда
+        който и да е голям бутон „Поръчай“: hero, ценовия блок, офертата, под ЧЗВ, финала.
+        Показва се отново, щом всички излязат от екрана.
+     ---------------------------------------------------------- */
+  var bar = document.querySelector(".sticky-cta");
+  var heroBtn = document.querySelector(".hero-buy .btn--primary");
+  var orderBtns = Array.prototype.slice.call(document.querySelectorAll("main .btn--primary[data-checkout]"));
+  if (bar && heroBtn && "IntersectionObserver" in window) {
+    var visibleBtns = new Set(), ck = document.getElementById("cookie");
+    // Изключение: ако банерът за бисквитки закрива бутона в hero, лентата се показва под банера,
+    // за да има винаги видим бутон за поръчка.
+    var coveredByBanner = function () {
+      if (!ck || ck.hidden || !visibleBtns.has(heroBtn)) return false;
+      var b = heroBtn.getBoundingClientRect(), baseTop = window.innerHeight - 8 - ck.offsetHeight;
+      return b.bottom > baseTop && b.top < window.innerHeight;
+    };
+    var sync = function () {
+      var on = visibleBtns.size === 0 || coveredByBanner();
+      bar.classList.toggle("is-on", on);
+      root.style.setProperty("--bar-h", on ? bar.offsetHeight + "px" : "0px");
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function (l) { l.tabIndex = on ? 0 : -1; });
+    };
+    var bo = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { x.isIntersecting ? visibleBtns.add(x.target) : visibleBtns.delete(x.target); });
+      sync();
+    });
+    orderBtns.forEach(function (b) { bo.observe(b); });
+    // бутон, който се показва по-късно (напр. след третата карта), се наблюдава отново
+    window.__pbSyncHiders = function (el) { el.querySelectorAll(".btn--primary[data-checkout]").forEach(function (b) { bo.unobserve(b); bo.observe(b); }); };
+    window.__pbSync = sync;
+    window.addEventListener("resize", sync, { passive: true });
+    sync();
+  }
+
+  /* ----------------------------------------------------------
+     3б. „Опитай 3 карти“ — обръщане с докосване, карта по карта (работи и без GSAP)
+     ---------------------------------------------------------- */
+  var deck = document.querySelector(".deck");
+  if (deck) {
+    var flips = Array.prototype.slice.call(deck.querySelectorAll(".flip"));
+    var stepN = deck.querySelector(".ds-n"), dotsEl = deck.querySelectorAll(".deck-dots i");
+    var prevB = deck.querySelector(".deck-prev"), nextB = deck.querySelector(".deck-next");
+    var end = document.querySelector(".try-end"), cur = 0;
+    function render() {
+      flips.forEach(function (f, i) {
+        f.classList.toggle("is-active", i === cur);
+        f.classList.toggle("is-past", i < cur);
+        f.setAttribute("aria-hidden", i === cur ? "false" : "true");
+        f.querySelector(".flip-btn").tabIndex = i === cur ? 0 : -1;
+      });
+      stepN.textContent = cur + 1;
+      for (var k = 0; k < dotsEl.length; k++) dotsEl[k].classList.toggle("on", k <= cur);
+      var flipped = flips[cur].classList.contains("is-flipped");
+      deck.classList.toggle("is-flipped", flipped);
+      prevB.disabled = cur === 0;
+      nextB.disabled = cur === flips.length - 1; // активен от самото начало, без да е нужно обръщане
+      nextB.hidden = cur === flips.length - 1;
+      if (cur === flips.length - 1 && flipped && end.hidden) {
+        end.hidden = false;
+        if (window.__pbSyncHiders) window.__pbSyncHiders(end);
+      }
+    }
+    flips.forEach(function (f, i) {
+      f.querySelector(".flip-btn").addEventListener("click", function () {
+        if (i !== cur) return;
+        var on = !f.classList.contains("is-flipped");
+        f.classList.toggle("is-flipped", on);
+        this.setAttribute("aria-pressed", String(on));
+        // обърната: екранният четец чете въпроса и действието от лицето на картата
+        if (on) { this.dataset.label = this.getAttribute("aria-label") || this.dataset.label; this.removeAttribute("aria-label"); }
+        else if (this.dataset.label) this.setAttribute("aria-label", this.dataset.label);
+        render();
+      });
+    });
+    prevB.addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+    nextB.addEventListener("click", function () { if (cur < flips.length - 1) { cur++; render(); flips[cur].querySelector(".flip-btn").focus({ preventScroll: true }); } });
+    render();
+  }
+
+  /* ----------------------------------------------------------
+     3в. ЧЗВ — акордеон: само един отворен въпрос наведнъж
+     ---------------------------------------------------------- */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".faq-item"));
+  // Затворените отговори са скрити с hidden="until-found": „Търси в страницата“ ги намира и отваря.
+  // Без JS атрибутът не се слага и всички отговори се виждат.
+  function faqSet(open) {
+    faqItems.forEach(function (o) {
+      var on = o === open, a = o.querySelector(".faq-a");
+      o.classList.toggle("is-open", on);
+      o.querySelector(".faq-btn").setAttribute("aria-expanded", String(on));
+      if (on) a.removeAttribute("hidden"); else a.setAttribute("hidden", "until-found");
+    });
+  }
+  faqItems.forEach(function (it) {
+    var a = it.querySelector(".faq-a");
+    a.setAttribute("hidden", "until-found");
+    it.querySelector(".faq-btn").addEventListener("click", function () {
+      faqSet(it.classList.contains("is-open") ? null : it);
+    });
+    // браузърът отвори отговора при търсене — синхронизираме бутона и затваряме останалите
+    a.addEventListener("beforematch", function () { faqSet(it); });
+  });
+
+  /* ----------------------------------------------------------
+     4. Движение (GSAP + ScrollTrigger)
+     ---------------------------------------------------------- */
+  function endIntro() { root.classList.remove("intro"); }
+
+  if (reduce || !window.gsap) { endIntro(); return; }
+
+  var gsap = window.gsap;
+  if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+
+  /* 4а. Анимирано начало — общо ≤ 2,5 сек., не блокира текста и бутоните.
+         Нощта рисува съзвездията и нишката, после те „кацат“ върху кутията на снимката. */
+  var sky = document.querySelector(".hero-sky");
+  var night = document.querySelector(".hero-night");
+  var photo = document.querySelector(".hero-photo");
+
+  // Къде е централната звезда и колко широки са профилите върху кутията на снимката
+  // (в пиксели от оригинала 1122×1402).
+  var PHOTO = { w: 1122, h: 1402, star: [578, 489], span: 540 };
+  var SKY = { vbX: 0, vbY: 14, vbW: 360, vbH: 196, star: [180, 140], span: 278 };
+
+  function landing() {
+    var v = photo.getBoundingClientRect();
+    var pos = getComputedStyle(photo).objectPosition.split(" ").map(function (x) { return parseFloat(x) / 100; });
+    var sc = Math.max(v.width / PHOTO.w, v.height / PHOTO.h);
+    var ox = (v.width - PHOTO.w * sc) * (isNaN(pos[0]) ? .5 : pos[0]);
+    var oy = (v.height - PHOTO.h * sc) * (isNaN(pos[1]) ? .5 : pos[1]);
+    var tx = v.left + ox + PHOTO.star[0] * sc, ty = v.top + oy + PHOTO.star[1] * sc;
+    var r = sky.getBoundingClientRect();
+    var k = r.width / SKY.vbW;
+    var sx = r.left + (SKY.star[0] - SKY.vbX) * k, sy = r.top + (SKY.star[1] - SKY.vbY) * k;
+    var scale = (PHOTO.span * sc) / (SKY.span * k);
+    return { x: tx - sx, y: ty - sy, scale: scale, origin: ((SKY.star[0] - SKY.vbX) / SKY.vbW * 100) + "% " + ((SKY.star[1] - SKY.vbY) / SKY.vbH * 100) + "%" };
+  }
+
+  var landed = null;
+  function land() { return landed || (landed = landing()); }
+
+  var intro = gsap.timeline({ defaults: { ease: "power2.out" }, onComplete: endIntro });
+
+  /* Профилите се „рисуват“ като с перо: линията тръгва от темето надолу,
+     а всяка звезда светва точно когато линията стигне до нея. */
+  function pts(pl) { return pl.getAttribute("points").trim().split(/\s+/).map(function (p) { return p.split(",").map(Number); }); }
+  function trace(pl, start, dur) {
+    var P = pts(pl), seg = [0], total = 0;
+    for (var i = 1; i < P.length; i++) { total += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); seg.push(total); }
+    intro.fromTo(pl, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: dur, ease: "none" }, start);
+    return P.map(function (p, i) { return { key: p[0] + "," + p[1], t: start + dur * (total ? seg[i] / total : 0) }; });
+  }
+  var starAt = {};
+  function mark(list) { list.forEach(function (v) { if (!(v.key in starAt) || v.t < starAt[v.key]) starAt[v.key] = v.t; }); }
+  // 1) далечните звезди изгряват тихо
+  intro.fromTo(sky.querySelectorAll(".fs, .sp"), { opacity: 0, scale: .4 }, { opacity: function (i, el) { return el.classList.contains("sp") ? .8 : .55; }, scale: 1, duration: .5, stagger: { each: .006, from: "random" } }, 0);
+  // 2) лицата: двата профила едновременно, едно срещу друго
+  ["l", "r"].forEach(function (side) {
+    var lines = sky.querySelectorAll(".sky-" + side + " .ln");
+    if (lines[0]) mark(trace(lines[0], .3, 1.0));                 // профилът на лицето
+    for (var k = 1; k < lines.length; k++) mark(trace(lines[k], .85 + (k - 1) * .12, .55)); // коса / тил
+  });
+  // 3) всяка звезда светва, когато линията я достигне; самостоятелните — отгоре надолу
+  var loose = [];
+  sky.querySelectorAll(".sky-l .st, .sky-r .st").forEach(function (c) {
+    var key = (+c.getAttribute("cx")) + "," + (+c.getAttribute("cy"));
+    if (key in starAt) intro.fromTo(c, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .22, ease: "back.out(3)" }, starAt[key]);
+    else loose.push(c);
+  });
+  loose.sort(function (a, b) { return a.getAttribute("cy") - b.getAttribute("cy"); });
+  loose.forEach(function (c, i) { intro.fromTo(c, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .25, ease: "back.out(2)" }, .6 + i * (.75 / Math.max(1, loose.length))); });
+  intro
+    // 4) нишката се изтегля между тях; звездите в двата ѝ края светват в началото и в края
+    .fromTo(sky.querySelectorAll(".hero-sky > .st")[0] || {}, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(3)" }, 1.33)
+    .fromTo(sky.querySelectorAll(".hero-sky > .st")[1] || {}, { opacity: 0, scale: .2 }, { opacity: 1, scale: 1, duration: .2, ease: "back.out(3)" }, 1.72)
+    .fromTo(sky.querySelector(".thread"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: .4, ease: "power2.inOut" }, 1.35)
+    // 5) звездата в средата пламва
+    .fromTo(sky.querySelector(".core"), { opacity: 0, scale: .3 }, { opacity: 1, scale: 1, duration: .35, ease: "back.out(2)" }, 1.62)
+    // 6) съзвездията „кацат“ върху кутията, нощта се разтваря в снимката
+    .to(sky, { transformOrigin: "50% 64.29%", x: function () { return land().x; }, y: function () { return land().y; }, scale: function () { return land().scale; }, duration: .62, ease: "power2.inOut" }, 1.85)
+    .to(night, { backgroundColor: "rgba(20,32,57,0)", duration: .6, ease: "power1.inOut" }, 1.85)
+    .to(night, { opacity: 0, duration: .3, ease: "power1.in" }, 2.17)
+    .set(night, { visibility: "hidden" }, 2.5);
+  window.__pbIntro = intro; // за тестове
+
+  /* 4б. Скрол: снимката леко се приближава, докато hero излиза (scrub) */
+  var mm = gsap.matchMedia();
+  if (window.ScrollTrigger) {
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
+    var scrub = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: .6 }
+    });
+    scrub.fromTo(photo, { scale: 1, yPercent: 0 }, { scale: 1.08, yPercent: 6 }, 0);
+    window.__pbScrub = scrub;
+  }
+
+  /* 4г. „Познато ли ти е?“ — всяка снимка се отваря със скрола (едно движение на екран) */
+  if (window.ScrollTrigger) {
+    gsap.utils.toArray(".pain-fig").forEach(function (fig) {
+      var media = fig.querySelector(".pain-media"), img = fig.querySelector(".pain-img"), cap = fig.querySelector(".pain-cap");
+      var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: fig, start: "top 92%", end: "top 30%", scrub: .5 } });
+      tl.fromTo(media, { clipPath: "inset(10% 7% 10% 7% round 18px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1 }, 0)
+        .fromTo(img, { scale: 1.1 }, { scale: 1, duration: 1 }, 0)
+        .fromTo(cap, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .35 }, .55);
+    });
+
+    /* 4д. „Отвори кутията“ — закачена сцена: капакът се вдига, картите излитат и се подреждат в 3 купчинки.
+          Кутията е под заглавието и излиза от средната купчинка — нищо не се застъпва със заглавието. */
+    var unbox = document.querySelector(".unbox");
+    if (unbox) {
+      root.classList.add("motion");
+      var boxWrap = unbox.querySelector(".unbox-box"), box3d = unbox.querySelector(".box3d"), lid = unbox.querySelector(".lid");
+      var piles = gsap.utils.toArray(unbox.querySelectorAll(".pile"));
+      // ред на излитане: лявата, дясната, накрая средната (където е била кутията)
+      var order = [piles[0], piles[2], piles[1]];
+      var flies = [];
+      order.forEach(function (p) { gsap.utils.toArray(p.querySelectorAll(".fly")).forEach(function (f) { flies.push(f); }); });
+      var center = unbox.querySelector(".pile:nth-child(2) .pile-cards");
+      function offset(fly) {
+        var c = center.getBoundingClientRect(), pc = fly.parentElement.getBoundingClientRect();
+        return { x: (c.left + c.width / 2) - (pc.left + pc.width / 2), y: (c.top + c.height / 2) - (pc.top + pc.height / 2) };
+      }
+      var starts = flies.map(function () { return { r: gsap.utils.random(-22, 22, 1), lift: gsap.utils.random(80, 150, 1) }; });
+      function placeInBox() {
+        flies.forEach(function (fly, i) {
+          gsap.set(fly, { clearProps: "transform" });
+          var o = offset(fly);
+          gsap.set(fly, { x: o.x, y: o.y, z: 0, scale: .55, rotation: starts[i].r, opacity: 0 });
+        });
+      }
+      placeInBox();
+      var ut = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: unbox, start: "top top", end: "+=150%", pin: ".unbox-pin", scrub: .6, anticipatePin: 1, invalidateOnRefresh: true }
+      });
+      // 0–2: капакът се вдига и изчезва
+      ut.fromTo(box3d, { "--lift": "0px", "--tilt": "0deg", "--rz": "-10deg" }, { "--lift": "60px", "--tilt": "14deg", "--rz": "0deg", duration: 2, ease: "power1.inOut" }, 0)
+        .fromTo(lid, { opacity: 1 }, { opacity: 0, duration: .7 }, 1.3)
+        .fromTo(boxWrap, { opacity: 1, scale: 1 }, { opacity: 0, scale: .85, duration: .9, ease: "power1.in", immediateRender: false }, 4.1);
+      // 2–5.4: картите излитат на дъга (дълбочина translateZ) и кацат леко разместени
+      flies.forEach(function (fly, i) {
+        ut.to(fly, {
+          keyframes: { "12%": { opacity: 1 }, "45%": { z: starts[i].lift, scale: 1.06 }, "100%": { x: 0, y: 0, z: 0, scale: 1, rotation: 0 } },
+          duration: 1.8, ease: "power2.out"
+        }, 2 + i * .14);
+      });
+      // 5.2–6.4: имената на купчинките, 6.4–7.6: обобщението
+      ut.fromTo(unbox.querySelectorAll(".pile-lbl"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .6, stagger: .25 }, 5.2)
+        .fromTo(unbox.querySelector(".unbox-sum"), { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.2 }, 6.4);
+      window.ScrollTrigger.addEventListener("refreshInit", function () { ut.progress(0); placeInBox(); });
+      window.__pbUnbox = ut;
+    }
+
+    /* 4е. „Пътеката на спомена“ — нишката минава през трите карти и се изтегля със скрола */
+    var path = document.querySelector(".path");
+    if (path) {
+      var svgP = path.querySelector(".path-svg"), fut = path.querySelector(".path-future"), thr = path.querySelector(".path-thread");
+      var pcards = gsap.utils.toArray(path.querySelectorAll(".stop-card"));
+      function buildPath() {
+        var w = path.offsetWidth, h = path.offsetHeight;
+        // центрове на картите от оформлението (offset), не от екрана
+        // сумираме offset-ите по веригата до .path (трансформациите от анимацията не влизат в тях)
+        var pts = pcards.map(function (c) {
+          var x = c.offsetWidth / 2, y = c.offsetHeight / 2, el = c;
+          while (el && el !== path) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; }
+          return [x, y];
+        });
+        var d = "M" + pts[0][0] + " " + (pts[0][1] - 62);
+        var prev = [pts[0][0], pts[0][1] - 62];
+        pts.concat([[pts[2][0], pts[2][1] + 62]]).forEach(function (p) {
+          var my = (p[1] - prev[1]) / 2;
+          d += " C" + prev[0] + " " + (prev[1] + my) + " " + p[0] + " " + (p[1] - my) + " " + p[0] + " " + p[1];
+          prev = p;
+        });
+        svgP.setAttribute("viewBox", "0 0 " + w + " " + h);
+        fut.setAttribute("d", d); thr.setAttribute("d", d);
+        path.classList.add("is-drawn");
+      }
+      buildPath();
+      window.ScrollTrigger.addEventListener("refreshInit", buildPath);
+      var thrTw = gsap.fromTo(thr, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, ease: "none",
+        scrollTrigger: { trigger: path, start: "top 75%", end: "bottom 75%", scrub: .4 } });
+      // всяка спирка се появява, когато нишката стигне до картата ѝ
+      var thrST = thrTw.scrollTrigger;
+      gsap.utils.toArray(path.querySelectorAll(".stop")).forEach(function (st) {
+        var card = st.querySelector(".stop-card");
+        function reachAt() {
+          var y = card.offsetHeight / 2, el = card; while (el && el !== path) { y += el.offsetTop; el = el.offsetParent; }
+          return thrST.start + (thrST.end - thrST.start) * (y / path.offsetHeight);
+        }
+        gsap.fromTo(st, { opacity: 0, y: 22 }, { opacity: 1, y: 0, ease: "power1.out",
+          scrollTrigger: { trigger: path, start: function () { return reachAt() - 60; }, end: function () { return reachAt() + 40; }, scrub: .4 } });
+      });
+    }
+
+    /* нишката под „Трябва ви повод.“ и във финала се изтегля със скрола */
+    gsap.utils.toArray(".close-thread, .final-thread").forEach(function (svg) {
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: svg, start: "top 96%", end: "top 66%", scrub: .5 } })
+        .fromTo(svg.querySelectorAll(".ct-dot"), { opacity: 0 }, { opacity: 1, duration: .15 }, 0)
+        .fromTo(svg.querySelector(".ct-line"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1 }, 0)
+        .fromTo(svg.querySelector(".ct-star"), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .3 }, .7);
+    });
+  }
+
+  /* 4в. Паралакс: само снимката, макс. 7px, само с мишка */
+  mm.add("(hover: hover) and (pointer: fine)", function () {
+    var hero = document.querySelector(".hero");
+    var xTo = gsap.quickTo(photo, "x", { duration: .9, ease: "power3.out" });
+    var yTo = gsap.quickTo(photo, "y", { duration: .9, ease: "power3.out" });
+    function move(e) {
+      var r = hero.getBoundingClientRect();
+      xTo(((e.clientX - r.left) / r.width - .5) * 14);
+      yTo(((e.clientY - r.top) / r.height - .5) * 10);
+    }
+    hero.addEventListener("pointermove", move);
+    return function () { hero.removeEventListener("pointermove", move); };
+  });
+})();
+</script>
