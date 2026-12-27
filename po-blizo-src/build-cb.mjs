@@ -61,6 +61,7 @@ function bodyMarkup(assetBase) {
 }
 const EARLY = `<script>
 (function(){var c=document.getElementById("pb");c.className=c.className.replace("no-js","js");
+function vw(){c.style.setProperty("--pb-vw",document.documentElement.clientWidth+"px")}vw();addEventListener("resize",vw);
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){c.classList.add("intro");
 setTimeout(function(){c.classList.remove("intro")},4000);}})();
 </script>`;
@@ -72,9 +73,12 @@ function body(assetBase) {
 <style>
 /* CB: връщаме елементите към стандартните стилове на браузъра, за да не ги пипат стиловете на CB.
    Стои преди нашите стилове и е с по-ниска сила от тях, така че те винаги печелят. */
-#pb{position:relative;width:100%;max-width:none;text-align:left;margin:0;padding:0}
+#pb{position:relative;text-align:left}
 #pb :is(p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,figure,figcaption,blockquote,a,img,picture,button,input,label,section,article,header,footer,nav,main,aside,details,summary,small,b,strong,em,i,table,tr,td,th){all:revert;box-sizing:border-box}
 ${scopedCss(assetBase)}
+/* на цялата ширина на екрана, дори ако секцията в CB е с отстъпи (стои най-накрая, за да не я отмени body{margin:0}) */
+body{overflow-x:clip}
+#pb{width:var(--pb-vw,100vw);max-width:none;margin:0 calc(50% - var(--pb-vw,100vw) / 2);padding:0}
 </style>
 <div id="pb" class="no-js">
 ${EARLY}

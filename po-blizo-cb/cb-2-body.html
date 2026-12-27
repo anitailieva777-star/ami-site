@@ -2,7 +2,7 @@
 <style>
 /* CB: връщаме елементите към стандартните стилове на браузъра, за да не ги пипат стиловете на CB.
    Стои преди нашите стилове и е с по-ниска сила от тях, така че те винаги печелят. */
-#pb{position:relative;width:100%;max-width:none;text-align:left;margin:0;padding:0}
+#pb{position:relative;text-align:left}
 #pb :is(p,h1,h2,h3,h4,h5,h6,ul,ol,li,dl,dt,dd,figure,figcaption,blockquote,a,img,picture,button,input,label,section,article,header,footer,nav,main,aside,details,summary,small,b,strong,em,i,table,tr,td,th){all:revert;box-sizing:border-box}
 /* ============================================================
    ПО-БЛИЗО — лендинг
@@ -236,19 +236,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #pb .hero h1{font-size:clamp(32px,8.2vw,60px);margin-top:8px;color:var(--ivory);text-wrap:balance}
 #pb .hero h1 em{font-style:italic;font-weight:500;color:var(--blush)}
 #pb .hero-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.84);text-wrap:balance}
-#pb .hero-ctas{display:flex;flex-direction:row;align-items:stretch;gap:10px;margin:16px auto 0;max-width:420px}
+#pb .hero-ctas{display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:10px;margin:16px auto 0;max-width:420px}
 #pb .hero-ctas .btn{padding:0 16px;font-size:15.5px;white-space:nowrap}
-#pb .hero-ctas .btn--primary{flex:1.35}
-#pb .hero-ctas .btn--ghost{flex:1;--btn-h:52px}
+#pb .hero-ctas .btn--primary{flex:1.35 1 max-content}
+#pb .hero-ctas .btn--ghost{flex:1 1 max-content;--btn-h:52px}
 #pb .hero-buy{display:flex;flex-direction:column;align-items:center}
 #pb .hero-guar{margin-top:14px;font-size:13.5px;line-height:1.5;color:rgba(247,240,232,.9);text-align:center;text-wrap:balance}
 #pb .hero-guar .i{width:18px;height:18px;color:var(--blush);margin-right:6px;vertical-align:-4px}
 #pb .hero-buy .buy-gifts{text-wrap:balance}
 #pb .hero-buy .buy-gifts{margin-top:8px;font-size:14px}
 /* един ред с три кратки етикета под бутоните */
-#pb .hero-tags{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:0;row-gap:0;font-size:12px;letter-spacing:-.005em;color:rgba(247,240,232,.88)}
+#pb .hero-tags{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:0;row-gap:0;font-size:clamp(10.5px,calc((100vw - 40px) * .0336),12px);letter-spacing:-.005em;color:rgba(247,240,232,.88)}
 #pb .hero-tags li{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
-#pb .hero-tags li+li::before{content:"·";margin:0 6px;color:var(--blush)}
+/* точката е след етикета, за да не започва нов ред с нея, ако редът се пренесе */
+#pb .hero-tags li:not(:last-child)::after{content:"·";margin:0 6px;color:var(--blush)}
 #pb .hero-tags .i{width:14px;height:14px;color:var(--blush)}
 #pb .hero-tags a{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--ivory);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(247,240,232,.5)}
 #pb .hero-buy .trust{margin-top:6px}
@@ -490,8 +491,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #pb .offer{padding-bottom:88px}
 #pb .offer-head{text-align:center;max-width:640px;margin:0 auto}
 #pb .offer-sub{margin-top:10px;font-size:15.5px;color:rgba(247,240,232,.85);text-wrap:balance}
-#pb .offer-grid{display:grid;gap:18px;max-width:900px;margin:28px auto 0}
-#pb .plan{position:relative;background:rgba(247,240,232,.045);border:1px solid rgba(247,240,232,.16);border-radius:22px;padding:22px 20px 20px;display:flex;flex-direction:column}
+#pb .offer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-width:900px;margin:28px auto 0}
+#pb .plan{position:relative;min-width:0;background:rgba(247,240,232,.045);border:1px solid rgba(247,240,232,.16);border-radius:22px;padding:22px 20px 20px;display:flex;flex-direction:column}
 #pb .plan--gift{order:-1;border:1.5px solid var(--blush);background:rgba(232,196,184,.07)}
 #pb .plan-tag{align-self:flex-start;background:var(--blush);color:var(--navy);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
 #pb .plan-name{font-size:26px}
@@ -687,10 +688,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 #pb .offer .offer-trust{justify-content:center}
 
+/* на цялата ширина на екрана, дори ако секцията в CB е с отстъпи (стои най-накрая, за да не я отмени body{margin:0}) */
+body{overflow-x:clip}
+#pb{width:var(--pb-vw,100vw);max-width:none;margin:0 calc(50% - var(--pb-vw,100vw) / 2);padding:0}
 </style>
 <div id="pb" class="no-js">
 <script>
 (function(){var c=document.getElementById("pb");c.className=c.className.replace("no-js","js");
+function vw(){c.style.setProperty("--pb-vw",document.documentElement.clientWidth+"px")}vw();addEventListener("resize",vw);
 if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){c.classList.add("intro");
 setTimeout(function(){c.classList.remove("intro")},4000);}})();
 </script>
